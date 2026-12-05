@@ -35,7 +35,7 @@
     <h1>PCB Digital Twin</h1>
     <div class="meta">2025 – Present · Independent Research · <a href="https://github.com/CK20000/STM32-Digital-Twin-Project-Status-Architecture" target="_blank">GitHub ↗</a></div>
     <div class="project-specs">
-      <span class="spec"><span class="k">nets:</span><span class="v">140 auto-classified</span></span>
+      <span class="spec"><span class="k">boards tested:</span><span class="v">13, any KiCad board</span></span>
       <span class="spec"><span class="k">sim:</span><span class="v">ngspice + Renode</span></span>
       <span class="spec"><span class="k">bus:</span><span class="v">ZeroMQ</span></span>
       <span class="spec"><span class="k">ui:</span><span class="v">PyQt6 · 7 viewers</span></span>
@@ -161,6 +161,85 @@
   </div>
 
   <!-- ============================== POST-MORTEM ============================== -->
+  <h2 class="section-h2">Update: it now runs on any KiCad board</h2>
+  <p>
+    The first version only worked on the one board I had built. The latest version takes any <code>.kicad_pcb</code>: <code>python twin.py board.kicad_pcb</code>, with an optional firmware <code>.elf</code>.
+    It has its own reader for KiCad 8 and 9 board and schematic files (2, 4, 6 and 8 layers, zones, arcs, multi-sheet schematics), so neither pcbnew nor kicad-cli is needed. My original board is now just one profile.
+  </p>
+  <ul>
+    <li><strong>Part knowledge as data, not code:</strong> 42 part classes, 47 part-number entries, 21 SPICE models and 15 MCU families, all in YAML files. A reference prefix such as <code>R</code> or <code>U</code> is only a last hint. On my original board, renaming every reference at random gives the same classes.</li>
+    <li><strong>Discovery instead of hard-coded names:</strong> the twin finds ground, supplies, regulators, buck stages, MCUs, LEDs, dividers, USB lines and crystals from the netlist. The ADC divider ratio on my original board is now computed from the resistors, and it matches the number I used to type in.</li>
+    <li><strong>Regression proof:</strong> against a baseline saved before the rewrite, all 6,368 solver values over 16 input scenarios are identical, and so are 113,032 values from 284 recorded firmware states. All 19 viewer images match pixel for pixel.</li>
+    <li><strong>13 boards, no code edits:</strong> my original board, KiCad demo boards, public boards and synthetic boards. Every run finished with exit code 0 and wrote its profile, operating point, health report, viewer pictures and a list of the parts it could not model.</li>
+    <li><strong>It says what it does not know:</strong> a part with no model is listed with what the twin did instead, and a supply voltage the files do not state is reported as missing and not guessed.</li>
+  </ul>
+
+  <h3 class="section-h3">Results on 13 boards</h3>
+  <div class="table-wrap"><table class="data-table"><tr><th>board</th><th>run</th><th>parts: sim / simplified / not modelled / unknown</th><th>health: pass / warn / fail</th><th>verdict</th><th>rails solved</th></tr>
+<tr><td>automation</td><td>26 s</td><td>95 / 27 / 7 / 0</td><td>42 / 8 / 1</td><td class='note'>unhealthy</td><td>12v 12.00 V, 5v 4.97 V, 3v3-LDO1 3.28 V</td></tr>
+<tr><td>complex_hierarchy</td><td>6 s</td><td>56 / 5 / 0 / 1</td><td>14 / 1 / 0</td><td class='note'>degraded</td><td>/12Vext 12.00 V, VCC 5.00 V</td></tr>
+<tr><td>ecc83_tube_amp_k8</td><td>5 s</td><td>6 / 0 / 0 / 1</td><td>6 / 0 / 0</td><td class='note'>healthy</td><td>none found</td></tr>
+<tr><td>multichannel_mixer</td><td>8 s</td><td>87 / 5 / 16 / 0</td><td>11 / 0 / 0</td><td class='note'>healthy</td><td>+12V 12.00 V</td></tr>
+<tr><td>pic_programmer_k8</td><td>7 s</td><td>45 / 2 / 1 / 2</td><td>13 / 2 / 0</td><td class='note'>degraded</td><td>Net-(D1-A) 0.00 V, VCC 0.00 V</td></tr>
+<tr><td>royalblue54l_feather</td><td>10 s</td><td>34 / 2 / 7 / 1</td><td>19 / 2 / 0</td><td class='note'>degraded</td><td>VDD 0.00 V, VSYS 0.00 V, +BATT 0.00 V</td></tr>
+<tr><td>stickhub</td><td>8 s</td><td>51 / 0 / 19 / 9</td><td>11 / 2 / 0</td><td class='note'>degraded</td><td>VIN 0.00 V, +1V8 1.80 V, +5V 5.00 V</td></tr>
+<tr><td>synth_g4_6layer</td><td>20 s</td><td>13 / 2 / 0 / 0</td><td>17 / 1 / 0</td><td class='note'>degraded</td><td>+5V 5.00 V, +3V3 3.29 V</td></tr>
+<tr><td>synth_led_2layer</td><td>5 s</td><td>5 / 0 / 0 / 0</td><td>11 / 0 / 0</td><td class='note'>healthy</td><td>+9V 9.00 V</td></tr>
+<tr><td>synth_led_6layer</td><td>5 s</td><td>5 / 0 / 0 / 0</td><td>11 / 0 / 0</td><td class='note'>healthy</td><td>+9V 9.00 V</td></tr>
+<tr><td>synth_unknown_parts</td><td>4 s</td><td>0 / 0 / 0 / 4</td><td>2 / 1 / 0</td><td class='note'>degraded</td><td>none found</td></tr>
+<tr><td>tinytapeout_rp2040</td><td>30 s</td><td>99 / 12 / 8 / 1</td><td>22 / 0 / 0</td><td class='note'>healthy</td><td>VBUS 5.00 V, +3V3 3.29 V, +1V8 1.80 V</td></tr>
+<tr><td>video_4layer</td><td>41 s</td><td>142 / 2 / 10 / 21</td><td>14 / 2 / 0</td><td class='note'>degraded</td><td>+5V 5.00 V, +3.3V 3.30 V</td></tr>
+</table></div>
+  <p class="table-note">Part counts are how many parts were fully simulated, simplified, not modelled or unknown. A board with no firmware and no supply found shows an empty rail list. Verdicts are the twin's own health summary.</p>
+
+  <h2 class="section-h2">The ESC board in the twin</h2>
+  <p>
+    I pointed the twin at my STM32G431 ESC board. These are its viewers: per-net current, DC voltage from ngspice, and the thermal field of the 6-layer board.
+  </p>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/digital-twin/esc-current.jpg" alt="Per-net currents on the ESC board"
+           onerror="this.style.display='none'; this.parentNode.textContent='Per-net currents on the ESC board — assets/images/digital-twin/esc-current.jpg';">
+    </div>
+    <div class="media-caption">
+      <strong>Current flow, ESC board</strong>
+      Per-net currents from ngspice, drawn on the real copper.
+    </div>
+  </div>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/digital-twin/esc-voltage.jpg" alt="Per-net voltages on the ESC board"
+           onerror="this.style.display='none'; this.parentNode.textContent='Per-net voltages on the ESC board — assets/images/digital-twin/esc-voltage.jpg';">
+    </div>
+    <div class="media-caption">
+      <strong>Voltage map, ESC board</strong>
+      Per-net DC voltage from 0 to 16.8 V across 84 active nets.
+    </div>
+  </div>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/digital-twin/esc-thermal.jpg" alt="Thermal field of the ESC board"
+           onerror="this.style.display='none'; this.parentNode.textContent='Thermal field of the ESC board — assets/images/digital-twin/esc-thermal.jpg';">
+    </div>
+    <div class="media-caption">
+      <strong>Thermal field, ESC board</strong>
+      6-layer heat diffusion at 403.9 mW total. The hottest area, at 38.6 °C, is at the left end of the board, with the power stage cooler.
+    </div>
+  </div>
+  <ul>
+    <li><strong>Solder on tracks:</strong> a solder-covered track is modelled as copper and solder in parallel. On the ESC this lowers the mean pad-to-drain resistance of the six high-side FETs by 5.8 % at 0.1 mm and 15.1 % at 0.3 mm of solder.</li>
+    <li><strong>Firmware in the loop:</strong> the real firmware image runs in a virtual STM32G4 under Renode. A register-level checker with 26 rules runs it from reset to the first control loop and catches the three historic bugs of this firmware.</li>
+    <li><strong>What I am changing:</strong> Renode runs are too slow for a 48 kHz loop, so I am weighing a move back to my own host-compiled virtual STM32 for the ESC firmware.</li>
+  </ul>
+
+  <h2 class="section-h2">How AI was used</h2>
+  <ul>
+    <li><strong>Builder:</strong> AI agents did most of the coding, working from written task prompts. Each prompt asked for a specific change and named its pass limits before any code was changed.</li>
+    <li><strong>Referee and proof:</strong> the acceptance limits were frozen first and the results were checked against them. A step that failed the first time, such as the first solder model, was redone once and the limit was not changed.</li>
+    <li><strong>Me:</strong> the goals, the decisions and what counts as correct.</li>
+    <li><strong>Where it led:</strong> the twin's part classifier is also used inside <a href="pcbx.html">pcbx</a>, my offline placer and router for KiCad.</li>
+  </ul>
+
   <h2 class="section-h2">The hard part</h2>
   <p>
     The simulation wasn't the challenge — <strong>generalization</strong> was. Making it work for any

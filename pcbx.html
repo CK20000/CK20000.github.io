@@ -24,10 +24,10 @@
 <main class="project-page">
 
   <div class="hero-image">
-    <img src="assets/images/pcbx/placement-stickhub.png" alt="pcbx block placement of the stickhub board"
-         onerror="this.style.display='none'; this.parentNode.textContent='Placement — assets/images/pcbx/placement-stickhub.png';">
+    <img src="assets/images/pcbx/title.jpg" alt="pcbx placements of the stickhub and devobordo boards, and the automation benchmark board"
+         onerror="this.style.display='none'; this.parentNode.textContent='Title — assets/images/pcbx/title.jpg';">
   </div>
-  <div class="hero-caption">pcbx placing the stickhub board block by block, before any routing. Fixed parts are grey and each coloured region is one circuit block.</div>
+  <div class="hero-caption">Left to right: block placement of the stickhub and devobordo boards (placement only), and the front copper of the automation board, one of the 21 benchmark boards.</div>
 
   <div class="project-title-block">
     <h1>pcbx — Offline Placer and Router for KiCad</h1>
@@ -43,16 +43,37 @@
 
   <h2 class="section-h2">What it is</h2>
   <p>
-    pcbx is a rule-based placer and router for KiCad boards. Placement and routing are the slowest parts of my own PCB work,
+    pcbx is an experimental rule-based placer and router for KiCad boards. Placement and routing are the slowest parts of my own PCB work,
     so I wrote down how I do them and turned those notes into a tool. It uses no language model at run time and works on a
     plain PC: it is a rule engine over my layout notes, a block placer and a router. KiCad is only called through
     <code>kicad-cli</code> and KiCad's own Python. Every result is a copy in a run folder, and the board you give it is never overwritten.
   </p>
+
+  <h2 class="section-h2">How it started: the flight controller</h2>
   <p>
-    I built it as a multi-agent project. Six AI agent roles (a coordinator, three builders and two checkers) worked in one folder under written rules.
-    A builder never judges its own work: another role measures it with its own script on a frozen benchmark. I set the goals and the rules and made the decisions
-    along the way.
+    pcbx grew out of my <a href="h743-fc-revb.html">H743 flight controller</a>. I designed that board with an AI layout agent, and placement and routing were where it hurt.
+    The first routing attempt stalled at 61 open connections with a clean rule check. The board was short of via sites, not of track space, and three wide power trunks cut it into pockets.
+    I had the agent restart block by block, moved the board from 6 to 8 layers, tried an open-source router, routed the last nets by hand and finished with an optimiser pass.
+    The whole design took about four days, and the routing alone about two and a half.
   </p>
+  <p>
+    The agent could do the job, but only while I steered it, and the same kinds of mistake came back in each attempt. So I wrote every failure down with its lesson, for example
+    <em>"a fix that opens another net is not a fix"</em> and <em>"compute the clearance field once, not per point"</em>. After a few days those notes held more of what I knew about routing than any tool I had.
+  </p>
+  <p>
+    That gave me the idea. If the lessons are rules, a program can follow them without a model behind it. I split the notes into three kinds of data: hard rules that are never broken (35),
+    recovery recipes of the form "if blocked by X, try A, then B, then C", and cases, each a past failure with its fix written as a test (87, the first ones taken straight from the flight controller log).
+    I also chose to have it run offline with no language model, since I cannot host one on my PC, and I dropped the idea of training a model for now.
+  </p>
+
+  <h2 class="section-h2">How AI was used</h2>
+  <p>AI did a great deal of the work here, but it is not in the tool.</p>
+  <ul>
+    <li><strong>As the builder:</strong> AI coding agents wrote the code. I set the goals and the rules, and I made the decisions: what to build first, what to drop, which compromises to accept.</li>
+    <li><strong>As a team with separate jobs:</strong> six agent roles worked in one folder under written rules: a coordinator, three builders and two checkers. A builder never judged its own work. A checker measured it with its own script on a frozen benchmark.</li>
+    <li><strong>As a distiller:</strong> the AI helped turn my flight controller notes into the data files above: rules, recovery recipes and test cases.</li>
+    <li><strong>Not at run time:</strong> the finished tool has no model in it. The same board gives the same result, and every decision can be traced to a rule.</li>
+  </ul>
 
   <h2 class="section-h2">What it does</h2>
   <ul>
@@ -108,6 +129,20 @@
     <li><strong>Improvement loop:</strong> each change is made by one builder behind a switch and judged by a full benchmark. It is kept only if the total score rises and no board gets worse on DRC errors, routed percentage or a hard rule.</li>
     <li><strong>Knowledge base:</strong> 35 hard rules, weights and models, and 87 cases (each a past failure with its fix) from my own boards, 82 of them as passing tests.</li>
   </ul>
+
+  <h2 class="section-h2">Progress over the revisions</h2>
+  <p>
+    Total benchmark score (0 to 100) of each full run. The first bar is the same boards with their tracks stripped and no tool applied. The human bar is the same judge on the original layouts.
+  </p>
+  <div class="bars">
+    <div class="bar-row"><span class="lbl">stripped boards, no tool (1 Dec)</span><span class="track"><span class="fill" style="width:19.3%"></span></span><span class="val">19.3</span></div>
+    <div class="bar-row"><span class="lbl">first full run (2 Dec)</span><span class="track"><span class="fill" style="width:74.5%"></span></span><span class="val">74.5</span></div>
+    <div class="bar-row"><span class="lbl">new baseline (4 Dec)</span><span class="track"><span class="fill" style="width:77.5%"></span></span><span class="val">77.5</span></div>
+    <div class="bar-row human"><span class="lbl">original human layouts</span><span class="track"><span class="fill" style="width:81.5%"></span></span><span class="val">81.5</span></div>
+  </div>
+  <p>
+    Between 2 and 4 Dec the engine got several builder fixes, and the improvement loop tried nine single changes, each judged by a full benchmark. Three were kept and six were taken back because they did not raise the score or made a board worse. The first run scored 37 of the 39 rows, and the others scored all 39.
+  </p>
 
   <h2 class="section-h2">Benchmark results</h2>
   <div class="project-specs">

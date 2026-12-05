@@ -727,3 +727,18 @@ footer .accent { color: var(--accent); }
 .data-table td.bad { color: var(--warn); }
 .data-table .note { color: var(--text-dim); }
 .table-note { font-size: 12px; color: var(--text-dim); margin-top: -12px; margin-bottom: 18px; }
+
+/* ---------- layout helpers for mixed-proportion figures ---------- */
+.media-grid.top { align-items: start; }
+.media-stack { display: flex; flex-direction: column; gap: 24px; }
+.media-full.narrow { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+/* ---------- progress bars ---------- */
+.bars { margin: 18px 0 26px; font-family: var(--mono); font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: 230px 1fr 56px; gap: 12px; align-items: center; margin-bottom: 10px; }
+.bar-row .lbl { color: var(--text-dim); }
+.bar-row .track { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; height: 16px; overflow: hidden; }
+.bar-row .fill { height: 100%; background: var(--accent-2); }
+.bar-row.human .fill { background: var(--warn); }
+.bar-row .val { color: #fff; text-align: right; }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr 1fr 48px; } }
