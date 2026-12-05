@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PCB Digital Twin — Chanu Kalubowila</title>
+<title>KiCad PCB Digital Twin (Simulation Model) — Chanu Kalubowila</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
 
   <!-- ============================== TITLE ============================== -->
   <div class="project-title-block">
-    <h1>PCB Digital Twin</h1>
+    <h1>KiCad PCB Digital Twin (Simulation Model)</h1>
     <div class="meta">2025 – Present · Independent Research · <a href="https://github.com/CK20000/STM32-Digital-Twin-Project-Status-Architecture" target="_blank">GitHub ↗</a></div>
     <div class="project-specs">
       <span class="spec"><span class="k">boards tested:</span><span class="v">13, any KiCad board</span></span>
@@ -57,6 +57,12 @@
   </p>
 
   <!-- ============================== SEVEN VIEWERS ============================== -->
+  <h2 class="section-h2">What it is, and what it is not</h2>
+  <p>
+    This is a simulation model built from a board's design files, datasheet-based part models and stated assumptions. It has not been calibrated against measurements of a real board, so it is not a full digital twin and its numbers are predictions.
+    The reports list every part the twin could not model, and every value it had to assume.
+  </p>
+
   <h2 class="section-h2">Seven live viewers</h2>
   <p>
     Each viewer renders one physical quantity on the real PCB geometry. All seven subscribe to the
@@ -283,7 +289,7 @@
     <p>
       <strong>Fix:</strong> Compute per-segment trace resistance from the actual KiCad copper geometry
       (length, width, layer) and inject it back into the SPICE netlist between regulator outputs and
-      load nodes. Now the 5 V rail drops 25.5 mV under load — physically correct.
+      load nodes. Now the 5 V rail drops 25.5 mV under load — a plausible drop for that copper, not yet checked against a measurement.
     </p>
   </div>
 

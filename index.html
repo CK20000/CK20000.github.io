@@ -83,13 +83,13 @@
       <img src="assets/images/foc-esc-digital-twin/foc-dt-scope.jpg" alt="FOC ESC Digital Twin"
            onerror="this.style.display='none';">
     </div>
-    <h3>FOC ESC Digital Twin</h3>
-    <div class="card-meta">2026 – Present · SIL / HIL Simulation</div>
-    <div class="card-desc">Closed-loop 48 kHz FOC digital twin. Bridges bare-metal C firmware, C-Plant physics, 3D ground bounce, 6-layer thermal FDM, and real STM32G431 silicon benchmarking.</div>
+    <h3>FOC ESC Digital Twin (Pre-Hardware)</h3>
+    <div class="card-meta">2026 · Pre-hardware simulation model</div>
+    <div class="card-desc">Pre-hardware digital twin of my 6S ESC: sensorless FOC firmware against a C model of the motor and inverter, plus PCB heat and ground-bounce analysis. The board is not built yet, so every result is simulated.</div>
     <div class="card-specs">
       <span class="card-tag">48 kHz</span>
-      <span class="card-tag">7.2 µs compute</span>
-      <span class="card-tag">HIL</span>
+      <span class="card-tag">16/16 test groups</span>
+      <span class="card-tag">board not built</span>
     </div>
     <div class="card-cta">view project</div>
   </a>
@@ -99,9 +99,9 @@
       <img src="assets/images/digital-twin/dashboard.png" alt="Unified PCB digital twin dashboard"
            onerror="this.style.display='none';">
     </div>
-    <h3>KiCad PCB Digital Twin</h3>
+    <h3>KiCad PCB Digital Twin (Simulation Model)</h3>
     <div class="card-meta">2026 – Present · Independent Research</div>
-    <div class="card-desc">Physics-accurate digital twin that builds an ngspice model from any <code>.kicad_pcb</code> file, with real firmware on a virtual MCU and live thermal and current views. Tested on 13 boards.</div>
+    <div class="card-desc">Simulation model that builds an ngspice circuit from any <code>.kicad_pcb</code> file, with real firmware on a virtual MCU and live thermal and current views. Tested on 13 boards.</div>
     <div class="card-specs">
       <span class="card-tag">13 boards</span>
       <span class="card-tag">ngspice + Renode</span>

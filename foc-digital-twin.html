@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOC ESC Digital Twin — Chanu Kalubowila</title>
+<title>FOC ESC Pre-Hardware Digital Twin — Chanu Kalubowila</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,40 +30,60 @@
   <div class="hero-caption">Live PyQt6 dashboard — 48 kHz FOC loop visualizing PWM duty, phase currents, rotor angle, D/Q currents, and ADC ground bounce.</div>
 
   <div class="project-title-block">
-    <h1>FOC ESC Digital Twin</h1>
-    <div class="meta">2026 – Present · SIL & HIL Simulation Platform · STM32G431</div>
+    <h1>FOC ESC Digital Twin (Pre-Hardware)</h1>
+    <div class="meta">2026 · Simulation Model: SIL + PCB Analysis · STM32G431</div>
     <div class="project-specs">
       <span class="spec"><span class="k">loop:</span><span class="v">48 kHz</span></span>
-      <span class="spec"><span class="k">compute:</span><span class="v">1,224 cycles (7.2 µs)</span></span>
-      <span class="spec"><span class="k">physics:</span><span class="v">C-Plant (150k cycles/s)</span></span>
-      <span class="spec"><span class="k">thermal:</span><span class="v">6-layer PCB FDM</span></span>
-      <span class="spec"><span class="k">validation:</span><span class="v">Real-hardware benchmark</span></span>
+      <span class="spec"><span class="k">firmware tests:</span><span class="v">16 of 16 groups (simulated)</span></span>
+      <span class="spec"><span class="k">plant:</span><span class="v">C model, 150k cycles/s</span></span>
+      <span class="spec"><span class="k">PCB analysis:</span><span class="v">6-layer thermal + ground bounce</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">board not built yet</span></span>
     </div>
   </div>
 
-  <h2 class="section-h2">What it is</h2>
+  <h2 class="section-h2">What it is, and what it is not</h2>
   <p>
-    A high-fidelity digital twin for a custom 6S drone ESC. It runs a fully closed-loop simulation of a 
-    48 kHz Field Oriented Control (FOC) motor controller, combining bare-metal C firmware, a high-speed 
-    C-Plant physics engine, a Python-based thermal solver, and real-hardware validation on actual STM32G431 silicon.
+    A simulation model of a custom 3S to 6S drone ESC that I designed. It runs the sensorless FOC firmware (48 kHz, STM32G431) against a C model of the motor, inverter and battery,
+    and it analyses the ESC's 6-layer PCB for heat, ground bounce, copper resistance and switching loops.
   </p>
   <p>
-    This isn't just a control loop simulation. It is a complete Software-in-the-Loop (SIL) and Hardware-in-the-Loop (HIL) 
-    environment that models inverter dead-time, battery voltage sag, 3D ground bounce, and PCB heat diffusion in real-time.
+    <strong>It is a pre-hardware digital twin, not a full one.</strong> A true digital twin follows a built device and is calibrated against measurements of it. The ESC has not been built and tested yet, so nothing here has been compared with the real board.
+    The model's values come from datasheets, my PCB files and some stated assumptions (marked ASSUMED in the reports). Its numbers are predictions to be checked on the first board.
+    The only real-silicon measurement is the firmware's execution time on an STM32G431 dev board.
   </p>
 
-  <h2 class="section-h2">Key Engineering Achievements</h2>
+  <h2 class="section-h2">Key results (all simulated unless stated)</h2>
   <ul>
-    <li><strong>Real-Hardware Benchmarking:</strong> Proved flight-readiness by running the FOC loop for 240,000 iterations on the STM32G431, capturing a worst-case execution time of exactly <strong>1,224 cycles (7.2 µs)</strong> using the DWT cycle counter.</li>
-    <li><strong>C-Plant Physics Engine:</strong> Modeled the Permanent Magnet Synchronous Motor (PMSM), 200ns inverter dead-time distortion, MOSFET Rds(on) voltage drops, and battery sag in C, achieving over 150,000 simulation cycles per second.</li>
-    <li><strong>3D Ground Bounce HIL:</strong> Extracted real copper resistance from the PCB layout and injected differential ground bounce errors into the ADC measurements in real-time to see how the firmware handles physical noise.</li>
-    <li><strong>6-Layer Thermal FDM:</strong> Solved 6-layer PCB heat diffusion in real-time, calculating both conduction (I²R) and switching (Tr/Tf) losses based on FET datasheets.</li>
-    <li><strong>48 kHz Control Loop:</strong> Implemented I-f startup to drag the rotor from a dead stop, a Sliding Mode Observer (SMO) with Phase-Locked Loop (PLL), and Space Vector PWM.</li>
+    <li><strong>Firmware tested against a better plant:</strong> the original firmware passed 10 of 16 test groups on the original plant. On a more accurate plant that models the real timer and ADC registers, it passed 0 of 16 (strict) and 6 of 16 (ideal peripherals). After 15 tracked firmware changes, the final firmware passes <strong>16 of 16 groups</strong> on both board variants. The 125 cases and their seeds are the same each time.</li>
+    <li><strong>Start and tracking:</strong> the final firmware starts from all 50 seeded rotor angles. Observer angle error at 30 % throttle is 1.13° (the original, on the accurate plant with ideal peripherals: 14.8°). Phase-current distortion is about 1 %, against 9.1 % for the original in that case. A locked rotor is detected in 12.6 ms.</li>
+    <li><strong>Plant (C model):</strong> PWM-resolved inverter with dead time, body diodes, Rds(on) with temperature, DC-link and current-sense chain, and a motor with saturation, friction and cogging. Part values come from datasheets, with the assumed ones marked in <code>PLANT_SOURCES.md</code>.</li>
+    <li><strong>PCB analysis (my scripts and an AI model):</strong> a ground-bounce analyzer, a 6-layer thermal solver and a copper-resistance extractor, plus agent models for switching loops, bus ripple and voltage peaks.</li>
+    <li><strong>Rev B board, no part changed:</strong> four layout changes kept, three variants rejected. Ground bounce at 40 A falls from 73.8 mV to 40.1 mV, which my own script confirms. The modelled switch-node peak falls from 39.0 V to 33.6 V, and copper from battery to motor from 6.52 to 3.84 mΩ. These two come from agent models. DRC and ERC show 0 errors after every step.</li>
+    <li><strong>Timing on real silicon:</strong> the loop of the earlier firmware ran 240,000 iterations on an STM32G431, with a worst case of 1,224 cycles (7.2 µs) from the DWT counter. The final firmware is longer. It is <em>estimated</em>, not measured, at 1,455 cycles worst case, 60 % of the 3,541-cycle budget.</li>
+  </ul>
+
+  <h2 class="section-h2">What only the board can prove</h2>
+  <p>I wrote down what the simulation cannot settle. These are the first things to measure on the board:</p>
+  <ul>
+    <li><strong>Drain-source peak at turn-off:</strong> the model gives 34 V on the rev B board against a 40 V FET rating. It was 39 V on rev 1.</li>
+    <li><strong>DC-link capacitor ripple:</strong> the model puts 7.9 and 6.7 A rms through the two 470 µF capacitors at the current limit. Their rating is assumed to be about 2 A rms. No layout change fixes that, so it is a part question.</li>
+    <li><strong>Gate of the off FET:</strong> the Miller current lifts it to about 2.5 V at each turn-on of the opposite switch, close to the part's 1.7 to 2.1 V threshold.</li>
+    <li><strong>The rest:</strong> dead time, current-sample timing, the start sequence with a real propeller, the observer at 35 A, and FET temperature with real airflow.</li>
+  </ul>
+  <p>
+    The reports also record two corrections. The model first used a 60 V FET type, and the AOD4184A I use is rated 40 V, so the voltage margin is smaller than first thought. And the final firmware does not start on the original plant, which skipped the ADC offset calibration and mixed up the leg currents, so the accurate plant is the one to use.
+  </p>
+
+  <h2 class="section-h2">How AI was used</h2>
+  <ul>
+    <li><strong>AI agent:</strong> it built the more accurate plant, made the firmware changes and edited the PCB for rev B. It worked from a baseline snapshot, and every change is a patch with a changelog line. Rejected changes stay in the log.</li>
+    <li><strong>Judging:</strong> my own scripts were the judge wherever one could be. The PCB report says, row by row, which numbers my scripts confirm and which come only from the agent's models.</li>
+    <li><strong>Me:</strong> I decided what to build and what to keep, and I corrected the agent's three wrong assumptions (the FET type, the bulk capacitors and the solder on open copper).</li>
   </ul>
 
   <h2 class="section-h2">Simulation Layers</h2>
   <p>
-    The digital twin solves multiple physical domains simultaneously. The thermal model tracks heat across the copper layers, while the ground bounce model calculates the voltage differentials caused by high-current switching.
+    The model solves several physical domains together. The thermal model tracks heat across the copper layers, while the ground bounce model calculates the voltage differentials caused by high-current switching.
   </p>
 
   <div class="media-grid">
@@ -74,7 +94,7 @@
       </div>
       <div class="media-caption">
         <strong>6-Layer PCB Thermal FDM</strong>
-        Real-time heat diffusion across F_Cu, In1_Cu, In2_Cu, In3_Cu, In4_Cu, and B_Cu layers based on FET conduction and switching losses.
+        Simulated heat diffusion across F_Cu, In1_Cu, In2_Cu, In3_Cu, In4_Cu, and B_Cu layers based on FET conduction and switching losses.
       </div>
     </div>
     <div class="media-item">
@@ -84,14 +104,14 @@
       </div>
       <div class="media-caption">
         <strong>3D Tensor Ground Bounce</strong>
-        Real-time spatial mapping of differential ground bounce errors (mV) injected into the ADC measurements at 27.7 A.
+        Simulated spatial mapping of differential ground bounce errors (mV) injected into the ADC measurements at 27.7 A.
       </div>
     </div>
   </div>
 
-  <h2 class="section-h2">The Physical Hardware</h2>
+  <h2 class="section-h2">The Designed Hardware</h2>
   <p>
-    The digital twin is not a generic model—it simulates the exact thermal, parasitic, and ground bounce properties of this finalized custom PCB.
+    The model is not a generic one: it is built from the design files of this custom PCB (rev 1, with rev B changes analysed separately). The board itself has not been built yet.
   </p>
 
   <div class="media-grid">
@@ -112,24 +132,21 @@
       </div>
       <div class="media-caption">
         <strong>Bottom Layer</strong>
-        Ground plane, return paths, and thermal vias modeled in the HIL solver.
+        Ground plane, return paths, and thermal vias modeled in the PCB solver.
       </div>
     </div>
   </div>
 
-  <h2 class="section-h2">Real Silicon Validation</h2>
+  <h2 class="section-h2">Timing Measured on Real Silicon</h2>
   <p>
-    To prove the firmware is flight-ready, the `main.c` includes a Flash Readout Benchmark. It runs the control loop 
-    for exactly 5 seconds (240,000 iterations) and saves the worst-case execution time to the last 2KB page of Flash. 
-    Reading this data back via DFU confirmed the loop executes in exactly 1,224 cycles (7.2 µs) — well within the 
-    real-time budget.
+    <code>main.c</code> includes a flash readout benchmark. It runs the control loop for 5 seconds (240,000 iterations) and saves the worst-case execution time to the last 2 KB page of flash. Reading that page back over DFU gave 1,224 cycles (7.2 µs) for the earlier firmware, inside the real-time budget.
+    This is a single past measurement on an STM32G431. It does not carry over to the newer, longer firmware, which is only estimated.
   </p>
 
   <h2 class="section-h2">DShot Input on Real Silicon</h2>
   <p>
     The throttle input reaches the FOC through a DShot300 decoder that I wrote from scratch and tested on a WeAct
-    STM32G431 dev board. The ESC PCB itself has passed DFM checks and is now in manufacturing, so these tests
-    ran on the dev board with no gate driver or motor attached.
+    STM32G431 dev board. The ESC PCB has passed DFM checks but has not been built and tested yet, so these tests ran on the dev board with no gate driver or motor attached.
   </p>
   <ul>
     <li><strong>Raw 32-edge decoder:</strong> The earlier decoder waited for 42 edges and used GCR decoding, which is only used for the ESC's replies in bidirectional DShot. A normal DShot frame is 16 bits, or 32 edges, so I rewrote it to decode the raw frame.</li>
