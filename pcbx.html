@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pcbx: Offline Placer and Router for KiCad — Chanu Kalubowila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="brand"><a href="index.html">chanu@workbench</a></div>
+  <div class="links">
+    <a href="index.html">← all projects</a>
+    <a href="cv.pdf" target="_blank">cv.pdf</a>
+    <a href="https://github.com/CK20000" target="_blank">github</a>
+    <a href="mailto:chanuk@uom.lk">email</a>
+  </div>
+</nav>
+
+<main class="project-page">
+
+  <div class="hero-image">
+    <img src="assets/images/pcbx/placement-stickhub.png" alt="pcbx block placement of the stickhub board"
+         onerror="this.style.display='none'; this.parentNode.textContent='Placement — assets/images/pcbx/placement-stickhub.png';">
+  </div>
+  <div class="hero-caption">pcbx placing the stickhub board block by block, before any routing. Fixed parts are grey and each coloured region is one circuit block.</div>
+
+  <div class="project-title-block">
+    <h1>pcbx — Offline Placer and Router for KiCad</h1>
+    <div class="meta">Dec 2026 – Present · Expert-System EDA Tool · Python · KiCad 9</div>
+    <div class="project-specs">
+      <span class="spec"><span class="k">runtime:</span><span class="v">no LLM, fully offline</span></span>
+      <span class="spec"><span class="k">benchmark:</span><span class="v">39 rows, 21 boards</span></span>
+      <span class="spec"><span class="k">rules:</span><span class="v">35 hard rules, 87 cases</span></span>
+      <span class="spec"><span class="k">interface:</span><span class="v">CLI + KiCad toolbar plugin</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">under construction</span></span>
+    </div>
+  </div>
+
+  <h2 class="section-h2">What it is</h2>
+  <p>
+    pcbx is a rule-based placer and router for KiCad boards. Placement and routing are the slowest parts of my own PCB work,
+    so I wrote down how I do them and turned those notes into a tool. It uses no language model at run time and works on a
+    plain PC: it is a rule engine over my layout notes, a block placer and a router. KiCad is only called through
+    <code>kicad-cli</code> and KiCad's own Python. Every result is a copy in a run folder, and the board you give it is never overwritten.
+  </p>
+  <p>
+    I built it as a multi-agent project. Six AI agent roles (a coordinator, three builders and two checkers) worked in one folder under written rules.
+    A builder never judges its own work: another role measures it with its own script on a frozen benchmark. I set the goals and the rules and made the decisions
+    along the way.
+  </p>
+
+  <h2 class="section-h2">What it does</h2>
+  <ul>
+    <li><strong><code>pcbx rules</code>:</strong> classifies every net with a reason, estimates currents, and derives track widths and via counts from IPC-2152, plus impedance and spacing. It decides the layer plan and writes net classes and custom DRC rules. On 22 boards all 602 widths were within 0.12 % of my hand calculation.</li>
+    <li><strong><code>pcbx route</code>:</strong> routes critical nets first (power at the width its current needs, Kelvin pairs, differential pairs, crystals, fast nets on a layer with a reference plane), then the rest. It can use its own router or hand a board to an open-source router, whose copper must pass an adoption gate.</li>
+    <li><strong><code>pcbx place</code> / <code>pcbx all</code>:</strong> places a block, routes it, locks it, then moves on. A block that can't be fully routed is not locked and is named in the report.</li>
+    <li><strong><code>pcbx check</code>:</strong> the judge. It combines KiCad's DRC and parity with engineering checks (reference planes, parallel runs, decoupling distance, loop area, Kelvin sensing, current capacity, rails in one piece) and a hard-rule gate that decides whether a result may be handed out.</li>
+    <li><strong>KiCad plugin:</strong> a toolbar button in the PCB editor that runs the same commands on the saved board and shows the report. It is tested below the button, but the button itself has not yet been pressed on a screen.</li>
+  </ul>
+
+  <h2 class="section-h2">Placement results</h2>
+  <p>pcbx places one circuit block at a time, routes it, locks it, then moves to the next. These are placement-only views from the block loop.</p>
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/pcbx/placement-devobordo.png" alt="pcbx block placement of the devobordo board"
+             onerror="this.style.display='none'; this.parentNode.textContent='Placement — assets/images/pcbx/placement-devobordo.png';">
+      </div>
+      <div class="media-caption">
+        <strong>public_devobordo (open-source board)</strong>
+        Decoupling capacitors sit beside the pins they serve, and the connectors stay where the board file fixed them.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/pcbx/placement-stickhub.png" alt="pcbx block placement of the stickhub board"
+             onerror="this.style.display='none'; this.parentNode.textContent='Placement — assets/images/pcbx/placement-stickhub.png';">
+      </div>
+      <div class="media-caption">
+        <strong>stickhub</strong>
+        Each coloured region is one block. The MCU block sits in the middle and the fixed connectors stay grey.
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-h2">A bigger benchmark board</h2>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/placement-automation.jpg" alt="automation benchmark board, front and back copper"
+         onerror="this.style.display='none'; this.parentNode.textContent='Board — assets/images/pcbx/placement-automation.jpg';">
+  </div>
+  <div class="hero-caption">The automation board (92.4 × 113.4 mm, 143 parts), one of the 21 benchmark boards. This is its layer view, with front copper on the left and back copper on the right.</div>
+
+  <h2 class="section-h2">Tool progress</h2>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/progress-dashboard.png" alt="pcbx progress dashboard"
+         onerror="this.style.display='none'; this.parentNode.textContent='Dashboard — assets/images/pcbx/progress-dashboard.png';">
+  </div>
+  <div class="hero-caption">The live dashboard that tracked the phases and the six agent roles. This is an early snapshot from 1 Dec 2026, when the project stood at 20.5 %.</div>
+
+  <h2 class="section-h2">How it is measured</h2>
+  <ul>
+    <li><strong>Frozen benchmark:</strong> 39 rows from 21 boards, including three public KiCad boards. Each row is judged by the same script as the designer's own layout. Two further boards were drawn at random and set aside as a holdout, to be run once at the end.</li>
+    <li><strong>Improvement loop:</strong> each change is made by one builder behind a switch and judged by a full benchmark. It is kept only if the total score rises and no board gets worse on DRC errors, routed percentage or a hard rule.</li>
+    <li><strong>Knowledge base:</strong> 35 hard rules, weights and models, and 87 cases (each a past failure with its fix) from my own boards, 82 of them as passing tests.</li>
+  </ul>
+
+  <h2 class="section-h2">Benchmark results</h2>
+  <div class="project-specs">
+    <span class="spec"><span class="k">total score:</span><span class="v">77.5 (human layouts 81.5)</span></span>
+    <span class="spec"><span class="k">route rows:</span><span class="v">78.5 · 8 of 21 complete</span></span>
+    <span class="spec"><span class="k">place rows:</span><span class="v">76.4 · 5 of 18 complete</span></span>
+  </div>
+  <p>
+    The numbers below are from the latest full run (4 Dec 2026). Tier 1 boards are small and tier 3 are the hardest. "Human score" is the same judge applied to the original layout. Where a human board had no routing to compare (pw_test1 and pw_test2), its score is low and pcbx beats it by default. "Open" is the number of connections left unrouted.
+  </p>
+
+  <h3 class="section-h3">Route rows: tracks stripped, then routed again</h3>
+  <div class="table-wrap"><table class="data-table"><tr><th>board</th><th>tier</th><th>human score</th><th>pcbx score</th><th>routed %</th><th>open</th><th>DRC err</th><th>vias</th><th>time</th></tr>
+<tr><td>ecc83_tube_amp</td><td>1</td><td>98.3</td><td class=''>96.9</td><td>100.0</td><td>0</td><td>0</td><td>2</td><td>17 s</td></tr>
+<tr><td>public_devobordo</td><td>1</td><td>93.0</td><td class='bad'>65.1</td><td>72.8</td><td>37</td><td>1</td><td>59</td><td>213 s</td></tr>
+<tr><td>public_rp2040_minimal</td><td>1</td><td>88.5</td><td class=''>80.2</td><td>87.8</td><td>18</td><td>0</td><td>83</td><td>282 s</td></tr>
+<tr><td>pw_test1</td><td>1</td><td>21.7</td><td class='good'>100.0</td><td>100.0</td><td>0</td><td>0</td><td>0</td><td>17 s</td></tr>
+<tr><td>pw_test2</td><td>1</td><td>20.3</td><td class='good'>100.0</td><td>100.0</td><td>0</td><td>0</td><td>0</td><td>17 s</td></tr>
+<tr><td>synth_g4_6layer</td><td>1</td><td>80.2</td><td class='good'>95.0</td><td>100.0</td><td>0</td><td>0</td><td>23</td><td>27 s</td></tr>
+<tr><td>synth_led_2layer</td><td>1</td><td>87.1</td><td class='good'>99.4</td><td>100.0</td><td>0</td><td>0</td><td>4</td><td>14 s</td></tr>
+<tr><td>synth_led_6layer</td><td>1</td><td>88.8</td><td class='good'>100.0</td><td>100.0</td><td>0</td><td>0</td><td>6</td><td>18 s</td></tr>
+<tr><td>synth_unknown_parts</td><td>1</td><td>46.5</td><td class='good'>96.4</td><td>100.0</td><td>0</td><td>0</td><td>6</td><td>8 s</td></tr>
+<tr><td>complex_hierarchy</td><td>2</td><td>93.1</td><td class=''>89.4</td><td>100.0</td><td>0</td><td>0</td><td>58</td><td>86 s</td></tr>
+<tr><td>esc_rev1</td><td>2</td><td>82.4</td><td class='bad'>48.3</td><td>65.2</td><td>85</td><td>42</td><td>37</td><td>22 min</td></tr>
+<tr><td>foc_g431</td><td>2</td><td>72.6</td><td class='bad'>37.2</td><td>47.3</td><td>127</td><td>11</td><td>23</td><td>27 min</td></tr>
+<tr><td>multichannel_mixer</td><td>2</td><td>79.1</td><td class='good'>81.1</td><td>97.0</td><td>6</td><td>0</td><td>82</td><td>220 s</td></tr>
+<tr><td>pic_programmer</td><td>2</td><td>73.6</td><td class='good'>79.2</td><td>92.8</td><td>9</td><td>0</td><td>51</td><td>231 s</td></tr>
+<tr><td>public_motormonster</td><td>2</td><td>80.2</td><td class=''>73.5</td><td>83.3</td><td>41</td><td>0</td><td>68</td><td>11 min</td></tr>
+<tr><td>pw_foc_drive</td><td>2</td><td>95.1</td><td class=''>85.2</td><td>91.7</td><td>8</td><td>0</td><td>42</td><td>108 s</td></tr>
+<tr><td>royalblue54l_feather</td><td>2</td><td>81.5</td><td class=''>73.2</td><td>75.9</td><td>54</td><td>0</td><td>136</td><td>11 min</td></tr>
+<tr><td>stickhub</td><td>2</td><td>83.6</td><td class=''>74.1</td><td>81.4</td><td>42</td><td>0</td><td>54</td><td>82 s</td></tr>
+<tr><td>automation</td><td>3</td><td>84.9</td><td class=''>72.6</td><td>82.0</td><td>62</td><td>0</td><td>310</td><td>47 min</td></tr>
+<tr><td>h743_fc</td><td>3</td><td>95.6</td><td class='bad'>77.1</td><td>77.0</td><td>114</td><td>0</td><td>360</td><td>39 min</td></tr>
+<tr><td>video_4layer</td><td>3</td><td>89.6</td><td class='bad'>23.5</td><td>0.0</td><td>499</td><td>0</td><td>252</td><td>59 min</td></tr>
+</table></div>
+
+  <h3 class="section-h3">Place rows: parts unplaced, then placed and routed</h3>
+  <div class="table-wrap"><table class="data-table"><tr><th>board</th><th>tier</th><th>human score</th><th>pcbx score</th><th>routed %</th><th>open</th><th>DRC err</th><th>vias</th><th>time</th></tr>
+<tr><td>ecc83_tube_amp</td><td>1</td><td>98.3</td><td class=''>96.5</td><td>100.0</td><td>0</td><td>0</td><td>3</td><td>47 s</td></tr>
+<tr><td>public_devobordo</td><td>1</td><td>93.0</td><td class='bad'>72.8</td><td>74.3</td><td>35</td><td>0</td><td>58</td><td>383 s</td></tr>
+<tr><td>public_rp2040_minimal</td><td>1</td><td>86.0</td><td class=''>71.7</td><td>77.0</td><td>34</td><td>0</td><td>58</td><td>575 s</td></tr>
+<tr><td>synth_g4_6layer</td><td>1</td><td>80.2</td><td class='good'>99.2</td><td>100.0</td><td>0</td><td>0</td><td>21</td><td>62 s</td></tr>
+<tr><td>synth_led_2layer</td><td>1</td><td>87.1</td><td class='good'>99.4</td><td>100.0</td><td>0</td><td>0</td><td>4</td><td>20 s</td></tr>
+<tr><td>synth_led_6layer</td><td>1</td><td>88.8</td><td class='good'>100.0</td><td>100.0</td><td>0</td><td>0</td><td>6</td><td>23 s</td></tr>
+<tr><td>complex_hierarchy</td><td>2</td><td>93.1</td><td class=''>92.9</td><td>100.0</td><td>0</td><td>0</td><td>63</td><td>265 s</td></tr>
+<tr><td>esc_rev1</td><td>2</td><td>82.4</td><td class='bad'>50.6</td><td>52.9</td><td>115</td><td>1</td><td>65</td><td>57 min</td></tr>
+<tr><td>foc_g431</td><td>2</td><td>72.6</td><td class=''>68.2</td><td>70.1</td><td>72</td><td>0</td><td>83</td><td>44 min</td></tr>
+<tr><td>multichannel_mixer</td><td>2</td><td>79.1</td><td class='good'>93.4</td><td>97.5</td><td>5</td><td>0</td><td>155</td><td>18 min</td></tr>
+<tr><td>pic_programmer</td><td>2</td><td>73.6</td><td class='good'>83.2</td><td>92.8</td><td>9</td><td>0</td><td>71</td><td>15 min</td></tr>
+<tr><td>public_motormonster</td><td>2</td><td>80.2</td><td class=''>74.6</td><td>81.4</td><td>46</td><td>0</td><td>89</td><td>33 min</td></tr>
+<tr><td>pw_foc_drive</td><td>2</td><td>95.1</td><td class='bad'>77.9</td><td>85.4</td><td>14</td><td>0</td><td>35</td><td>360 s</td></tr>
+<tr><td>royalblue54l_feather</td><td>2</td><td>81.5</td><td class=''>70.8</td><td>74.1</td><td>58</td><td>0</td><td>158</td><td>32 min</td></tr>
+<tr><td>stickhub</td><td>2</td><td>83.6</td><td class=''>72.9</td><td>77.9</td><td>50</td><td>0</td><td>69</td><td>573 s</td></tr>
+<tr><td>automation</td><td>3</td><td>84.9</td><td class='bad'>58.2</td><td>69.0</td><td>107</td><td>2</td><td>113</td><td>113 min</td></tr>
+<tr><td>h743_fc</td><td>3</td><td>95.6</td><td class='bad'>66.7</td><td>72.2</td><td>138</td><td>0</td><td>306</td><td>51 min</td></tr>
+<tr><td>video_4layer</td><td>3</td><td>89.6</td><td class='bad'>25.9</td><td>0.0</td><td>499</td><td>0</td><td>244</td><td>119 min</td></tr>
+</table></div>
+  <p class="table-note">Orange means more than 15 points below the human layout. video_4layer routed nothing and is the worst row. The two ESC boards (esc_rev1, foc_g431) are also far behind; the power-width rule below is part of that story.</p>
+
+  <h2 class="section-h2">What it can't do yet</h2>
+  <ul>
+    <li><strong>No routability guarantee:</strong> the placer does not guarantee that a board can be routed. It reports which block it could not route.</li>
+    <li><strong>Dense power boards:</strong> on my ESC board the power nets cannot meet the width rule at the board's size, and pcbx refuses to lay narrower copper. My own layout fails the same check, so this needs a design decision, not a tuning.</li>
+    <li><strong>Holdout not yet run:</strong> the final evaluation on the two held-out boards is still to come, and its numbers will be added here.</li>
+    <li><strong>KiCad 10:</strong> the file reader handles it, but the program is untested there. Only KiCad 9.0.6 is installed on my PC.</li>
+  </ul>
+
+  <div class="project-cta">
+    <a href="digital-twin.html">→ KiCad PCB Digital Twin</a>
+    <a href="h743-flight-controller.html">→ H743 Flight Controller</a>
+    <a href="index.html">← all projects</a>
+  </div>
+
+</main>
+
+<footer>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.lk">chanuk@uom.lk</a></div>
+</footer>
+
+</body>
+</html>

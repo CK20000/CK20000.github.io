@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H743 Flight Controller PCB, Rev B — Chanu Kalubowila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="brand"><a href="index.html">chanu@workbench</a></div>
+  <div class="links">
+    <a href="index.html">← all projects</a>
+    <a href="cv.pdf" target="_blank">cv.pdf</a>
+    <a href="https://github.com/CK20000" target="_blank">github</a>
+    <a href="mailto:chanuk@uom.lk">email</a>
+  </div>
+</nav>
+
+<main class="project-page">
+
+  <div class="hero-image">
+    <img src="assets/images/h743-fc-revb/top-3d.jpg" alt="H743 flight controller Rev B, top side"
+         onerror="this.style.display='none'; this.parentNode.textContent='Top side — assets/images/h743-fc-revb/top-3d.jpg';">
+  </div>
+  <div class="hero-caption">Rev B, top side (rendered from the board file): STM32H743, the OSD and flash chips, and the 46 edge pads of a 36 × 36 mm board.</div>
+
+  <div class="project-title-block">
+    <h1>H743 Flight Controller PCB, Rev B</h1>
+    <div class="meta">Nov 2026 · 36 × 36 mm FPV Flight Controller · STM32H743 · KiCad 9</div>
+    <div class="project-specs">
+      <span class="spec"><span class="k">board:</span><span class="v">36 × 36 mm, 8 layers</span></span>
+      <span class="spec"><span class="k">parts:</span><span class="v">216 footprints, 67 BOM lines</span></span>
+      <span class="spec"><span class="k">checks:</span><span class="v">DRC 0 · ERC 0 · parity 0</span></span>
+      <span class="spec"><span class="k">analysis:</span><span class="v">43 findings, 5 of 6 high fixed</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">designed, not built</span></span>
+    </div>
+  </div>
+
+  <h2 class="section-h2">What it is</h2>
+  <p>
+    A flight controller for Betaflight, iNAV and ArduPilot, built around an STM32H743. It has redundant IMUs (ICM-42688-P and BMI270) and two barometers,
+    two buck converters (5 V, and 10 V for a video transmitter with an on/off switch), USB-C, an AT7456E OSD chip and a W25Q128 flash chip. It is built for JLCPCB assembly.
+  </p>
+  <p>
+    I designed this with an AI layout agent (Vector) to test how far such a tool can go. My part was the requirements, the review, every design decision and the verification.
+    The agent did the implementation. I did not order the board. <strong>Every figure on this page is calculated, not measured.</strong>
+  </p>
+
+  <h2 class="section-h2">Key results</h2>
+  <ul>
+    <li><strong>Fully routed, clean checks:</strong> Rev A and Rev B both finish with 0 DRC errors, 0 unconnected items, 0 ERC errors and 0 schematic-parity errors. My own acceptance checker passes 99 of 126 items, with the 27 others accepted and recorded one by one.</li>
+    <li><strong>Analysis:</strong> a 63-page analysis of Rev A (DC, thermal, transient, power delivery, signal integrity, derating, firmware readiness) produced 43 findings: 0 critical, 6 high, 14 medium and 23 low.</li>
+    <li><strong>Five of six high findings fixed in Rev B:</strong> the battery pad now has four vias, both converter inductors now have the values their datasheets ask for (1.5 µH and 3.3 µH), and the out-of-stock converters, barometer and small parts are replaced by stocked ones (the MCU itself must be bought or consigned).</li>
+    <li><strong>USB hot-plug:</strong> the simulated voltage peak at the USB mux input falls from 9.04 V to 5.05 V, against a 6.0 V limit. I checked 1,260 circuit-simulation corners for this.</li>
+    <li><strong>Signal integrity:</strong> Rev B puts ground pours on two more signal layers. Over the 23 fast nets, the track length with no ground copper directly above or below falls from 93.2 mm to 48.4 mm.</li>
+    <li><strong>Thermal model:</strong> the typical FPV load is 3.14 W. The 5 V converter runs 1.6 to 2.4 K cooler in Rev B, and the 10 V inductor runs 2 K warmer at typical load (10 K at the design maximum). No thermal verdict changes.</li>
+    <li><strong>Documented:</strong> a 115-page Rev A design report, a 63-page analysis addendum, and a 19-page Rev B change report with before and after pictures.</li>
+  </ul>
+
+  <h2 class="section-h2">Rev A to Rev B</h2>
+  <div class="hero-image">
+    <img src="assets/images/h743-fc-revb/before-after-top.jpg" alt="Top side, Rev A and Rev B"
+         onerror="this.style.display='none'; this.parentNode.textContent='Rev A vs Rev B — assets/images/h743-fc-revb/before-after-top.jpg';">
+  </div>
+  <div class="hero-caption">Top side, Rev A (left) and Rev B (right). Window 1 is the battery pad vias, 2 a decoupling capacitor and 3 the USB VBUS damper. Rev B keeps the same outline, placement and 8-layer build.</div>
+
+  <p>
+    Rev B is Rev A with the analysis findings worked in as far as possible without moving a part. That meant new part values, four new small parts, a new land pattern for one inductor,
+    20 more vias, a few short tracks, ground pours on the signal layers and a new route for two SPI nets. I made five decisions on the way (inductor, VBUS protection, transmitter switch and others), each backed by a pre-check.
+  </p>
+
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/h743-fc-revb/thermal.jpg" alt="Thermal model, Rev A against Rev B"
+             onerror="this.style.display='none'; this.parentNode.textContent='Thermal model, Rev A against Rev B — assets/images/h743-fc-revb/thermal.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Thermal model, Rev A vs Rev B</strong>
+        Calculated temperatures at 25 °C ambient for two load cases. Red lines mark each part's limit.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/h743-fc-revb/pours-in4-in5.jpg" alt="Ground pours on In4 and In5"
+             onerror="this.style.display='none'; this.parentNode.textContent='Ground pours on In4 and In5 — assets/images/h743-fc-revb/pours-in4-in5.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Ground pours on In4 and In5</strong>
+        The new pours in Rev B that give the fast nets a ground reference.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/h743-fc-revb/power-regions.jpg" alt="In3 power regions"
+             onerror="this.style.display='none'; this.parentNode.textContent='In3 power regions — assets/images/h743-fc-revb/power-regions.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Power layer (In3)</strong>
+        Separate copper regions for the battery, 5 V, 3.3 V and 10 V rails.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/h743-fc-revb/spi-routes.jpg" alt="SPI routes before and after"
+             onerror="this.style.display='none'; this.parentNode.textContent='SPI routes before and after — assets/images/h743-fc-revb/spi-routes.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>SPI routes, before and after</strong>
+        SPI3_SCK left In4 completely and SPI2_MISO kept 6.43 mm there.
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-h2">The board</h2>
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/h743-fc-revb/top-3d.jpg" alt="Rev B top side"
+             onerror="this.style.display='none'; this.parentNode.textContent='Rev B top side — assets/images/h743-fc-revb/top-3d.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Top side</strong>
+        MCU, OSD, flash and sensors, with the edge pads for motors, receiver and battery.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/h743-fc-revb/bottom-3d.jpg" alt="Rev B bottom side"
+             onerror="this.style.display='none'; this.parentNode.textContent='Rev B bottom side — assets/images/h743-fc-revb/bottom-3d.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Bottom side</strong>
+        Both converters, the power parts and the SWD contacts.
+      </div>
+    </div>
+  </div>
+  <p>
+    Rev B has 216 footprints (Rev A 212), 469 vias (449) and 151 fitted parts (147) on 67 BOM lines, each with an LCSC number. The stack-up is JLCPCB's default 8-layer 1.6 mm build, with no impedance-controlled nets.
+  </p>
+
+  <h2 class="section-h2">What is still open</h2>
+  <ul>
+    <li><strong>Not built:</strong> nothing has been ordered or measured. The change report includes a bring-up plan with the ratings to use until the board has been measured.</li>
+    <li><strong>One high finding remains (DC-2):</strong> the 10 V transmitter path still has single vias carrying the full load, and fixing it needs a part to move. That is a Rev C job.</li>
+    <li><strong>Accepted compromises:</strong> 6.43 mm of SPI2_MISO stays on In4, and the longer SPI routes and the 30 removed pour islands are listed as open decisions in the report.</li>
+  </ul>
+
+  <div class="project-cta">
+    <a href="h743-flight-controller.html">→ The earlier H743 Betaflight port</a>
+    <a href="pcbx.html">→ pcbx, the placer and router I built from this work</a>
+    <a href="index.html">← all projects</a>
+  </div>
+
+</main>
+
+<footer>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.lk">chanuk@uom.lk</a></div>
+</footer>
+
+</body>
+</html>
