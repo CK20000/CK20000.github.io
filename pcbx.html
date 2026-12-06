@@ -31,13 +31,14 @@
 
   <div class="project-title-block">
     <h1>pcbx — Offline Placer and Router for KiCad</h1>
-    <div class="meta">Dec 2026 – Present · Expert-System EDA Tool · Python · KiCad 9</div>
+    <div class="meta">Dec 2026 · Expert-System EDA Tool · Python · KiCad 9</div>
     <div class="project-specs">
       <span class="spec"><span class="k">runtime:</span><span class="v">no LLM, fully offline</span></span>
       <span class="spec"><span class="k">benchmark:</span><span class="v">39 rows, 21 boards</span></span>
       <span class="spec"><span class="k">rules:</span><span class="v">35 hard rules, 87 cases</span></span>
       <span class="spec"><span class="k">interface:</span><span class="v">CLI + KiCad toolbar plugin</span></span>
-      <span class="spec"><span class="k">status:</span><span class="v">under construction</span></span>
+      <span class="spec"><span class="k">holdout:</span><span class="v">2 boards, run once, 3 of 4 rows scored</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">finished 6 Dec 2026, experimental</span></span>
     </div>
   </div>
 
@@ -48,6 +49,18 @@
     plain PC: it is a rule engine over my layout notes, a block placer and a router. KiCad is only called through
     <code>kicad-cli</code> and KiCad's own Python. Every result is a copy in a run folder, and the board you give it is never overwritten.
   </p>
+
+  <h2 class="section-h2">Where it ended</h2>
+  <p>
+    The run was closed on 6 Dec 2026 with all 66 checklist items verified, all 85 test modules green (2,130 tests, 2,125 passed, 5 skipped) and the two held-out boards run once.
+    pcbx is a working tool, not a replacement for a designer. Its best results are routing a board on my own placement and small or simple boards.
+    On real, dense boards it is still about 10 points behind a human layout and leaves roughly a fifth of the connections unrouted. The numbers below show both sides.
+  </p>
+  <div class="project-specs">
+    <span class="spec"><span class="k">last full run (39 rows):</span><span class="v">pcbx 77.5, designers 81.5</span></span>
+    <span class="spec"><span class="k">without 3 rows that have no real human routing:</span><span class="v">pcbx 75.7, designers 85.9</span></span>
+    <span class="spec"><span class="k">rows fully routed, no DRC error:</span><span class="v">10 of 36</span></span>
+  </div>
 
   <h2 class="section-h2">How it started: the flight controller</h2>
   <p>
@@ -79,9 +92,9 @@
   <ul>
     <li><strong><code>pcbx rules</code>:</strong> classifies every net with a reason, estimates currents, and derives track widths and via counts from IPC-2152, plus impedance and spacing. It decides the layer plan and writes net classes and custom DRC rules. On 22 boards all 602 widths were within 0.12 % of my hand calculation.</li>
     <li><strong><code>pcbx route</code>:</strong> routes critical nets first (power at the width its current needs, Kelvin pairs, differential pairs, crystals, fast nets on a layer with a reference plane), then the rest. It can use its own router or hand a board to an open-source router, whose copper must pass an adoption gate.</li>
-    <li><strong><code>pcbx place</code> / <code>pcbx all</code>:</strong> places a block, routes it, locks it, then moves on. A block that can't be fully routed is not locked and is named in the report.</li>
+    <li><strong><code>pcbx place</code> / <code>pcbx all</code>:</strong> places a block, routes it, locks it, then moves on. A block that can't be fully routed is not locked and is named in the report. If the board has no closed outline on Edge.Cuts, they place nothing and stop with exit code 5 and a message to draw one.</li>
     <li><strong><code>pcbx check</code>:</strong> the judge. It combines KiCad's DRC and parity with engineering checks (reference planes, parallel runs, decoupling distance, loop area, Kelvin sensing, current capacity, rails in one piece) and a hard-rule gate that decides whether a result may be handed out.</li>
-    <li><strong>KiCad plugin:</strong> a toolbar button in the PCB editor that runs the same commands on the saved board and shows the report. It is tested below the button, but the button itself has not yet been pressed on a screen.</li>
+    <li><strong>KiCad plugin:</strong> a toolbar button in the PCB editor that runs the same commands on the saved board and shows the report. It was driven by real clicks in KiCad 9.0.6 once. The box that asks for a board size when there is no outline was tested only through its code and has not been seen in a real KiCad window.</li>
   </ul>
 
   <h2 class="section-h2">Placement results</h2>
@@ -118,31 +131,40 @@
 
   <h2 class="section-h2">Tool progress</h2>
   <div class="hero-image">
-    <img src="assets/images/pcbx/progress-dashboard.png" alt="pcbx progress dashboard"
+    <img src="assets/images/pcbx/progress-dashboard.png" alt="pcbx progress dashboard, all phases done"
          onerror="this.style.display='none'; this.parentNode.textContent='Dashboard — assets/images/pcbx/progress-dashboard.png';">
   </div>
-  <div class="hero-caption">The progress dashboard, drawn from the project's progress file as of 5 Dec 2026: 60 of 66 checklist items verified, 88.7 % overall. Phases 0 to 6 are done. The self-improvement loop and the final holdout run are still ahead.</div>
+  <div class="hero-caption">The progress dashboard drawn from the project's final progress file (6 Dec 2026): 66 of 66 checklist items done and verified, all eight phases done. It measures the checklist, not how good the tool is; the sections below do that.</div>
 
   <h2 class="section-h2">How it is measured</h2>
   <ul>
-    <li><strong>Frozen benchmark:</strong> 39 rows from 21 boards, including three public KiCad boards. Each row is judged by the same script as the designer's own layout. Two further boards were drawn at random and set aside as a holdout, to be run once at the end.</li>
-    <li><strong>Improvement loop:</strong> each change is made by one builder behind a switch and judged by a full benchmark. It is kept only if the total score rises and no board gets worse on DRC errors, routed percentage or a hard rule.</li>
-    <li><strong>Knowledge base:</strong> 35 hard rules, weights and models, and 87 cases (each a past failure with its fix) from my own boards, 82 of them as passing tests.</li>
+    <li><strong>Frozen benchmark:</strong> 39 rows from 21 boards, including three public KiCad boards. Each row is judged by the same script as the designer's own layout. A <em>route</em> row strips the tracks and routes the board on the designer's placement. A <em>place</em> row lets pcbx place the parts and then route.</li>
+    <li><strong>Holdout:</strong> two further boards were drawn at random and set aside. They were run once, at the end, on the final tree (results below). One test started the evaluation's code by mistake on the first day; it showed nobody anything and the report records it.</li>
+    <li><strong>Improvement loop:</strong> each change is made by one builder behind a switch and judged on every row it can move. It is kept only if the score rises and no board gets worse on DRC errors, routed percentage or a hard rule.</li>
+    <li><strong>Knowledge base:</strong> 35 hard rules, weights and models, and 161 cases (each a past failure with its fix). 86 of the cases have a passing test; the others are partly tested or still to do.</li>
   </ul>
 
   <h2 class="section-h2">Progress over the revisions</h2>
   <p>
     Total benchmark score (0 to 100) of each full run. The first bar is the same boards with their tracks stripped and no tool applied. The human bar is the same judge on the original layouts.
+    The last bar is an estimate, not a measurement: it is the 4 Dec result plus the separate gains of the five changes kept afterwards. A full run of the 39 rows with everything together was not made, because it takes six to eight hours on my PC.
   </p>
   <div class="bars">
     <div class="bar-row"><span class="lbl">stripped boards, no tool (1 Dec)</span><span class="track"><span class="fill" style="width:19.3%"></span></span><span class="val">19.3</span></div>
     <div class="bar-row"><span class="lbl">first full run (2 Dec)</span><span class="track"><span class="fill" style="width:74.5%"></span></span><span class="val">74.5</span></div>
-    <div class="bar-row"><span class="lbl">new baseline (4 Dec)</span><span class="track"><span class="fill" style="width:77.5%"></span></span><span class="val">77.5</span></div>
+    <div class="bar-row"><span class="lbl">last full run (4 Dec)</span><span class="track"><span class="fill" style="width:77.5%"></span></span><span class="val">77.5</span></div>
+    <div class="bar-row"><span class="lbl">estimate with all kept changes</span><span class="track"><span class="fill" style="width:78.6%"></span></span><span class="val">~78.6</span></div>
     <div class="bar-row human"><span class="lbl">original human layouts</span><span class="track"><span class="fill" style="width:81.5%"></span></span><span class="val">81.5</span></div>
   </div>
   <p>
-    Between 2 and 4 Dec the engine got several builder fixes, and the improvement loop tried nine single changes, each judged by a full benchmark. Three were kept and six were taken back because they did not raise the score or made a board worse. The first run scored 37 of the 39 rows, and the others scored all 39.
+    The improvement loop judged 17 candidates: 8 were kept, 7 were not kept and 2 were withdrawn before they were judged. Three of the kept ones were judged before the 4 Dec run, so their effect is already inside 77.5.
+    The five kept afterwards add +1.108 on the mean of the 39 rows, as a sum of single-row comparisons. The biggest of them is a second router on two-layer boards (+0.48 on the mean, +18.7 points over twelve rows, with one row, devobordo, getting 1.6 points worse). One candidate that tried to tie hanging zones to their net with vias was rejected on the last day because it made a board worse on routed percentage.
   </p>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/plot-loop-gain.png" alt="Judged gain of each improvement-loop candidate"
+         onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/plot-loop-gain.png';">
+  </div>
+  <div class="hero-caption">Judged gain per loop candidate, in points on the mean of the 39 rows (green: kept). The lower five were judged as pairs on single rows after the 4 Dec run, so their sum was never measured in one run.</div>
 
   <h2 class="section-h2">Benchmark results</h2>
   <div class="project-specs">
@@ -151,7 +173,7 @@
     <span class="spec"><span class="k">place rows:</span><span class="v">76.4 · 5 of 18 complete</span></span>
   </div>
   <p>
-    The numbers below are from the latest full run (4 Dec 2026). Tier 1 boards are small and tier 3 are the hardest. "Human score" is the same judge applied to the original layout. Where a human board had no routing to compare (pw_test1 and pw_test2), its score is low and pcbx beats it by default. "Open" is the number of connections left unrouted.
+    The numbers below are from the last full run of all 39 rows (4 Dec 2026), before the loop's last five kept changes. Tier 1 boards are small and tier 3 are the hardest. "Human score" is the same judge applied to the original layout. Three rows (pw_test1, pw_test2 and synth_unknown_parts) are test boards with no real human routing, so the human score there is only 20 to 47 and pcbx beats it by default. "Open" is the number of connections left unrouted.
   </p>
 
   <h3 class="section-h3">Route rows: tracks stripped, then routed again</h3>
@@ -202,12 +224,85 @@
 </table></div>
   <p class="table-note">Orange means more than 15 points below the human layout. video_4layer routed nothing and is the worst row. The two ESC boards (esc_rev1, foc_g431) are also far behind; the power-width rule below is part of that story.</p>
 
-  <h2 class="section-h2">What it can't do yet</h2>
+  <h3 class="section-h3">The same run without the three rows that have no real human routing</h3>
+  <p>
+    Those three rows lift pcbx's average. Leaving them out leaves 36 rows (18 route and 18 place), computed from the same results file:
+  </p>
+  <div class="project-specs">
+    <span class="spec"><span class="k">mean score:</span><span class="v">pcbx 75.7, designers 85.9</span></span>
+    <span class="spec"><span class="k">connections routed (mean):</span><span class="v">pcbx 80.0 %, designers 99.7 %</span></span>
+    <span class="spec"><span class="k">complete, no DRC error:</span><span class="v">10 of 36 rows</span></span>
+    <span class="spec"><span class="k">pcbx scores higher:</span><span class="v">10 rows, 6 on small synthetic boards</span></span>
+  </div>
+  <p>
+    The four other rows where pcbx scores higher are on two small real boards, multichannel_mixer and pic_programmer. Route rows alone come out at 75.1 against 86.0 and place rows at 76.4 against 85.8, so the gap is about the same for routing and for placement.
+  </p>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/plot-score-per-row.png" alt="Score per row against the human design, route and place rows"
+         onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/plot-score-per-row.png';">
+  </div>
+  <div class="hero-caption">Score of every row against the designer's layout (blue: pcbx, gold: the designer, same judge). The four holdout rows are on the right.</div>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/plot-routed-per-board.png" alt="Routed percentage per board"
+         onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/plot-routed-per-board.png';">
+  </div>
+  <div class="hero-caption">Share of connections routed per board. video_4layer reads 0 % because KiCad lists at most 499 open connections; by the run's own count about 30 % of its 1,458 connections were routed.</div>
+  <p>
+    On routing alone, using the designer's own placement, pcbx's router is competitive with open-source routers: on the 21 route rows of the 2 Dec benchmark its own router scored 75.1, the best of four open-source routers 75.4 and Freerouting alone 74.6, against 77.9 for the designers' boards.
+  </p>
+
+  <h2 class="section-h2">Holdout: two boards it was never tuned on</h2>
+  <p>
+    Two boards were drawn at random on the first day and set aside. They were run once, on the final version of the tool (6 Dec 2026), and nothing was changed afterwards.
+  </p>
+  <div class="table-wrap"><table class="data-table"><tr><th>row</th><th>pcbx score</th><th>designer score</th><th>routed %</th><th>open</th><th>DRC errors (pcbx / designer)</th></tr>
+<tr><td>sensor_board, route</td><td class='good'>91.2</td><td>93.9</td><td>100.0</td><td>0</td><td>0 / 0</td></tr>
+<tr><td>sensor_board, place + route</td><td class=''>90.5</td><td>93.9</td><td>97.3</td><td>4</td><td>0 / 0</td></tr>
+<tr><td>tinytapeout_rp2040, route</td><td class=''>81.1</td><td>80.6</td><td>85.6</td><td>72</td><td>0 / 75</td></tr>
+<tr><td>tinytapeout_rp2040, place + route</td><td class='bad'>no result</td><td>80.6</td><td>-</td><td>-</td><td>- / 95</td></tr>
+</table></div>
+  <p class="table-note">The three scored rows average 87.6 against 89.4 for the designers' layouts. The runner counts the missing row as zero, which gives 65.7 over the four rows.</p>
   <ul>
-    <li><strong>No routability guarantee:</strong> the placer does not guarantee that a board can be routed. It reports which block it could not route.</li>
+    <li><strong>The sensor board is a good result:</strong> 91 against 94, fully routed with no DRC error on the route row.</li>
+    <li><strong>The rp2040 route row scores higher than the designer only on the scoring rules:</strong> pcbx left 72 connections unrouted (86 % routed), while the designer's board is complete apart from one connection but has 75 DRC errors, which the score punishes more.</li>
+    <li><strong>The missing row is pcbx's own stop, not a measured placement failure:</strong> the new outline check (added the same morning) found a 9.24 mm gap in the board's own Edge.Cuts drawings and stopped after three seconds. The check ignores drawings that belong to footprints, so it may have refused a board KiCad accepts. Whether this board's outline closes that way was not measured. The builder and the checker had both named this limit when the check was built, and it was not fixed before the run. The row stays as it came out.</li>
+  </ul>
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box"><img src="assets/images/pcbx/holdout-sensor-route-before.jpg" alt="sensor_board input, tracks stripped"></div>
+      <div class="media-caption"><strong>sensor_board, input</strong>The holdout board with its tracks removed.</div>
+    </div>
+    <div class="media-item">
+      <div class="media-box"><img src="assets/images/pcbx/holdout-sensor-route-after.jpg" alt="sensor_board routed by pcbx"></div>
+      <div class="media-caption"><strong>sensor_board, routed by pcbx</strong>All connections routed, 204 vias (the designer's board has 104). A second router was used on this two-layer board.</div>
+    </div>
+  </div>
+
+  <h2 class="section-h2">The flight controller, routed by pcbx</h2>
+  <p>
+    The H743 flight controller is one of the dense boards where pcbx is still far behind: on the route row it scored 77.1 against 95.6 for my own layout, with 77 % of the connections routed and 114 open.
+  </p>
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box"><img src="assets/images/pcbx/h743-route-before.jpg" alt="H743 flight controller input, tracks stripped"></div>
+      <div class="media-caption"><strong>Input</strong>The eight copper layers with tracks removed.</div>
+    </div>
+    <div class="media-item">
+      <div class="media-box"><img src="assets/images/pcbx/h743-route-after.jpg" alt="H743 flight controller routed by pcbx"></div>
+      <div class="media-caption"><strong>Routed by pcbx</strong>Result of the 4 Dec run. Nothing like a finished board: 114 connections remain open.</div>
+    </div>
+  </div>
+
+
+  <h2 class="section-h2">Where it falls short</h2>
+  <ul>
+    <li><strong>Dense real boards:</strong> on the benchmark's real boards it is about 10 points behind the designers and routes about 80 % of the connections, so a board from pcbx usually needs finishing by hand. The placer has no routability guarantee and reports which block it could not route.</li>
+    <li><strong>The outline stop:</strong> pcbx place and pcbx all refuse a board whose outline closes only together with a footprint's own Edge.Cuts lines. Drawing the missing piece on Edge.Cuts and running again works on a toy board. A fix was written and unit-tested in a copy but is not in the tool.</li>
     <li><strong>Dense power boards:</strong> on my ESC board the power nets cannot meet the width rule at the board's size, and pcbx refuses to lay narrower copper. My own layout fails the same check, so this needs a design decision, not a tuning.</li>
-    <li><strong>Holdout not yet run:</strong> the final evaluation on the two held-out boards is still to come, and its numbers will be added here.</li>
-    <li><strong>KiCad 10:</strong> the file reader handles it, but the program is untested there. Only KiCad 9.0.6 is installed on my PC.</li>
+    <li><strong>Not judged before the loop closed:</strong> several built changes sit in the tool switched off, because there was no time to judge them. They are listed in the report.</li>
+    <li><strong>No full re-run:</strong> the 77.5 total is from 4 Dec. The later gains are single-row comparisons, and the holdout's rows ran once each, so nothing says how much a row moves between runs.</li>
+    <li><strong>The plugin:</strong> the toolbar button was clicked in a real KiCad window once; the new outline-size box was not. KiCad 10 is untested, and only KiCad 9.0.6 is installed on my PC.</li>
+    <li><strong>Next round:</strong> the two holdout boards are no longer unseen, since their pictures are now in the report, so a later round needs new set-aside boards. Ten open-source KiCad designs were collected as sample boards for that, outside the benchmark.</li>
   </ul>
 
   <div class="project-cta">
