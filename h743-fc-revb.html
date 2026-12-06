@@ -36,7 +36,7 @@
       <span class="spec"><span class="k">board:</span><span class="v">36 × 36 mm, 8 layers</span></span>
       <span class="spec"><span class="k">parts:</span><span class="v">216 footprints, 67 BOM lines</span></span>
       <span class="spec"><span class="k">checks:</span><span class="v">DRC 0 · ERC 0 · parity 0</span></span>
-      <span class="spec"><span class="k">analysis:</span><span class="v">43 findings, 5 of 6 high fixed</span></span>
+      <span class="spec"><span class="k">analysis:</span><span class="v">43 findings, 5 of 6 high fixed, DC-2 changed by hand</span></span>
       <span class="spec"><span class="k">status:</span><span class="v">designed, not built</span></span>
     </div>
   </div>
@@ -169,8 +169,8 @@
     <tr><td>Fast-net track with no ground copper above or below</td><td>93.2 mm</td><td class="good">48.4 mm</td></tr>
     <tr><td>5 V converter temperature, typical FPV, still air</td><td>93.1 °C</td><td class="good">91.5 °C</td></tr>
     <tr><td>Parts out of stock (converters, barometer, small parts)</td><td>yes</td><td class="good">replaced by stocked parts</td></tr>
-    <tr><td>Footprints / vias / fitted parts</td><td>212 / 449 / 147</td><td>216 / 469 / 151</td></tr>
-    <tr><td>10 V transmitter path (DC-2), single vias</td><td>open</td><td class="bad">still open</td></tr>
+    <tr><td>Footprints / vias / fitted parts</td><td>212 / 449 / 147</td><td>216 / 470 / 151 (reports: 469)</td></tr>
+    <tr><td>10 V transmitter path (DC-2), single vias</td><td>open</td><td>open in the reports; one via added by hand afterwards, not re-verified</td></tr>
   </table></div>
   <p class="table-note">Temperatures are calculated at 25 °C ambient. Nothing has been measured.</p>
 
@@ -219,13 +219,13 @@
     </div>
   </div>
   <p>
-    Rev B has 216 footprints, 469 vias and 151 fitted parts on 67 BOM lines, each with an LCSC number. The stack-up is JLCPCB's default 8-layer 1.6 mm build, with no impedance-controlled nets.
+    Rev B has 216 footprints, 470 vias (469 in the reports) and 151 fitted parts on 67 BOM lines, each with an LCSC number. The stack-up is JLCPCB's default 8-layer 1.6 mm build, with no impedance-controlled nets.
   </p>
 
   <h2 class="section-h2">What is still open</h2>
   <ul>
     <li><strong>Not built:</strong> nothing has been ordered or measured. The change report includes a bring-up plan with the ratings to use until the board has been measured.</li>
-    <li><strong>One high finding remains (DC-2):</strong> the 10 V transmitter path still has single vias carrying the full load, and fixing it needs a part to move. That is a Rev C job.</li>
+    <li><strong>DC-2, changed after the reports:</strong> the reports list the 10 V transmitter path as still open, with single vias carrying the full load. After they were written I added one more via on that path by hand, so the board file has 470 vias instead of the reported 469. It has not been re-checked (no DRC, current check or checker run on it), and the PDF reports still say it is open. I will inspect it on the real board.</li>
     <li><strong>Accepted compromises:</strong> 6.43 mm of SPI2_MISO stays on In4, and the longer SPI routes and the 30 removed pour islands are listed as open decisions in the report.</li>
   </ul>
 
