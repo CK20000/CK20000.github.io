@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOC ESC Rev B — Chanu Kalubowila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="brand"><a href="index.html">chanu@workbench</a></div>
+  <div class="links">
+    <a href="index.html">← all projects</a>
+    <a href="cv.pdf" target="_blank">cv.pdf</a>
+    <a href="https://github.com/CK20000" target="_blank">github</a>
+    <a href="mailto:chanuk@uom.lk">email</a>
+  </div>
+</nav>
+
+<nav>
+  <div class="brand"><a href="index.html">chanu@workbench</a></div>
+  <div class="links">
+    <a href="index.html">← all projects</a>
+    <a href="cv.pdf" target="_blank">cv.pdf</a>
+    <a href="https://github.com/CK20000" target="_blank">github</a>
+    <a href="mailto:chanuk@uom.lk">email</a>
+  </div>
+</nav>
+
+<main class="project-page">
+
+  <div class="hero-image">
+    <img src="assets/images/foc-esc-revb/board-revb.png" alt="FOC ESC Rev B layout, tracks, vias and pads"
+         onerror="this.style.display='none'; this.parentNode.textContent='Title — assets/images/foc-esc-revb/board-revb.png';">
+  </div>
+  <div class="hero-caption">Rev B layout drawn from the KiCad board file: tracks, vias, pads and the board outline (red top side, blue bottom side, other colours inner layers). Copper pours are not drawn.</div>
+
+  <div class="project-title-block">
+    <h1>FOC ESC, Rev B</h1>
+    <div class="meta">Dec 2026 – Present · 3S to 6S Drone ESC · STM32G431 · KiCad 9</div>
+    <div class="project-specs">
+      <span class="spec"><span class="k">board:</span><span class="v">about 71 × 31 mm, 6 layers</span></span>
+      <span class="spec"><span class="k">parts:</span><span class="v">unchanged from Rev 1</span></span>
+      <span class="spec"><span class="k">checks:</span><span class="v">ERC 0 · DRC 0 · 0 unconnected</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">designed, not yet built</span></span>
+    </div>
+  </div>
+
+  <h2 class="section-h2">What it is</h2>
+  <p>
+    The next revision of my 6S sensorless-FOC ESC, built around an STM32G431, an EG2134 gate driver, two AD8418 current-sense amplifiers and 60 V-class TO-252 FETs.
+    Rev B keeps every part, footprint and value of Rev 1 and changes only the copper and the solder-mask openings, to cut the resistance of the power path, the ground bounce and the heat.
+    I plan to have it manufactured next. <strong>It is not built yet, so every figure on this page is calculated, not measured.</strong>
+  </p>
+  <p>
+    The firmware and the simulation that Rev B is checked against are on the <a href="foc-digital-twin.html">FOC ESC digital twin page</a>.
+  </p>
+
+  <h2 class="section-h2">What changed from Rev 1</h2>
+  <ul>
+    <li><strong>Four layout changes were kept.</strong> One candidate and two variants were tried and rejected. No part, footprint or value changed, and the board stayed at ERC 0, DRC 0 and no unconnected nets after every step; Rev 1 was checked unchanged by hash.</li>
+    <li><strong>Plant inputs corrected first:</strong> the FET model now uses a stand-in AOD-series part (AOD4184A, 40 V) with its datasheet values, the two 470 µF bulk capacitors are included, and the solder on the open mask areas is modelled as a parallel conductor.</li>
+    <li><strong>Scripts and AI:</strong> the ground bounce comes from my own analyzer and the heat from my thermal solver. The copper resistance, switching loops and bus ripple come from models written by an AI agent, so they are less proven than my scripts.</li>
+  </ul>
+  <div class="hero-image">
+    <img src="assets/images/foc-esc-revb/board-rev1.png" alt="FOC ESC Rev 1 layout for comparison"
+         onerror="this.style.display='none'; this.parentNode.textContent='Rev 1 — assets/images/foc-esc-revb/board-rev1.png';">
+  </div>
+  <div class="hero-caption">Rev 1 drawn the same way, for comparison.</div>
+
+  <h2 class="section-h2">Calculated difference, Rev 1 to Rev B</h2>
+  <div class="table-wrap"><table class="data-table"><tr><th>quantity</th><th>Rev 1</th><th>Rev B</th></tr>
+<tr><td>Copper, battery to motor, worst leg (no solder)</td><td>6.52 mΩ</td><td>3.84 mΩ</td></tr>
+<tr><td>Ground return, bridge to battery pad</td><td>4.41 mΩ</td><td>2.44 mΩ</td></tr>
+<tr><td>Ground bounce at 40 A</td><td>73.8 mV</td><td>40.1 mV</td></tr>
+<tr><td>Commutation loop U / V / W</td><td>6.57 / 6.16 / 11.41 nH</td><td>6.70 / 6.09 / 6.95 nH</td></tr>
+<tr><td>Voltage peak at the switch, 25.2 V bus (FET rating 40 V)</td><td>39.0 V</td><td>33.6 V</td></tr>
+<tr><td>Bus ripple at the current limit</td><td>1.53 V p-p</td><td>1.32 V p-p</td></tr>
+<tr><td>Hottest junction at 20 A rms / at the limit (24.7 A rms)</td><td>92 / 130 °C</td><td>79 / 106 °C</td></tr>
+<tr><td>Switching copper lying over signal ground</td><td>137 pF</td><td>89 pF</td></tr>
+</table></div>
+  <p class="table-note">All values are from models, not from a built board. Of these, only the ground bounce can be confirmed by my own script (73.8 to 40.1 mV); the rest depend on the AI-written models and the stated assumptions.</p>
+
+  <h2 class="section-h2">What to check on the first board</h2>
+  <ul>
+    <li><strong>Voltage peak at the switch:</strong> calculated 33.6 V on a 25.2 V bus, against a 40 V FET rating for the stand-in part. To be measured.</li>
+    <li><strong>Bulk capacitors:</strong> the two 470 µF capacitors see 7.9 and 6.7 A rms at the current limit, well above the roughly 2 A rms an assumed part of that size can take. This is a part question that no layout change removes.</li>
+    <li><strong>Gate margin:</strong> Miller current through the 10 Ω gate resistor lifts the off-FET's gate to about 2.5 V at each turn-on of the opposite switch, which is at the FET's threshold.</li>
+    <li><strong>Final FET part:</strong> the results above use the stand-in FET model; the heat and peak numbers change with the part that is actually fitted.</li>
+  </ul>
+
+  <div class="project-cta">
+    <a href="foc-digital-twin.html">→ The pre-hardware digital twin and firmware</a>
+    <a href="foc-esc.html">→ The earlier built ESC</a>
+    <a href="index.html">← all projects</a>
+  </div>
+
+</main>
+
+<footer>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.lk">chanuk@uom.lk</a></div>
+</footer>
+
+</body>
+</html>
