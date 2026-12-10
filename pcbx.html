@@ -38,7 +38,7 @@
       <span class="spec"><span class="k">rules:</span><span class="v">35 hard rules, 87 cases</span></span>
       <span class="spec"><span class="k">interface:</span><span class="v">CLI + KiCad toolbar plugin</span></span>
       <span class="spec"><span class="k">holdout:</span><span class="v">2 boards, run once, 3 of 4 rows scored</span></span>
-      <span class="spec"><span class="k">status:</span><span class="v">v1 finished 6 Dec 2026, v2 under way</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">v1 finished 6 Dec 2026, v2 in progress</span></span>
     </div>
   </div>
 
@@ -78,6 +78,46 @@
     recovery recipes of the form "if blocked by X, try A, then B, then C", and cases, each a past failure with its fix written as a test (87, the first ones taken straight from the flight controller log).
     I also chose to have it run offline with no language model, since I cannot host one on my PC, and I dropped the idea of training a model for now.
   </p>
+
+  <h2 class="section-h2">Version 2: in progress</h2>
+  <p>
+    Version 2 started on 6 Dec 2026 and is built in a new folder, with v1 kept as the reference. The plan has 51 items in six features; the run is planned to end on 11 Dec 2026 with a final benchmark run, one run of two new set-aside boards and a report.
+    The numbers below are a snapshot from <strong>10 Dec 2026, 13:38 (UTC+5:30)</strong> and will be out of date by the time you read this.
+  </p>
+  <div class="project-specs">
+    <span class="spec"><span class="k">plan items done:</span><span class="v">38 of 51 (70.8 % weighted by phase)</span></span>
+    <span class="spec"><span class="k">by linked tasks:</span><span class="v">82.2 %</span></span>
+    <span class="spec"><span class="k">v2 benchmark result:</span><span class="v">not measured yet</span></span>
+  </div>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/v2-progress-dashboard.png" alt="pcbx v2 plan progress by phase"
+         onerror="this.style.display='none'; this.parentNode.textContent='Dashboard — assets/images/pcbx/v2-progress-dashboard.png';">
+  </div>
+  <div class="hero-caption">Plan progress by phase, from the project's progress file, 10 Dec 2026, 13:38 (UTC+5:30). Green: all items of the phase done; yellow: running.</div>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/v2-progress-timeline.png" alt="pcbx v2 plan items done over time"
+         onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/v2-progress-timeline.png';">
+  </div>
+  <div class="hero-caption">Plan items done over time since 6 Dec.</div>
+  <p>
+    <strong>This percentage measures the plan, not how good the tool is.</strong> Version 1 also reached 100 % of its plan and still trailed human layouts by about 10 points on real boards (see above).
+    Nothing in v2 has been measured against the benchmark or the holdout yet, so the features below are what is being built, not results.
+  </p>
+  <div class="table-wrap"><table class="data-table"><tr><th>feature or phase</th><th>what it is</th><th>items done</th></tr>
+<tr><td>F1 Area batch placement</td><td>You draw an area and pick its parts by block, sheet or reference list; the parts are placed with the routing between and out of them. Each routable area then acts like a large IC with pins for the top-level routing.</td><td>4 of 6</td></tr>
+<tr><td>F2 Power region manager</td><td>A plane is chosen for each power net, and a power region follows the vias so one lies right under every via that needs it.</td><td>2 of 4</td></tr>
+<tr><td>F3 IC fan-out inward</td><td>Pins of an IC fan out inward under the body, then through a via.</td><td>3 of 3</td></tr>
+<tr><td>F4 Length tuning</td><td>High-speed groups (USB, video and similar) are found automatically and their lengths matched.</td><td>3 of 4</td></tr>
+<tr><td>F5 Small part adjustments</td><td>Parts move slightly when a path cannot be routed: path first, space second.</td><td>1 of 2</td></tr>
+<tr><td>F6 Flexible interface</td><td>Every routing parameter is chosen automatically, and can be overridden, in a KiCadRoutingTools-like dialog with areas.</td><td>3 of 4</td></tr>
+<tr><td>Setup, benchmark, holdout</td><td>support work</td><td>5 of 6</td></tr>
+<tr><td>Research first</td><td>support work</td><td>7 of 7</td></tr>
+<tr><td>Fixes from v1</td><td>support work</td><td>4 of 4</td></tr>
+<tr><td>Benchmark and feature tests</td><td>support work</td><td>3 of 3</td></tr>
+<tr><td>Dashboard</td><td>support work</td><td>2 of 2</td></tr>
+<tr><td>Carried over from v1</td><td>support work</td><td>1 of 2</td></tr>
+<tr><td>Integration, final run, holdout</td><td>support work</td><td>0 of 4</td></tr>
+</table></div>
 
   <h2 class="section-h2">How AI was used</h2>
   <p>AI did a great deal of the work here, but it is not in the tool.</p>
