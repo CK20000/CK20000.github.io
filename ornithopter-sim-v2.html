@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flapping-Wing Robot Simulation v2 — Chanu Kalubowila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+<nav>
+  <div class="brand"><a href="index.html"><img src="assets/images/logo.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-right:8px;border-radius:5px">chanu@workbench</a></div>
+  <div class="links">
+    <a href="index.html">← all projects</a>
+    <a href="cv.pdf" target="_blank">cv.pdf</a>
+    <a href="https://github.com/CK20000" target="_blank">github</a>
+    <a href="mailto:chanuk@uom.lk">email</a>
+  </div>
+</nav>
+
+<main class="project-page">
+
+  <div class="hero-image">
+    <img src="assets/images/ornithopter-sim-v2/gazebo_flight.png" alt="bird2 flying in Gazebo Harmonic"
+         onerror="this.style.display='none'; this.parentNode.textContent='Gazebo flight — assets/images/ornithopter-sim-v2/gazebo_flight.png';">
+  </div>
+  <div class="hero-caption">bird2 in level flight over the test field in Gazebo Harmonic, followed by the chase camera.</div>
+
+  <div class="project-title-block">
+    <h1>Flapping-Wing Robot Simulation v2</h1>
+    <div class="meta">Dec 2026 · Rework of my 2023–2024 ROS + Gazebo simulator · <a href="https://github.com/CK20000/Gazebo-simulation-of-a-flapping-wing-robot" target="_blank">GitHub ↗</a></div>
+    <div class="project-specs">
+      <span class="spec"><span class="k">aero:</span><span class="v">blade-element, added mass</span></span>
+      <span class="spec"><span class="k">drive:</span><span class="v">DC motor + crank-rocker</span></span>
+      <span class="spec"><span class="k">platforms:</span><span class="v">ROS 2 Jazzy + Gazebo Harmonic, ROS 1, stand-alone</span></span>
+      <span class="spec"><span class="k">unit tests:</span><span class="v">112 of 112</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">simulation, not validated on hardware</span></span>
+    </div>
+  </div>
+
+  <h2 class="section-h2">What changed from v1</h2>
+  <p>
+    The <a href="flapping-wing.html">original simulator</a> worked, but its physics were shortcuts: lift came from a
+    lookup table on whole-number flap frequencies plus a fixed 1 Hz ripple, the wings were moved by position commands
+    with almost no mass, and the tail pushed the body around directly. v2 keeps the same bird2 model, topic names and
+    plugin names, and replaces everything behind them.
+  </p>
+  <ul>
+    <li><strong>Aerodynamics:</strong> blade-element strips on both wings and both tail halves, computed from the actual flap angle and rate, with added mass. Forces act on the wing links, not the body.</li>
+    <li><strong>Drive:</strong> wings are driven by motor torque through a crank-rocker with compliant pushrods, and carry their CAD mass (19.6 g each). Motor torque is logged inside every wingbeat.</li>
+    <li><strong>Control:</strong> the tail is a real control surface with its own aerodynamics; pitch (with airspeed hold), roll and height controllers act on the correct axes.</li>
+    <li><strong>Code:</strong> all physics moved into a plain C++17 library with 112 unit tests; the Gazebo plugins are thin wrappers.</li>
+    <li><strong>Platforms:</strong> ROS 2 Jazzy + Gazebo Harmonic (built and flown), ROS 1 Noetic + Gazebo Classic, and a stand-alone build with no ROS.</li>
+    <li><strong>Research options:</strong> compliant membrane wing, unsteady lift lag, a steerable head and a vertical fin, all switchable by parameter.</li>
+  </ul>
+
+  <h2 class="section-h2">The flight lab panel</h2>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/ornithopter-sim-v2/control_panel.png" alt="bird2 flight lab, Main tab"
+           onerror="this.style.display='none'; this.parentNode.textContent='Control panel — assets/images/ornithopter-sim-v2/control_panel.png';">
+    </div>
+    <div class="media-caption">
+      Main tab: throttle, stick pad, artificial horizon, the bird seen from behind with its wings moving, and live gauges.
+    </div>
+  </div>
+
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/ornithopter-sim-v2/control_panel_view.png" alt="View tab"
+             onerror="this.style.display='none'; this.parentNode.textContent='View tab — assets/images/ornithopter-sim-v2/control_panel_view.png';">
+      </div>
+      <div class="media-caption">
+        <strong>View</strong>
+        Stacked live plots of flight path, attitude, forces and drive, with CSV and PNG export.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/ornithopter-sim-v2/control_panel_lab.png" alt="Lab tab"
+             onerror="this.style.display='none'; this.parentNode.textContent='Lab tab — assets/images/ornithopter-sim-v2/control_panel_lab.png';">
+      </div>
+      <div class="media-caption">
+        <strong>Lab</strong>
+        Lift, thrust and motor torque per wingbeat against flap frequency, next to the old v1 lift table.
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-h2">Key results (all simulated)</h2>
+  <ul>
+    <li><strong>Level flight:</strong> 10.5 m/s, about 5.5° nose up, about 7.9 Hz and 26 W, height held within 0.1 m. The same flight in Gazebo Harmonic gave 7.93 Hz, 10.51 m/s, 25.7 W and 3.97 N of cycle-averaged lift against 4.00 N of weight.</li>
+    <li><strong>The v1 lift table could not be right:</strong> it made lift depend on flap frequency alone, reaching 2.6× the weight at 8 Hz. On a wing moving forward, lift mainly comes from speed and attitude, and flapping mainly makes thrust.</li>
+    <li><strong>Airframe findings:</strong> it needs about 8 Hz to fly level, so the default drive became a 3S pack; the fuselage mass has to sit 47 mm further forward or the bird is unstable in pitch; without a vertical fin it spirals in when the motor stops, and a 40 cm² fin gives a steady glide (glide ratio 4.3).</li>
+    <li><strong>Speed range:</strong> level flight exists between 9.5 and 14 m/s; below that the outer wing stalls.</li>
+  </ul>
+
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/ornithopter-sim-v2/lift_table_comparison.png" alt="Old lift table against the new model"
+             onerror="this.style.display='none'; this.parentNode.textContent='Lift comparison — assets/images/ornithopter-sim-v2/lift_table_comparison.png';">
+      </div>
+      <div class="media-caption">
+        <strong>v1 table vs v2 model</strong>
+        Cycle-averaged lift against flap frequency.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/ornithopter-sim-v2/frequency_sweep.png" alt="Frequency sweep with motor and crank"
+             onerror="this.style.display='none'; this.parentNode.textContent='Frequency sweep — assets/images/ornithopter-sim-v2/frequency_sweep.png';">
+      </div>
+      <div class="media-caption">
+        <strong>Drive sweep</strong>
+        Lift, thrust, motor torque and power from 1 to 10 Hz, body held at cruise.
+      </div>
+    </div>
+  </div>
+
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/ornithopter-sim-v2/level_flight.png" alt="Level flight time history"
+           onerror="this.style.display='none'; this.parentNode.textContent='Level flight — assets/images/ornithopter-sim-v2/level_flight.png';">
+    </div>
+    <div class="media-caption">
+      40 s of free flight with all controllers: height, attitude, airspeed, flap frequency and tail commands.
+    </div>
+  </div>
+
+  <h2 class="section-h2">Limits</h2>
+  <ul>
+    <li>Aerodynamic, motor and battery values are estimates. Nothing has been checked against a real flight or a wind tunnel yet.</li>
+    <li>Quasi-steady aerodynamics: no dynamic stall and no wake model.</li>
+    <li>The ROS 1 / Gazebo Classic build has not been run since the rework.</li>
+  </ul>
+
+  <h2 class="section-h2">How AI was used</h2>
+  <ul>
+    <li><strong>AI coding agent:</strong> it wrote the physics library, the tests, the ROS 2 port and the new control panel, working from my v1 code, my bird2 model and my list of bugs in the original.</li>
+    <li><strong>Me:</strong> I set the plan and the order of the work, checked the agent's results, built and flew it in ROS 2 Jazzy and Gazebo Harmonic, and decided what went into the release.</li>
+  </ul>
+
+  <div class="project-cta">
+    <a href="https://github.com/CK20000/Gazebo-simulation-of-a-flapping-wing-robot" target="_blank">→ Source on GitHub (v2 release)</a>
+    <a href="flapping-wing.html">→ The original Flapping-Wing Robot project</a>
+    <a href="index.html">← all projects</a>
+  </div>
+
+</main>
+
+<footer>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.lk">chanuk@uom.lk</a></div>
+</footer>
+
+</body>
+</html>
