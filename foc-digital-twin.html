@@ -63,6 +63,30 @@
     <li><strong>Timing on real silicon:</strong> the loop of the earlier firmware ran 240,000 iterations on an STM32G431, with a worst case of 1,224 cycles (7.2 µs) from the DWT counter. The final firmware is longer. It is <em>estimated</em>, not measured, at 1,455 cycles worst case, 60 % of the 3,541-cycle budget.</li>
   </ul>
 
+  <h2 class="section-h2">Closed-loop drone test (SITL)</h2>
+  <p>
+    Scripted throttle steps only test what I think of testing. To see how the firmware copes with what a real flight controller asks of it,
+    I put four copies of it under <strong>Betaflight SITL</strong> (2026.6.0-alpha) flying a simulated quadcopter, with me flying it from a real transmitter.
+    Everything ran under WSL 2 on my laptop, in C.
+  </p>
+  <ul>
+    <li><strong>Four independent ESCs:</strong> the FOC firmware and its motor plant are built as four separate shared libraries, one per motor, each with its own state and random seed. Every 125 µs tick steps each of them six times, so each FOC loop still runs at 48 kHz.</li>
+    <li><strong>Raw commands:</strong> Betaflight's motor outputs go to the FOC firmware unchanged. The bridge only clamps them to 0–1; any rate limiting has to live in the firmware, so the test exercises the real code.</li>
+    <li><strong>Shared battery:</strong> all four motors draw from one pack (25.2 V open circuit, 20 mΩ), so a hard punch on one motor sags the bus for the others.</li>
+    <li><strong>Airframe:</strong> a 650 g quad as a 6-DOF rigid body with quaternion attitude. Thrust and yaw torque come from each rotor's speed (k·ω²), roll and pitch from the thrust differences, plus frame drag. Gyro, accelerometer and attitude go back to Betaflight every tick.</li>
+    <li><strong>Plumbing:</strong> a fixed-step 8 kHz loop exchanges motor, IMU and RC packets with Betaflight over UDP. RC comes from a RadioMaster Pocket passed into WSL over USB and read at 250 Hz on its own real-time thread, with Angle mode on a switch. The loops are pinned to separate CPU cores.</li>
+    <li><strong>Black box:</strong> keeps the last 5 seconds of throttle command, drive state, speed and current for all four motors in memory at 8 kHz, and writes the moments around the fault to CSV when any motor enters its fault state. Live telemetry also streams to a 3D attitude viewer and a plotting dashboard.</li>
+  </ul>
+  <p>
+    <strong>What it caught:</strong> in one flight Betaflight held a single motor at 100 % throttle while the others were at about 5 %, 30 % and 80 %, and that motor's firmware went into its fault state. The black box recorded up to about 30 A on the motor at 80 % at the time.
+    This is the kind of case a bench script never produces. It led to a 67 % throttle limit in Betaflight for now, and to a planned fault-recovery and rate limit inside the firmware itself.
+  </p>
+  <p>
+    <strong>Limits:</strong> the airframe is deliberately simple (constant inertia, linear drag, quadratic propeller), the DShot decoder is bypassed (throttle is set directly), and WSL is not a real-time OS:
+    the logged loop period averaged 128.9 µs against the 125 µs target, so the simulation ran about 3 % slower than real time.
+    A fuller write-up of the SITL will get its own project page.
+  </p>
+
   <h2 class="section-h2">What only the board can prove</h2>
   <p>I wrote down what the simulation cannot settle. These are the first things to measure on the board:</p>
   <ul>
