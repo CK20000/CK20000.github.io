@@ -103,8 +103,9 @@
     air loads at every time step through a custom OpenFOAM extension, and the mesh deforms with the flapping and the sail.
   </p>
   <ul>
-    <li>The middle section on the coarse mesh converged after three wingbeats; the medium-mesh check and the other two sections are still running.</li>
+    <li>The middle section converged on the coarse mesh in three wingbeats, but the medium mesh gives about 13–14 % different mean lift and thrust and varies from beat to beat: it resolves vortices under the open underside that the coarse mesh smooths out. A proper mesh-convergence study is next.</li>
     <li>Speed-ups (fewer MPI ranks, a capped higher Courant number, lighter pressure iterations, a local mesh fix and a warm start) cut the time per wingbeat from about 2.2 h to about 40 min on my laptop, each checked against the converged reference.</li>
+    <li>Lower-level tuning (MPI pinning, multigrid settings, a CPU-tuned compiler build) gave no further gain: this small mesh is limited by communication and memory access, not arithmetic.</li>
     <li>The run pauses itself at a saved checkpoint when a game uses the GPU and continues afterwards.</li>
   </ul>
   <div class="media-full">
