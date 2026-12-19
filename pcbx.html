@@ -35,11 +35,11 @@
     <div class="meta">Dec 2026 – Present · Expert-System EDA Tool · Python · KiCad 9</div>
     <div class="project-specs">
       <span class="spec"><span class="k">runtime:</span><span class="v">no LLM, fully offline</span></span>
-      <span class="spec"><span class="k">benchmark:</span><span class="v">39 rows, 21 boards</span></span>
+      <span class="spec"><span class="k">benchmark:</span><span class="v">75 rows in v2 (39 rows, 21 boards in v1)</span></span>
       <span class="spec"><span class="k">rules:</span><span class="v">35 hard rules, 87 cases</span></span>
-      <span class="spec"><span class="k">interface:</span><span class="v">CLI + KiCad toolbar plugin</span></span>
-      <span class="spec"><span class="k">holdout:</span><span class="v">2 boards, run once, 3 of 4 rows scored</span></span>
-      <span class="spec"><span class="k">status:</span><span class="v">v1 finished 6 Dec 2026, v2 in progress</span></span>
+      <span class="spec"><span class="k">interface:</span><span class="v">CLI + KiCad plugin window</span></span>
+      <span class="spec"><span class="k">holdout:</span><span class="v">2 new boards per version, each run once</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">v1 finished 6 Dec 2026, v2.0.0 finished 12 Dec 2026</span></span>
     </div>
   </div>
 
@@ -51,7 +51,7 @@
     <code>kicad-cli</code> and KiCad's own Python. Every result is a copy in a run folder, and the board you give it is never overwritten.
   </p>
 
-  <h2 class="section-h2">Where it ended</h2>
+  <h2 class="section-h2">Where version 1 ended</h2>
   <p>
     The run was closed on 6 Dec 2026 with all 66 checklist items verified, all 85 test modules green (2,130 tests, 2,125 passed, 5 skipped) and the two held-out boards run once.
     pcbx is a working tool, not a replacement for a designer. Its best results are routing a board on my own placement and small or simple boards.
@@ -80,51 +80,98 @@
     I also chose to have it run offline with no language model, since I cannot host one on my PC, and I dropped the idea of training a model for now.
   </p>
 
-  <h2 class="section-h2">Version 2: in progress</h2>
+  <h2 class="section-h2">Version 2: finished</h2>
   <p>
-    Version 2 started on 6 Dec 2026 and is built in a new folder, with v1 kept as the reference. The plan has 51 items in six features; the run is planned to end on 11 Dec 2026 with a final benchmark run, one run of two new set-aside boards and a report.
-    The numbers below are a snapshot from <strong>10 Dec 2026, 13:38 (UTC+5:30)</strong> and will be out of date by the time you read this.
+    Version 2 was built from 7 Dec 2026 in a new folder, with v1 kept as the reference, and released as v2.0.0 on 12 Dec 2026. It adds six features to v1, each a command group of its own,
+    and a new KiCad window over the whole engine. Every change that could move a benchmark row sits behind a switch, and a switch stays on only if no row gets worse than v1.
   </p>
   <div class="project-specs">
-    <span class="spec"><span class="k">plan items done:</span><span class="v">38 of 51 (70.8 % weighted by phase)</span></span>
-    <span class="spec"><span class="k">by linked tasks:</span><span class="v">82.2 %</span></span>
-    <span class="spec"><span class="k">v2 benchmark result:</span><span class="v">not measured yet</span></span>
+    <span class="spec"><span class="k">benchmark:</span><span class="v">75 rows</span></span>
+    <span class="spec"><span class="k">against v1:</span><span class="v">13 above, 31 the same, 0 below, 31 not compared</span></span>
+    <span class="spec"><span class="k">mean routed (rows with a board on both sides):</span><span class="v">v2 87.87 %, v1 87.04 %</span></span>
+    <span class="spec"><span class="k">feature scenes:</span><span class="v">37</span></span>
   </div>
-  <div class="hero-image">
-    <img src="assets/images/pcbx/v2-progress-dashboard.png" alt="pcbx v2 plan progress by phase"
-         onerror="this.style.display='none'; this.parentNode.textContent='Dashboard — assets/images/pcbx/v2-progress-dashboard.png';">
-  </div>
-  <div class="hero-caption">Plan progress by phase, from the project's progress file, 10 Dec 2026, 13:38 (UTC+5:30). Green: all items of the phase done; yellow: running.</div>
-  <div class="hero-image">
-    <img src="assets/images/pcbx/v2-progress-timeline.png" alt="pcbx v2 plan items done over time"
-         onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/v2-progress-timeline.png';">
-  </div>
-  <div class="hero-caption">Plan items done over time since 6 Dec.</div>
-  <p>
-    <strong>This percentage measures the plan, not how good the tool is.</strong> Version 1 also reached 100 % of its plan and still trailed human layouts by about 10 points on real boards (see above).
-    Nothing in v2 has been measured against the benchmark or the holdout yet, so the features below are what is being built, not results.
-  </p>
-  <div class="table-wrap"><table class="data-table"><tr><th>feature or phase</th><th>what it is</th><th>items done</th></tr>
-<tr><td>F1 Area batch placement</td><td>You draw an area and pick its parts by block, sheet or reference list; the parts are placed with the routing between and out of them. Each routable area then acts like a large IC with pins for the top-level routing.</td><td>4 of 6</td></tr>
-<tr><td>F2 Power region manager</td><td>A plane is chosen for each power net, and a power region follows the vias so one lies right under every via that needs it.</td><td>2 of 4</td></tr>
-<tr><td>F3 IC fan-out inward</td><td>Pins of an IC fan out inward under the body, then through a via.</td><td>3 of 3</td></tr>
-<tr><td>F4 Length tuning</td><td>High-speed groups (USB, video and similar) are found automatically and their lengths matched.</td><td>3 of 4</td></tr>
-<tr><td>F5 Small part adjustments</td><td>Parts move slightly when a path cannot be routed: path first, space second.</td><td>1 of 2</td></tr>
-<tr><td>F6 Flexible interface</td><td>Every routing parameter is chosen automatically, and can be overridden, in a KiCadRoutingTools-like dialog with areas.</td><td>3 of 4</td></tr>
-<tr><td>Setup, benchmark, holdout</td><td>support work</td><td>5 of 6</td></tr>
-<tr><td>Research first</td><td>support work</td><td>7 of 7</td></tr>
-<tr><td>Fixes from v1</td><td>support work</td><td>4 of 4</td></tr>
-<tr><td>Benchmark and feature tests</td><td>support work</td><td>3 of 3</td></tr>
-<tr><td>Dashboard</td><td>support work</td><td>2 of 2</td></tr>
-<tr><td>Carried over from v1</td><td>support work</td><td>1 of 2</td></tr>
-<tr><td>Integration, final run, holdout</td><td>support work</td><td>0 of 4</td></tr>
+  <div class="table-wrap"><table class="data-table"><tr><th>feature</th><th>what it does</th></tr>
+<tr><td>F1 Areas</td><td>You mark an area and its parts. pcbx places them inside it and proves the area by routing it and asking KiCad's DRC. A proven area is treated as one large IC with pins on its edge, and the board is routed between these.</td></tr>
+<tr><td>F2 Power regions</td><td>Plane and region layers are chosen from the schematic's power nets, with a region of the right rail under every via that needs it, in one piece and wide enough for its current.</td></tr>
+<tr><td>F3 Fan-out inward</td><td>An IC's pins leave into the space under its body and get their vias there, package by package.</td></tr>
+<tr><td>F4 Length tuning</td><td>Fast groups are found with a calculated tolerance each, and their lengths and skew are matched with meanders, judged by KiCad's DRC.</td></tr>
+<tr><td>F5 Small part adjustments</td><td>Where a path has no room, the smallest legal move of a part that opens it: path first, space second.</td></tr>
+<tr><td>F6 Calculated values and the pcbx window</td><td>Every value pcbx uses is calculated and shown with its reason, and any of them can be overridden. The KiCad plugin opens one window over the whole engine (below).</td></tr>
 </table></div>
+
+  <h3 class="section-h3">Results</h3>
+  <div class="table-wrap"><table class="data-table"><tr><th>rows</th><th>count</th><th>with a board on both sides</th><th>mean routed % v1</th><th>mean routed % v2</th><th>fully routed v1 / v2</th><th>DRC errors v1 / v2</th><th>hard rules broken v1 / v2</th></tr>
+<tr><td>place rows</td><td>36</td><td>19</td><td>85.74</td><td>86.40</td><td>5 / 5</td><td>7 / 0</td><td>1 / 0</td></tr>
+<tr><td>route rows</td><td>39</td><td>22</td><td>88.16</td><td>89.14</td><td>10 / 10</td><td>56 / 45</td><td>0 / 0</td></tr>
+<tr><td>all rows</td><td>75</td><td>41</td><td>87.04</td><td>87.87</td><td>15 / 15</td><td>63 / 45</td><td>1 / 0</td></tr>
+</table></div>
+  <p class="table-note">The 31 rows not compared are new boards that were never run on both versions and rows that could not be measured again after five switches were turned off before the release.</p>
+  <p>
+    <strong>v2 is a small step on the benchmark, not a jump.</strong> Most rows moved by less than a point. On dense real boards it routes about 80 % of the connections, the same as v1, while the designers' own layouts reach about 95 %. A dense board from pcbx still needs finishing by hand.
+  </p>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/v2-final-gain-foc.png" alt="foc_g431 route row: v1 on top, v2 below"
+         onerror="this.style.display='none'; this.parentNode.textContent='Result — assets/images/pcbx/v2-final-gain-foc.png';">
+  </div>
+  <div class="hero-caption">The biggest gain of the final run, not a typical row: my FOC ESC board (foc_g431, 71.4 × 30.5 mm, 112 parts) routed on the designer's placement, v1 on top and v2 below, both run the same night. v1: 47.3 % routed, 11 DRC errors. v2: 62.24 % routed, 1 DRC error.</div>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/v2-final-routed.png" alt="Routed percentage row by row, v1 and v2"
+         onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/v2-final-routed.png';">
+  </div>
+  <div class="hero-caption">Routed % row by row: v1's mark and v2's.</div>
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box"><img src="assets/images/pcbx/v2-features.png" alt="Feature scenes that came out as expected, by feature"
+           onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/v2-features.png';"></div>
+      <div class="media-caption"><strong>Feature tests</strong>The 37 feature scenes, feature by feature. Some scenes are negative: they must fail, and do.</div>
+    </div>
+    <div class="media-item">
+      <div class="media-box"><img src="assets/images/pcbx/v2-nudge.png" alt="A part nudge opens a path"
+           onerror="this.style.display='none'; this.parentNode.textContent='Scene — assets/images/pcbx/v2-nudge.png';"></div>
+      <div class="media-caption"><strong>A nudge opens a path</strong>A small scene made for F5, not a benchmark row: a connection cannot pass between C7 and the board edge, pcbx moves C7 by 0.1 mm and routes it.</div>
+    </div>
+  </div>
+
+  <h3 class="section-h3">The pcbx window in KiCad</h3>
+  <p>
+    The pcbx button in KiCad's PCB editor opens one window: a toolbar (what to run, time limit, Start), tabs for the board, the run, the result, pictures, fab, tools, values, history and the log, and a status bar, in KiCad's own light or dark look with pcbx's own thin title bar.
+    The verdict is never green while a connection is open, a part is missing or KiCad's design check has errors, and it says what pcbx did not check. The board file is never written; every run works on a copy.
+    The window went through three rounds; the second came after 20 simulated users (an AI playing a student, a lead designer, a fab engineer and others) tried it on 8 boards.
+  </p>
+  <div class="hero-image">
+    <img src="assets/images/pcbx/ui-window-board.jpg" alt="pcbx window, Board tab"
+         onerror="this.style.display='none'; this.parentNode.textContent='Window — assets/images/pcbx/ui-window-board.jpg';">
+  </div>
+  <div class="hero-caption">The Board tab: what pcbx sees on the saved board, worst first, each with what to do. The board is the flight controller of my <a href="bird3-design.html">bird3 ornithopter</a> (4 layers, 36 × 36 mm, 107 parts).</div>
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box"><img src="assets/images/pcbx/ui-window-result.jpg" alt="pcbx window, Result tab"
+           onerror="this.style.display='none'; this.parentNode.textContent='Window — assets/images/pcbx/ui-window-result.jpg';"></div>
+      <div class="media-caption"><strong>Result tab</strong>The verdict first, then one line per reason next to the board after the run. This board was already fully routed, so the Route run laid no new track; the picture shows the checks, not routing.</div>
+    </div>
+    <div class="media-item">
+      <div class="media-box"><img src="assets/images/pcbx/ui-window-fab.jpg" alt="pcbx window, Fab tab"
+           onerror="this.style.display='none'; this.parentNode.textContent='Window — assets/images/pcbx/ui-window-fab.jpg';"></div>
+      <div class="media-caption"><strong>Fab tab</strong>"Ready to order, as far as pcbx can check": what was proven, what was not checked (voltages, the fab's own limits, silkscreen, assembly), what changed against the input, and the order files.</div>
+    </div>
+  </div>
+
+  <h3 class="section-h3">Holdout and limits of version 2</h3>
+  <p>
+    Two new boards nobody had opened were run once on the released version. bitaxe_ultra: 87.54 % routed on the designer's placement and 83.04 % from an empty board. librevna, a dense RF design: 58.96 % on the designer's placement, and from an empty board the placer put none of its parts on the board inside the hour and said so. No hard rule was broken on any of the four rows. v1 was not run beside them, so the holdout is not a comparison with v1.
+  </p>
+  <ul>
+    <li><strong>Areas:</strong> an area counts only when it is routed in fact and KiCad's DRC agrees; by that proof 2 of 15 blocks of the benchmark's boards qualify.</li>
+    <li><strong>Power regions, fan-out and length tuning</strong> run as their own commands. Inside a full route run, fan-out and meanders are switched off. A BGA is not fanned out.</li>
+    <li><strong>The plugin</strong> is tested only in KiCad 9.0.6 on Windows. KiCad 10 is untested.</li>
+  </ul>
 
   <h2 class="section-h2">How AI was used</h2>
   <p>AI did a great deal of the work here, but it is not in the tool.</p>
   <ul>
     <li><strong>As the builder:</strong> AI coding agents wrote the code. I set the goals and the rules, and I made the decisions: what to build first, what to drop, which compromises to accept.</li>
-    <li><strong>As a team with separate jobs:</strong> six agent roles worked in one folder under written rules: a coordinator, three builders and two checkers. A builder never judged its own work. A checker measured it with its own script on a frozen benchmark.</li>
+    <li><strong>As a team with separate jobs:</strong> six agent roles worked in one folder under written rules: a coordinator, three builders and two checkers, in both v1 and v2. A builder never judged its own work. A checker measured it with its own script on a frozen benchmark.</li>
     <li><strong>As a distiller:</strong> the AI helped turn my flight controller notes into the data files above: rules, recovery recipes and test cases.</li>
     <li><strong>Not at run time:</strong> the finished tool has no model in it. The same board gives the same result, and every decision can be traced to a rule.</li>
   </ul>
@@ -135,7 +182,7 @@
     <li><strong><code>pcbx route</code>:</strong> routes critical nets first (power at the width its current needs, Kelvin pairs, differential pairs, crystals, fast nets on a layer with a reference plane), then the rest. It can use its own router or hand a board to an open-source router, whose copper must pass an adoption gate.</li>
     <li><strong><code>pcbx place</code> / <code>pcbx all</code>:</strong> places a block, routes it, locks it, then moves on. A block that can't be fully routed is not locked and is named in the report. If the board has no closed outline on Edge.Cuts, they place nothing and stop with exit code 5 and a message to draw one.</li>
     <li><strong><code>pcbx check</code>:</strong> the judge. It combines KiCad's DRC and parity with engineering checks (reference planes, parallel runs, decoupling distance, loop area, Kelvin sensing, current capacity, rails in one piece) and a hard-rule gate that decides whether a result may be handed out.</li>
-    <li><strong>KiCad plugin:</strong> a toolbar button in the PCB editor that runs the same commands on the saved board and shows the report. It was driven by real clicks in KiCad 9.0.6 once. The box that asks for a board size when there is no outline was tested only through its code and has not been seen in a real KiCad window.</li>
+    <li><strong>KiCad plugin:</strong> a toolbar button in the PCB editor that runs the same commands on the saved board. In v1 it showed the report; in v2 it opens the pcbx window (above). It was driven by real clicks in KiCad 9.0.6 once. The box that asks for a board size when there is no outline was tested only through its code and has not been seen in a real KiCad window.</li>
   </ul>
 
   <h2 class="section-h2">Placement results</h2>
@@ -170,14 +217,14 @@
   </div>
   <div class="hero-caption">The automation board (92.4 × 113.4 mm, 143 parts), one of the 21 benchmark boards. This is its layer view, with front copper on the left and back copper on the right.</div>
 
-  <h2 class="section-h2">Tool progress</h2>
+  <h2 class="section-h2">Version 1 in detail: tool progress</h2>
   <div class="hero-image">
     <img src="assets/images/pcbx/progress-dashboard.png" alt="pcbx progress dashboard, all phases done"
          onerror="this.style.display='none'; this.parentNode.textContent='Dashboard — assets/images/pcbx/progress-dashboard.png';">
   </div>
   <div class="hero-caption">The progress dashboard drawn from the project's final progress file (6 Dec 2026): 66 of 66 checklist items done and verified, all eight phases done. It measures the checklist, not how good the tool is; the sections below do that.</div>
 
-  <h2 class="section-h2">How it is measured</h2>
+  <h2 class="section-h2">How version 1 was measured</h2>
   <ul>
     <li><strong>Frozen benchmark:</strong> 39 rows from 21 boards, including three public KiCad boards. Each row is judged by the same script as the designer's own layout. A <em>route</em> row strips the tracks and routes the board on the designer's placement. A <em>place</em> row lets pcbx place the parts and then route.</li>
     <li><strong>Holdout:</strong> two further boards were drawn at random and set aside. They were run once, at the end, on the final tree (results below). One test started the evaluation's code by mistake on the first day; it showed nobody anything and the report records it.</li>
@@ -207,7 +254,7 @@
   </div>
   <div class="hero-caption">Judged gain per loop candidate, in points on the mean of the 39 rows (green: kept). The lower five were judged as pairs on single rows after the 4 Dec run, so their sum was never measured in one run.</div>
 
-  <h2 class="section-h2">Benchmark results</h2>
+  <h2 class="section-h2">Version 1 benchmark results</h2>
   <div class="project-specs">
     <span class="spec"><span class="k">total score:</span><span class="v">77.5 (human layouts 81.5)</span></span>
     <span class="spec"><span class="k">route rows:</span><span class="v">78.5 · 8 of 21 complete</span></span>
@@ -292,7 +339,7 @@
     On routing alone, using the designer's own placement, pcbx's router is competitive with open-source routers: on the 21 route rows of the 2 Dec benchmark its own router scored 75.1, the best of four open-source routers 75.4 and Freerouting alone 74.6, against 77.9 for the designers' boards.
   </p>
 
-  <h2 class="section-h2">Holdout: two boards it was never tuned on</h2>
+  <h2 class="section-h2">Version 1 holdout: two boards it was never tuned on</h2>
   <p>
     Two boards were drawn at random on the first day and set aside. They were run once, on the final version of the tool (6 Dec 2026), and nothing was changed afterwards.
   </p>
@@ -335,7 +382,7 @@
   </div>
 
 
-  <h2 class="section-h2">Where it falls short</h2>
+  <h2 class="section-h2">Where version 1 fell short</h2>
   <ul>
     <li><strong>Dense real boards:</strong> on the benchmark's real boards it is about 10 points behind the designers and routes about 80 % of the connections, so a board from pcbx usually needs finishing by hand. The placer has no routability guarantee and reports which block it could not route.</li>
     <li><strong>The outline stop:</strong> pcbx place and pcbx all refuse a board whose outline closes only together with a footprint's own Edge.Cuts lines. Drawing the missing piece on Edge.Cuts and running again works on a toy board. A fix was written and unit-tested in a copy but is not in the tool.</li>
