@@ -25,10 +25,10 @@
 <main class="project-page">
 
   <div class="hero-image">
-    <img src="assets/images/pcbx/v2-1-20-boards.jpg" alt="20 boards designed overnight by AI agents with pcbx, shown at the same scale"
+    <img src="assets/images/pcbx/v2-1-20-boards.jpg" alt="Twenty boards designed by AI agents with pcbx, shown at the same scale"
          onerror="this.style.display='none'; this.parentNode.textContent='Title — assets/images/pcbx/v2-1-20-boards.jpg';">
   </div>
-  <div class="hero-caption">20 small and medium boards that AI agents designed in one night with pcbx (version 2.1), all at the same scale and drawn by pcbx's own board renderer. All 20 are fully routed with no KiCad DRC errors; pcbx itself still flags 9 of them for a check or a problem.</div>
+  <div class="hero-caption">Twenty small and medium boards designed by AI agents with pcbx version 2.1, shown at the same scale and drawn by pcbx's own board renderer. All 20 are fully routed with no KiCad DRC errors; pcbx's own checks still flag 9 of them for review.</div>
 
   <div class="project-title-block">
     <h1>pcbx — Offline Placer and Router for KiCad</h1>
@@ -37,7 +37,7 @@
       <span class="spec"><span class="k">runtime:</span><span class="v">no LLM, fully offline</span></span>
       <span class="spec"><span class="k">benchmark:</span><span class="v">75 rows in v2 (39 rows, 21 boards in v1)</span></span>
       <span class="spec"><span class="k">rules:</span><span class="v">35 hard rules, 87 cases</span></span>
-      <span class="spec"><span class="k">interface:</span><span class="v">CLI, KiCad plugin window, AI-agent shell interface</span></span>
+      <span class="spec"><span class="k">interface:</span><span class="v">CLI, KiCad plugin window, command-line interface for AI agents</span></span>
       <span class="spec"><span class="k">holdout:</span><span class="v">2 new boards per version, each run once</span></span>
       <span class="spec"><span class="k">status:</span><span class="v">v1 6 Dec, v2.0.0 12 Dec, v2.1 (AI-agent interface) 20 Dec 2026</span></span>
     </div>
@@ -108,13 +108,13 @@
 </table></div>
   <p class="table-note">The 31 rows not compared are new boards that were never run on both versions and rows that could not be measured again after five switches were turned off before the release.</p>
   <p>
-    <strong>v2 is a small step on the benchmark, not a jump.</strong> Most rows moved by less than a point. On dense real boards it routes about 80 % of the connections, the same as v1, while the designers' own layouts reach about 95 %. A dense board from pcbx still needs finishing by hand.
+    <strong>Version 2 is an incremental improvement on the benchmark.</strong> Most rows changed by less than one point. On dense real boards it routes about 80 % of the connections, the same as v1, while the designers' own layouts reach about 95 %. A dense board from pcbx still needs finishing by hand.
   </p>
   <div class="hero-image">
     <img src="assets/images/pcbx/v2-final-gain-foc.png" alt="foc_g431 route row: v1 on top, v2 below"
          onerror="this.style.display='none'; this.parentNode.textContent='Result — assets/images/pcbx/v2-final-gain-foc.png';">
   </div>
-  <div class="hero-caption">The biggest gain of the final run, not a typical row: my FOC ESC board (foc_g431, 71.4 × 30.5 mm, 112 parts) routed on the designer's placement, v1 on top and v2 below, both run the same night. v1: 47.3 % routed, 11 DRC errors. v2: 62.24 % routed, 1 DRC error.</div>
+  <div class="hero-caption">The biggest gain of the final run, not a typical row: my FOC ESC board (foc_g431, 71.4 × 30.5 mm, 112 parts) routed on the designer's placement, v1 on top and v2 below, both run under the same conditions. v1: 47.3 % routed, 11 DRC errors. v2: 62.24 % routed, 1 DRC error.</div>
   <div class="hero-image">
     <img src="assets/images/pcbx/v2-final-routed.png" alt="Routed percentage row by row, v1 and v2"
          onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/v2-final-routed.png';">
@@ -167,31 +167,44 @@
     <li><strong>The plugin</strong> is tested only in KiCad 9.0.6 on Windows. KiCad 10 is untested.</li>
   </ul>
 
-  <h2 class="section-h2">Version 2.1: pcbx for AI agents</h2>
+  <h2 class="section-h2">Version 2.1: an interface for AI agents</h2>
   <p>
-    After v2 I noticed that pcbx was built for people, while its most useful part, the expert reasoning, is exactly what an AI agent lacks. Version 2.1 opens that reasoning to agents from a shell, without changing the placer, the router or the checks.
+    The most valuable part of pcbx is its engineering reasoning: net classification, current-based sizing and checks that go beyond KiCad's design rule check. Version 2.1 makes this reasoning available to AI agents through a command-line interface, without changing the placer, the router or the checks.
   </p>
   <ul>
-    <li><strong>The manual comes first:</strong> <code>pcbx --help</code> is written for an agent, and a command without a session returns the manual instead of running. Nobody has to tell the agent that a manual exists.</li>
-    <li><strong>Short answers:</strong> every reply is one small JSON object: the conclusion, then the explanation and the recommendation, with the evidence and the raw data only on request. Asking for one net's track width went from 155 kB to about 1 kB.</li>
-    <li><strong>Nets classified on every run:</strong> pcbx asks the agent only about the nets it is unsure of, so an agent cannot skip the classification.</li>
-    <li><strong>One verdict:</strong> the exit code, the agent reply and the KiCad window now give the same "ready" or "not ready".</li>
-    <li><strong>A Terminal tab</strong> in the KiCad window shows exactly what an agent sees, with the size of each reply.</li>
+    <li><strong>Built-in manual:</strong> <code>pcbx --help</code> is written for an agent, and a command issued without a session returns the manual instead of running, so an agent reads the instructions before its first action.</li>
+    <li><strong>Compact replies:</strong> each reply is one JSON object that states the conclusion first, then the explanation and the recommendation; evidence and raw data are returned only on request. A track-width query fell from 155 kB to about 1 kB.</li>
+    <li><strong>Mandatory net classification:</strong> nets are classified on every run, and the agent is asked only about nets the classifier is uncertain of.</li>
+    <li><strong>Consistent verdict:</strong> the exit code, the agent reply and the KiCad window report the same readiness verdict.</li>
+    <li><strong>Terminal view:</strong> a tab in the KiCad window shows exactly what an agent receives, with the size of each reply.</li>
   </ul>
-  <h3 class="section-h3">Two nights with AI agents</h3>
+
+  <h3 class="section-h3">Evaluation with AI agents</h3>
   <p>
-    To see how agents really use it, I let them design boards overnight. This is a field test, not a benchmark.
+    The interface was evaluated in two runs in which AI agents designed small and medium boards, from schematic to routed layout. These were field tests, not benchmark runs.
   </p>
-  <div class="table-wrap"><table class="data-table"><tr><th></th><th>night 1</th><th>night 2</th></tr>
-<tr><td>rule</td><td>pcbx only: the agent could not move a part or draw copper</td><td>the agent chose pcbx, hand work or both, and explained every skip</td></tr>
-<tr><td>boards</td><td>11</td><td>20 (night 1's 10 again from the schematic, and 10 new)</td></tr>
+  <div class="table-wrap"><table class="data-table"><tr><th></th><th>run 1</th><th>run 2</th></tr>
+<tr><td>method</td><td>pcbx only: agents could not place parts or draw copper themselves</td><td>agents chose pcbx, manual work or both, and recorded the reason for every step done without pcbx</td></tr>
+<tr><td>boards</td><td>11</td><td>20 (the 10 designs of run 1, rebuilt from the schematic, and 10 new designs)</td></tr>
 <tr><td>fully routed, 0 DRC errors</td><td>6 of 11</td><td>20 of 20</td></tr>
-<tr><td>pcbx's own verdict</td><td>none ready</td><td>clean 11, check 3, problems 6</td></tr>
-<tr><td>real working time</td><td>22-80 min per board</td><td>5-12 min per PCB for night 1's boards</td></tr>
+<tr><td>pcbx readiness verdict</td><td>none ready</td><td>11 clean, 3 to check, 6 with problems</td></tr>
 </table></div>
   <p>
-    <strong>What I learned:</strong> pcbx alone is not enough. Its placement, especially of connectors, was the weakest part. With an agent free to mix, pcbx did the rules and checks on every board, the routing on 17 and the power on 11, while the agents made the board file, the outline and the connector positions by hand. What they asked for most: a board made straight from the schematic with placement constraints, real per-path currents, and one loop of import, route, check and roll back. That is the work for the next version.
+    The runs showed that the interface works, and where the engine was weakest: connector placement, current estimates based on component ratings rather than loads, the absence of ground pours on two-layer boards, fan-out on small boards, and the router's recovery once a pin is enclosed.
   </p>
+
+  <h3 class="section-h3">Engine improvements from the evaluation (in development)</h3>
+  <p>
+    The findings of both runs were turned into a development round on the engine. The results below are from trials on copies of the evaluation boards; they have not yet been measured on the benchmark and are not yet in the public release.
+  </p>
+  <ul>
+    <li><strong>Routing:</strong> on five evaluation boards, routed connections rose from 287 to 334 of 345, with no KiCad errors, and drill-to-pad clearances below 0.1 mm fell from 29 to 0. The cost is a higher via count (90 to 182).</li>
+    <li><strong>Currents from the circuit:</strong> currents are now derived from the loads each net supplies, with component ratings used as limits. This corrected an over-sized 17.5 A ground trunk and exposed a ground conductor sized for 0.5 A that carries 12.1 A.</li>
+    <li><strong>Ground pours on two-layer boards:</strong> ground is poured on both layers with short connections and stitching vias, which made the fast-signal reference check pass on boards where it previously failed.</li>
+    <li><strong>Design-practice placement rules:</strong> connectors are placed at the board edge facing outward, mounting holes at the corners, and arrays on a regular pitch, with new checks that report violations.</li>
+    <li><strong>Board from the schematic:</strong> three boards were produced by pcbx alone, from the schematic to a routed layout, with no manual step.</li>
+    <li><strong>Open issues:</strong> differential pairs are now kept together but are sometimes left unrouted, sensitive layouts (crystal guarding, Kelvin sensing, Ethernet) still fall short of manual layouts, and fan-out does not yet benefit the full place-and-route flow.</li>
+  </ul>
 
   <h2 class="section-h2">How AI was used</h2>
   <p>AI did a great deal of the work here, but it is not in the tool.</p>
