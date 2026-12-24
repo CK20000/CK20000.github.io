@@ -18,7 +18,7 @@
     <a href="index.html">← all projects</a>
     <a href="cv.pdf" target="_blank">cv.pdf</a>
     <a href="https://github.com/CK20000" target="_blank">github</a>
-    <a href="mailto:chanuk@uom.lk">email</a>
+    <a href="mailto:chanuk@uom.ac.lk">email</a>
   </div>
 </nav>
 
@@ -35,7 +35,7 @@
     <div class="meta">Sep 2026 – Present · 3S to 6S Drone ESC · STM32G431 · KiCad 9</div>
     <div class="project-specs">
       <span class="spec"><span class="k">board:</span><span class="v">about 71 × 31 mm, 6 layers</span></span>
-      <span class="spec"><span class="k">parts:</span><span class="v">unchanged from Rev 1</span></span>
+      <span class="spec"><span class="k">parts:</span><span class="v">unchanged from Rev A</span></span>
       <span class="spec"><span class="k">checks:</span><span class="v">ERC 0 · DRC 0 · 0 unconnected</span></span>
       <span class="spec"><span class="k">status:</span><span class="v">designed, not yet built</span></span>
     </div>
@@ -44,16 +44,16 @@
   <h2 class="section-h2">What it is</h2>
   <p>
     The next revision of my 6S sensorless-FOC ESC, built around an STM32G431, an EG2134 gate driver, two AD8418 current-sense amplifiers and 60 V-class TO-252 FETs.
-    Rev B keeps every part, footprint and value of Rev 1 and changes only the copper and the solder-mask openings, to cut the resistance of the power path, the ground bounce and the heat.
+    Rev B keeps every part, footprint and value of Rev A and changes only the copper and the solder-mask openings, to cut the resistance of the power path, the ground bounce and the heat.
     I plan to have it manufactured next. <strong>It is not built yet, so every figure on this page is calculated, not measured.</strong>
   </p>
   <p>
     The firmware and the simulation that Rev B is checked against are on the <a href="foc-digital-twin.html">FOC ESC digital twin page</a>.
   </p>
 
-  <h2 class="section-h2">What changed from Rev 1</h2>
+  <h2 class="section-h2">What changed from Rev A</h2>
   <ul>
-    <li><strong>Four layout changes were kept.</strong> One candidate and two variants were tried and rejected. No part, footprint or value changed, and the board stayed at ERC 0, DRC 0 and no unconnected nets after every step; Rev 1 was checked unchanged by hash.</li>
+    <li><strong>Four layout changes were kept.</strong> One candidate and two variants were tried and rejected. No part, footprint or value changed, and the board stayed at ERC 0, DRC 0 and no unconnected nets after every step; Rev A was checked unchanged by hash.</li>
     <li><strong>Plant inputs corrected first:</strong> the FET model now uses a stand-in AOD-series part (AOD4184A, 40 V) with its datasheet values, the two 470 µF bulk capacitors are included, and the solder on the open mask areas is modelled as a parallel conductor.</li>
     <li><strong>Scripts and AI:</strong> the ground bounce comes from my own analyzer and the heat from my thermal solver. The copper resistance, switching loops and bus ripple come from models written by an AI agent, so they are less proven than my scripts.</li>
   </ul>
@@ -90,8 +90,8 @@
   <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Worst leg with 0.1 mm solder</td><td>3.54 mΩ</td><td>3.45 mΩ</td></tr><tr><td>Worst leg with 0.3 mm solder</td><td>3.09 mΩ</td><td>2.90 mΩ</td></tr><tr><td>Hottest junction at the limit, 0.3 mm solder</td><td>101.4 °C</td><td>100.5 °C</td></tr></table></div>
   <p>One more candidate, a ground via at the sense-amplifier decoupling capacitors, was tried and rejected, and so were two variants of change 1. The values come from copper and thermal models, many of them written by an AI agent; only the ground bounce in change 1 is also confirmed by my own analyzer script.</p>
 
-  <h2 class="section-h2">Total difference, Rev 1 to Rev B</h2>
-  <div class="table-wrap"><table class="data-table"><tr><th>quantity</th><th>Rev 1</th><th>Rev B</th></tr>
+  <h2 class="section-h2">Total difference, Rev A to Rev B</h2>
+  <div class="table-wrap"><table class="data-table"><tr><th>quantity</th><th>Rev A</th><th>Rev B</th></tr>
 <tr><td>Copper, battery to motor, worst leg (no solder)</td><td>6.52 mΩ</td><td>3.84 mΩ</td></tr>
 <tr><td>Ground return, bridge to battery pad</td><td>4.41 mΩ</td><td>2.44 mΩ</td></tr>
 <tr><td>Ground bounce at 40 A</td><td>73.8 mV</td><td>40.1 mV</td></tr>
@@ -122,7 +122,7 @@
 
 <footer>
   <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
-  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.lk">chanuk@uom.lk</a></div>
+  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 
 </body>
