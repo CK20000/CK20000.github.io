@@ -28,7 +28,7 @@
     <img src="assets/images/foc-esc-revb/title.jpg" alt="FOC ESC Rev B, top side"
          onerror="this.style.display='none'; this.parentNode.textContent='Title — assets/images/foc-esc-revb/title.jpg';">
   </div>
-  <div class="hero-caption">Rev B, top side, rendered from the board file with KiCad. The board is about 71 × 31 mm.</div>
+  <div class="hero-caption">Rev B top side, rendered from the board file in KiCad; about 71 × 31 mm.</div>
 
   <div class="project-title-block">
     <h1>FOC ESC, Rev B</h1>
@@ -43,52 +43,52 @@
 
   <h2 class="section-h2">What it is</h2>
   <p>
-    The next revision of my 6S sensorless-FOC ESC, built around an STM32G431, an EG2134 gate driver, two AD8418 current-sense amplifiers and 60 V-class TO-252 FETs.
-    Rev B keeps every part, footprint and value of Rev A and changes only the copper and the solder-mask openings, to cut the resistance of the power path, the ground bounce and the heat.
-    I plan to have it manufactured next. <strong>It is not built yet, so every figure on this page is calculated, not measured.</strong>
+    The next revision of my 6S sensorless-FOC ESC: STM32G431, EG2134 gate driver, two AD8418 current-sense amplifiers and 60 V-class TO-252 FETs.
+    Rev B keeps every part, footprint and value of Rev A and changes only copper and solder-mask openings, to cut power-path resistance, ground bounce and heat.
+    It is to be manufactured next. <strong>It is not built yet, so every figure here is calculated, not measured.</strong>
   </p>
   <p>
-    The firmware and the simulation that Rev B is checked against are on the <a href="foc-digital-twin.html">FOC ESC digital twin page</a>.
+    The firmware and simulation it is checked against are on the <a href="foc-digital-twin.html">FOC ESC digital twin page</a>.
   </p>
 
   <h2 class="section-h2">What changed from Rev A</h2>
   <ul>
-    <li><strong>Four layout changes were kept.</strong> One candidate and two variants were tried and rejected. No part, footprint or value changed, and the board stayed at ERC 0, DRC 0 and no unconnected nets after every step; Rev A was checked unchanged by hash.</li>
-    <li><strong>Plant inputs corrected first:</strong> the FET model now uses a stand-in AOD-series part (AOD4184A, 40 V) with its datasheet values, the two 470 µF bulk capacitors are included, and the solder on the open mask areas is modelled as a parallel conductor.</li>
-    <li><strong>Scripts and AI:</strong> the ground bounce comes from my own analyzer and the heat from my thermal solver. The copper resistance, switching loops and bus ripple come from models written by an AI agent, so they are less proven than my scripts.</li>
+    <li><strong>Four layout changes kept;</strong> one candidate and two variants rejected. ERC 0, DRC 0 and no unconnected nets after every step; Rev A verified unchanged by hash.</li>
+    <li><strong>Plant inputs corrected first:</strong> a stand-in AOD-series FET (AOD4184A, 40 V) with datasheet values, the two 470 µF bulk capacitors, and solder on open mask areas modelled as a parallel conductor.</li>
+    <li><strong>Scripts and AI:</strong> ground bounce comes from my own analyzer and heat from my thermal solver; copper resistance, switching loops and bus ripple come from AI-agent-written models, which are less proven.</li>
   </ul>
 
   <h2 class="section-h2">The four layout changes</h2>
-  <p>Each change was made as a script on a copy of the board and judged on its own. The pictures are the inner or outer copper layer before and after (hatched = the copper that was changed). Values are calculated and are in the order the changes were made, each from the state left by the one before.</p>
+  <p>Each change was scripted on a copy of the board and judged on its own. Pictures show the copper layer before and after (hatched = changed copper). Values are calculated, in the order the changes were made, each starting from the previous state.</p>
   <h3 class="section-h3">1. Power-ground spine on the inner planes</h3>
-  <p>The low-side strips of phases U and V reached the battery rail through a 1.2 mm strip of the back layer. Now the plane next to the back side (In4) and the one next to the front (In1) carry power ground under them. Only the inner-layer copper moats were redrawn: no part, via or outer layer changed.</p>
+  <p>The phase U and V low-side strips reached the battery rail through a 1.2 mm back-layer strip. Now the inner planes In4 and In1 carry power ground under them. Only inner-layer moats were redrawn; no part, via or outer layer changed.</p>
   <div class="hero-image">
     <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-032-in1-in4.jpg" alt="In1 and In4 copper before and after change 032"
          onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-032-in1-in4.jpg';">
   </div>
   <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Battery to motor, U low side</td><td>5.33 mΩ</td><td>3.15 mΩ</td></tr><tr><td>Battery to motor, V low side</td><td>6.52 mΩ</td><td>4.58 mΩ</td></tr><tr><td>Ground return, bridge ceramics to battery pad</td><td>4.41 mΩ</td><td>2.44 mΩ</td></tr><tr><td>Ground bounce at 40 A (my script)</td><td>73.8 mV</td><td>40.1 mV</td></tr></table></div>
   <h3 class="section-h3">2. Second layer for the phase V output</h3>
-  <p>From the low-side tabs to the motor pad, phase V had a single layer. A strip of the same net was added on In1 under it, with no new via.</p>
+  <p>Phase V ran on one layer from the low-side tabs to the motor pad; a same-net strip was added under it on In1, with no new via.</p>
   <div class="hero-image">
     <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-033-in1.jpg" alt="In1 copper before and after change 033"
          onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-033-in1.jpg';">
   </div>
   <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Battery to motor, V high side</td><td>4.34 mΩ</td><td>3.40 mΩ</td></tr><tr><td>Battery to motor, V low side</td><td>4.58 mΩ</td><td>3.84 mΩ</td></tr><tr><td>Hottest junction at 20 A rms</td><td>81.5 °C</td><td>78.7 °C</td></tr></table></div>
   <h3 class="section-h3">3. Wider feed to the bulk capacitors</h3>
-  <p>The positive pads of the two 470 µF capacitors hang on one back-layer track along the left edge, widened from 1.0 to 1.4 mm, which is all the room there is.</p>
+  <p>Both 470 µF capacitors hang on one back-layer track along the left edge, widened from 1.0 to 1.4 mm, the most the space allows.</p>
   <div class="hero-image">
     <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-035-bcu.jpg" alt="Back copper before and after change 035"
          onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-035-bcu.jpg';">
   </div>
   <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Capacitor 1 loop to the bridge</td><td>6.74 mΩ</td><td>6.07 mΩ</td></tr><tr><td>Capacitor 2 loop to the bridge</td><td>12.39 mΩ</td><td>10.06 mΩ</td></tr></table></div>
   <h3 class="section-h3">4. Wider solder-mask opening on the V output</h3>
-  <p>The mask opening over the phase V pour was widened from 1.35 to 2.8 mm, so more solder can be added to the copper. This only matters if the opening is soldered.</p>
+  <p>The mask opening over the phase V pour was widened from 1.35 to 2.8 mm to take more solder; this matters only if the opening is soldered.</p>
   <div class="hero-image">
     <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-036-fcu.jpg" alt="Front copper before and after change 036"
          onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-036-fcu.jpg';">
   </div>
   <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Worst leg with 0.1 mm solder</td><td>3.54 mΩ</td><td>3.45 mΩ</td></tr><tr><td>Worst leg with 0.3 mm solder</td><td>3.09 mΩ</td><td>2.90 mΩ</td></tr><tr><td>Hottest junction at the limit, 0.3 mm solder</td><td>101.4 °C</td><td>100.5 °C</td></tr></table></div>
-  <p>One more candidate, a ground via at the sense-amplifier decoupling capacitors, was tried and rejected, and so were two variants of change 1. The values come from copper and thermal models, many of them written by an AI agent; only the ground bounce in change 1 is also confirmed by my own analyzer script.</p>
+  <p>Rejected: a ground via at the sense-amplifier decoupling capacitors, and two variants of change 1. Values come from copper and thermal models, many AI-written; only the change 1 ground bounce is also confirmed by my own analyzer script.</p>
 
   <h2 class="section-h2">Total difference, Rev A to Rev B</h2>
   <div class="table-wrap"><table class="data-table"><tr><th>quantity</th><th>Rev A</th><th>Rev B</th></tr>
@@ -101,14 +101,14 @@
 <tr><td>Hottest junction at 20 A rms / at the limit (24.7 A rms)</td><td>92 / 130 °C</td><td>79 / 106 °C</td></tr>
 <tr><td>Switching copper lying over signal ground</td><td>137 pF</td><td>89 pF</td></tr>
 </table></div>
-  <p class="table-note">All values are from models, not from a built board. Of these, only the ground bounce can be confirmed by my own script (73.8 to 40.1 mV); the rest depend on the AI-written models and the stated assumptions.</p>
+  <p class="table-note">All values are modelled, not measured. Only the ground bounce (73.8 to 40.1 mV) is confirmed by my own script; the rest depend on the AI-written models and stated assumptions.</p>
 
   <h2 class="section-h2">What to check on the first board</h2>
   <ul>
-    <li><strong>Voltage peak at the switch:</strong> calculated 33.6 V on a 25.2 V bus, against a 40 V FET rating for the stand-in part. To be measured.</li>
-    <li><strong>Bulk capacitors:</strong> the two 470 µF capacitors see 7.9 and 6.7 A rms at the current limit, well above the roughly 2 A rms an assumed part of that size can take. This is a part question that no layout change removes.</li>
-    <li><strong>Gate margin:</strong> Miller current through the 10 Ω gate resistor lifts the off-FET's gate to about 2.5 V at each turn-on of the opposite switch, which is at the FET's threshold.</li>
-    <li><strong>Final FET part:</strong> the results above use the stand-in FET model; the heat and peak numbers change with the part that is actually fitted.</li>
+    <li><strong>Voltage peak at the switch:</strong> calculated 33.6 V on a 25.2 V bus against the stand-in part's 40 V rating; to be measured.</li>
+    <li><strong>Bulk capacitors:</strong> 7.9 and 6.7 A rms through the two 470 µF capacitors at the current limit, well above the roughly 2 A rms assumed for a part of that size; a part question no layout change removes.</li>
+    <li><strong>Gate margin:</strong> Miller current through the 10 Ω gate resistor lifts the off-FET's gate to about 2.5 V at each opposite-switch turn-on, at the FET's threshold.</li>
+    <li><strong>Final FET part:</strong> results use the stand-in FET model; heat and peak values change with the part actually fitted.</li>
   </ul>
 
   <div class="project-cta">

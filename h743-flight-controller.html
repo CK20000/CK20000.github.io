@@ -50,14 +50,13 @@
   <h2 class="section-h2">What it does</h2>
   <p>
     Custom Betaflight target files and a 4-layer carrier board that run standard Betaflight firmware
-    on a generic industrial STM32H743VIT6 devboard. Where commercial flight controllers restrict you
-    to pre-configured layouts, using a bare industrial devboard opens up full control of the silicon —
-    at a fraction of the cost.
+    on a generic industrial STM32H743VIT6 devboard. Unlike commercial flight controllers with fixed layouts,
+    a bare industrial devboard gives access to every peripheral of the MCU, at lower cost.
   </p>
   <p>
-    The repository is packaged as a definitive architectural guide: porting rules, timer remapping for
-    advanced multi-rotor and actuator configurations, and fixes for <strong>three silicon-level bugs</strong>
-    that block boot on this specific H743 variant. Each bug documented with the exact register, symptom,
+    The repository is written as a porting guide: porting rules, timer remapping for
+    multi-rotor and actuator configurations, and fixes for <strong>three board-specific bugs</strong>
+    that block boot or peripheral start-up on this H743 variant. Each bug documented with the exact register, symptom,
     and fix.
   </p>
 
@@ -195,7 +194,7 @@
   <!-- ============================== FIRMWARE ============================== -->
   <h2 class="section-h2">Firmware</h2>
   <p>
-    The critical fix, distilled. Full source, build instructions, and flashing procedure are on GitHub.
+    The key fixes. Full source, build instructions, and flashing procedure are on GitHub.
   </p>
 
 <pre class="code">// pll1ConfigRevV — scale 25 MHz HSE to 480 MHz SYSCLK

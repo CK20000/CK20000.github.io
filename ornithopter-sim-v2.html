@@ -28,7 +28,7 @@
     <img src="assets/images/ornithopter-sim-v3/comparison.png" alt="Level flight power, motor current and pushrod load for v2 and v3 airframes"
          onerror="this.style.display='none'; this.parentNode.textContent='Comparison — assets/images/ornithopter-sim-v3/comparison.png';">
   </div>
-  <div class="hero-caption">Ten configurations in level flight at the same 9.5 m/s target: electrical drive power, motor current and peak pushrod load. Green bars are the new bird3 frame kit.</div>
+  <div class="hero-caption">Ten configurations in level flight at the same 9.5 m/s target: electrical drive power, motor current and peak pushrod load (green: the new bird3 frame kit).</div>
 
   <div class="project-title-block">
     <h1>Flapping-Wing Robot Simulation v3</h1>
@@ -44,16 +44,15 @@
 
   <h2 class="section-h2">What v3 adds</h2>
   <p>
-    v2 made the physics honest for one bird. v3 makes the simulator work for any flapping-wing robot, adds the
-    unsteady effects v2 left out, and flies a new airframe, <a href="bird3-design.html">bird3</a>, designed for it.
+    v2 made the physics realistic for one bird. v3 generalizes the simulator to any flapping-wing robot, adds the unsteady effects v2 left out, and flies a new airframe designed for it, <a href="bird3-design.html">bird3</a>.
   </p>
   <ul>
-    <li><strong>Bring your own ornithopter:</strong> an importer reads an SDF or URDF model with meshes, finds the wings, tail, fin and control surfaces, and shows what it found on a review page. You correct anything it got wrong, and it writes the airframe file and a Gazebo model that flies.</li>
-    <li><strong>Unsteady aerodynamics:</strong> a vortex-ring wake with wing–wing and wing–tail interference and ground effect, Wagner lift lag, dynamic stall and pitch-rate terms. Wind, gusts and turbulence can be switched on.</li>
+    <li><strong>Bring your own ornithopter:</strong> an importer reads an SDF or URDF model with meshes, finds the wings, tail, fin and control surfaces, and shows them on a review page; after the user corrects any errors, it writes the airframe file and a flyable Gazebo model.</li>
+    <li><strong>Unsteady aerodynamics:</strong> vortex-ring wake with wing–wing and wing–tail interference and ground effect, Wagner lift lag, dynamic stall and pitch-rate terms; optional wind, gusts and turbulence.</li>
     <li><strong>Drive and power:</strong> motor, gearbox and plane crank-rocker with hinge torsion springs, servo models with torque limits, and a battery model.</li>
-    <li><strong>One generic Gazebo system:</strong> a single Gazebo Harmonic plugin flies any airframe file, replacing v2's four bird-specific plugins. A command tool and bridged ROS 2 topics control it.</li>
-    <li><strong>Flight lab panel:</strong> the v2 Qt panel, ported to the v3 topics, now works with every model, including imported ones: stick pad, horizon, live gauges, plots with CSV/PNG/PDF export and a wingbeat lab with frequency sweeps.</li>
-    <li><strong>Launch fixed:</strong> a start transient threw the bird up on release. In the matched test the launch peak fell from 3.08 m to 2.38 m, matching the stand-alone simulator.</li>
+    <li><strong>One generic Gazebo system:</strong> one Gazebo Harmonic plugin flies any airframe file, replacing v2's four bird-specific plugins, controlled by a command tool and bridged ROS 2 topics.</li>
+    <li><strong>Flight lab panel:</strong> the v2 Qt panel, ported to v3 topics, works with every model including imported ones: stick pad, horizon, live gauges, plots with CSV/PNG/PDF export, and a wingbeat lab with frequency sweeps.</li>
+    <li><strong>Launch fixed:</strong> a start transient threw the bird up on release; in the matched test the launch peak fell from 3.08 m to 2.38 m, matching the stand-alone simulator.</li>
   </ul>
 
   <div class="media-full">
@@ -72,15 +71,15 @@
            onerror="this.style.display='none'; this.parentNode.textContent='Import review — assets/images/ornithopter-sim-v3/import_review.png';">
     </div>
     <div class="media-caption">
-      The importer's review page: every moving part is classified (wing, tail, fin, control, mechanism) with a confidence score, and the user corrects the mapping before the model is generated.
+      The importer's review page: every moving part classified (wing, tail, fin, control, mechanism) with a confidence score; the user corrects the mapping before the model is generated.
     </div>
   </div>
 
   <h2 class="section-h2">Key results (all simulated)</h2>
-  <p>Full physics, 9.5 m/s target, last 10 s of 30 s level flight. Drive power is simulated electrical power to the flapping motor, without avionics.</p>
+  <p>Full physics, 9.5 m/s target, last 10 s of 30 s level flight. Drive power is simulated electrical power to the flapping motor, excluding avionics.</p>
   <ul>
     <li><strong>bird3 against bird2:</strong> 14.9 W against 18.8 W at the same speed, <strong>20.5 % less drive power</strong>, at 5.9 Hz instead of 6.7 Hz.</li>
-    <li><strong>The mechanism alone:</strong> the new crank-rocker with tuned hinge springs, fitted into bird2 at equal mass, halves the peak pushrod load (88 N to 45 N) and cuts motor current from 4.25 A to 3.88 A.</li>
+    <li><strong>The mechanism alone:</strong> fitted into bird2 at equal mass, the new crank-rocker with tuned hinge springs halves the peak pushrod load (88 N to 45 N) and cuts motor current from 4.25 A to 3.88 A.</li>
     <li><strong>Glide:</strong> motor-off sink falls from 1.56 m/s (bird2) to 0.97 m/s (bird3).</li>
     <li><strong>Gazebo:</strong> built and run in ROS 2 Jazzy with Gazebo Harmonic 8.15 under WSL: bird2, bird3, bird3b and an imported model, both worlds, restart, height hold, steering, telemetry and the flight lab panel. I flew bird3 with the panel myself.</li>
   </ul>
@@ -97,16 +96,13 @@
 
   <h2 class="section-h2">CFD check of the wing model (v3.1–v3.2, in progress)</h2>
   <p>
-    The simulator's wing forces come from a fast reduced model (blade elements, vortex wake, dynamic stall). To check it,
-    I set up an OpenFOAM study of three wing sections at 37.5 %, 70.8 % and 87.5 % span, built the way the real wing is:
-    a round leading-edge spar and a single flexible fabric sail with an open underside. The sail shape is coupled to the
-    air loads at every time step through a custom OpenFOAM extension, and the mesh deforms with the flapping and the sail.
+    The simulator's wing forces come from a fast reduced model (blade elements, vortex wake, dynamic stall). To check it, I set up an OpenFOAM study of three wing sections at 37.5 %, 70.8 % and 87.5 % span, built like the real wing: a round leading-edge spar and a single flexible fabric sail with an open underside. A custom OpenFOAM extension couples the sail shape to the air loads at every time step, and the mesh deforms with the flapping and the sail.
   </p>
   <ul>
-    <li>The middle section converged on the coarse mesh in three wingbeats, but the medium mesh gives about 13–14 % different mean lift and thrust and varies from beat to beat: it resolves vortices under the open underside that the coarse mesh smooths out. A proper mesh-convergence study is next.</li>
-    <li>Speed-ups (fewer MPI ranks, a capped higher Courant number, lighter pressure iterations, a local mesh fix and a warm start) cut the time per wingbeat from about 2.2 h to about 40 min on my laptop, each checked against the converged reference.</li>
+    <li>The middle section converged on the coarse mesh in three wingbeats, but the medium mesh differs by about 13–14 % in mean lift and thrust and varies between beats, because it resolves vortices under the open underside that the coarse mesh smooths out. A proper mesh-convergence study is next.</li>
+    <li>Speed-ups (fewer MPI ranks, a capped higher Courant number, lighter pressure iterations, a local mesh fix, a warm start) cut the time per wingbeat on my laptop from about 2.2 h to about 40 min, each checked against the converged reference.</li>
     <li>Lower-level tuning (MPI pinning, multigrid settings, a CPU-tuned compiler build) gave no further gain: this small mesh is limited by communication and memory access, not arithmetic.</li>
-    <li>The run pauses itself at a saved checkpoint when a game uses the GPU and continues afterwards.</li>
+    <li>The run pauses at a saved checkpoint while another application needs the GPU, then resumes.</li>
   </ul>
   <div class="media-full">
     <div class="media-box">
@@ -122,10 +118,7 @@
 
   <h2 class="section-h2">Earlier: v2</h2>
   <p>
-    v2 (Dec 2026) replaced v1's shortcuts: a lift lookup table on whole-number flap frequencies, wings moved by
-    position commands and a tail that pushed the body directly. It added blade-element wings, a motor-driven
-    crank-rocker, a real tail control surface, a C++ physics library with 112 unit tests and a four-tab Qt flight-lab
-    panel. v2 is kept as its own release on GitHub.
+    v2 (Dec 2026) replaced v1's shortcuts (a lift lookup table on whole-number flap frequencies, wings moved by position commands, a tail that pushed the body directly) with blade-element wings, a motor-driven crank-rocker, a real tail control surface, a C++ physics library with 112 unit tests and a four-tab Qt flight-lab panel. v2 remains a separate release on GitHub.
   </p>
   <div class="media-grid">
     <div class="media-item">
@@ -152,16 +145,16 @@
 
   <h2 class="section-h2">Limits</h2>
   <ul>
-    <li>Aerodynamic, motor and battery values are estimates. Nothing has been checked against a real flight or a wind tunnel.</li>
-    <li>The wake can produce induced-velocity spikes when wings flap fast at low speed; bird3 uses a 3 m/s cap. Other airframes may need the same setting.</li>
+    <li>Aerodynamic, motor and battery values are estimates, not checked against a real flight or a wind tunnel.</li>
+    <li>At low speed with fast flapping the wake can produce induced-velocity spikes; bird3 uses a 3 m/s cap, and other airframes may need the same.</li>
     <li>ROS 1 Noetic and Gazebo Classic are no longer supported (use v2).</li>
     <li>The CFD sections are 2D: they check the per-section force model, not wingtip or whole-bird 3D effects.</li>
   </ul>
 
   <h2 class="section-h2">How AI was used</h2>
   <ul>
-    <li><strong>AI coding agents:</strong> they wrote the new physics, the importer, the Gazebo system and the tests, and redesigned the airframe, working in parallel on separate parts of the project.</li>
-    <li><strong>Me:</strong> I set the goals and the order of the work, made the design decisions, checked the agents' results against the saved data, flew the result in Gazebo, and decided what went into the release.</li>
+    <li><strong>AI coding agents:</strong> wrote the new physics, the importer, the Gazebo system and the tests, and redesigned the airframe, working in parallel on separate parts.</li>
+    <li><strong>Me:</strong> I set the goals and work order, made the design decisions, checked the agents' results against the saved data, flew the result in Gazebo and decided what went into the release.</li>
   </ul>
 
   <div class="project-cta">

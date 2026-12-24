@@ -47,7 +47,7 @@
     </div>
     <h3>pcbx — Offline Placer and Router</h3>
     <div class="card-meta">Dec 2026 – Present · Expert-System EDA Tool</div>
-    <div class="card-desc">Offline expert-system placer, router and design checker for KiCad, developed from my flight-controller design work and built with AI coding agents; it runs without any language model. Version 2.1 adds a command-line interface for AI agents, evaluated on 20 small boards, all fully routed with zero DRC errors.</div>
+    <div class="card-desc">Offline expert-system placer, router and design checker for KiCad, built with AI coding agents from my flight-controller design work; it runs without a language model. Version 2.1 adds a command-line interface for AI agents, evaluated on 20 small boards, all fully routed with zero DRC errors.</div>
     <div class="card-specs">
       <span class="card-tag">no LLM</span>
       <span class="card-tag">v2.1: AI-agent interface</span>
@@ -66,7 +66,7 @@
     </div>
     <h3>FOC ESC Rev B (Designed, Pre-Manufacture)</h3>
     <div class="card-meta">Sep 2026 – Present · 3S to 6S Drone ESC</div>
-    <div class="card-desc">Next revision of my 6S sensorless-FOC ESC. Same parts, reworked copper: calculated ground bounce 73.8 to 40.1 mV and hottest junction 130 to 106 °C at the current limit. To be manufactured next; not built yet, so all figures are calculated.</div>
+    <div class="card-desc">Next revision of my 6S sensorless-FOC ESC: same parts, reworked copper. Calculated ground bounce 73.8 to 40.1 mV and hottest junction 130 to 106 °C at the current limit. Not built yet; to be manufactured next.</div>
     <div class="card-specs">
       <span class="card-tag">6 layers</span>
       <span class="card-tag">DRC 0</span>
@@ -83,7 +83,7 @@
     </div>
     <h3>Flapping-Wing Robot Simulation v3.2</h3>
     <div class="card-meta">Dec 2026 – Present · ROS 2 Jazzy + Gazebo Harmonic · OpenFOAM</div>
-    <div class="card-desc">Open-source simulator for any flapping-wing robot: import your own SDF/URDF model, review and correct the detected wings and control surfaces, and fly it. Adds an unsteady vortex wake, dynamic stall and a motor-driven linkage with hinge springs. v3.2 adds an OpenFOAM study checking the wing model against CFD on single-surface, flexible-sail wing sections, now running about 3× faster after targeted speed-ups. Simulated only.</div>
+    <div class="card-desc">Open-source simulator for any flapping-wing robot: import an SDF/URDF model, correct the detected wings and control surfaces, and fly it. Unsteady vortex wake, dynamic stall and a motor-driven linkage with hinge springs. v3.2 adds an OpenFOAM check of the wing model on single-surface, flexible-sail sections, now about 3× faster. Simulated only.</div>
     <div class="card-specs">
       <span class="card-tag">93/93 tests</span>
       <span class="card-tag">bring your own model</span>
@@ -107,7 +107,7 @@
     </div>
     <h3>H743 Flight Controller PCB (Rev B)</h3>
     <div class="card-meta">Nov 2026 · 36 × 36 mm · 8-layer</div>
-    <div class="card-desc">Redundant-sensor STM32H743 flight controller designed in KiCad with AI assistance. 43-finding analysis, Rev B fixes, 0 DRC errors, fully routed. Designed, not yet built.</div>
+    <div class="card-desc">Redundant-sensor STM32H743 flight controller designed in KiCad with AI assistance: 43-finding analysis, Rev B fixes, fully routed, 0 DRC errors. Designed, not yet built.</div>
     <div class="card-specs">
       <span class="card-tag">STM32H743</span>
       <span class="card-tag">8 layers</span>
@@ -144,7 +144,7 @@
     </div>
     <h3>FOC ESC Digital Twin (Pre-Hardware)</h3>
     <div class="card-meta">2026 · Pre-hardware simulation model</div>
-    <div class="card-desc">Pre-hardware digital twin of my 6S ESC: sensorless FOC firmware against a C model of the motor and inverter, plus PCB heat and ground-bounce analysis. The board is not built yet, so every result is simulated.</div>
+    <div class="card-desc">Pre-hardware digital twin of my 6S ESC: sensorless FOC firmware against a C model of the motor and inverter, plus PCB heat and ground-bounce analysis. The board is not built yet; all results are simulated.</div>
     <div class="card-specs">
       <span class="card-tag">48 kHz</span>
       <span class="card-tag">16/16 test groups</span>
@@ -176,7 +176,7 @@
     </div>
     <h3>Bare-Metal Sensorless FOC ESC</h3>
     <div class="card-meta">May 2026 – Present · STM32G431</div>
-    <div class="card-desc">High-frequency FOC drive engine for low-inductance UAV motors. State-Space Flux Observer with hardware CORDIC acceleration, running a rigid 24 kHz loop at 30,000+ RPM.</div>
+    <div class="card-desc">High-frequency sensorless FOC drive for low-inductance UAV motors: State-Space Flux Observer and hardware CORDIC acceleration in a fixed 24 kHz loop, at 30,000+ RPM.</div>
     <div class="card-specs">
       <span class="card-tag">24 kHz loop</span>
       <span class="card-tag">16.05 µs cycle</span>
@@ -192,7 +192,7 @@
     </div>
     <h3>Betaflight Flight Controller</h3>
     <div class="card-meta">2026 – Present · Bare-Metal H743 Port</div>
-    <div class="card-desc">Custom target files and 4-layer carrier board enabling standard Betaflight firmware on a generic industrial H743 devboard — with three critical silicon-level bug fixes documented.</div>
+    <div class="card-desc">Custom target files and a 4-layer carrier board running standard Betaflight on a generic industrial H743 devboard, with fixes for three board-specific boot and peripheral bugs documented.</div>
     <div class="card-specs">
       <span class="card-tag">STM32H743</span>
       <span class="card-tag">Bare-metal port</span>
@@ -208,7 +208,7 @@
     </div>
     <h3>GX Telemetry Engine</h3>
     <div class="card-meta">2026 – Present · Blackbox log analysis</div>
-    <div class="card-desc">Post-flight analysis toolchain for FPV blackbox logs — PID tracking, FFT spectral analysis, Kalman-fused 3D trajectory, GPS path, and battery/RF link health in one interface.</div>
+    <div class="card-desc">Post-flight analysis toolchain for FPV blackbox logs: PID tracking, FFT spectral analysis, Kalman-fused 3D trajectory, GPS path, and battery and RF link health in one interface.</div>
     <div class="card-specs">
       <span class="card-tag">FFT</span>
       <span class="card-tag">Kalman fusion</span>
@@ -231,7 +231,7 @@
     </div>
     <h3>Vision-Based PCV Analyzer</h3>
     <div class="card-meta">Final Year Research · IESL Inventor of the Year 2025 · Mobil Award Best ME FYP · Best Paper MERCon 2026</div>
-    <div class="card-desc">Fully integrated instrument replacing manual microhematocrit reading with deep-learning segmentation. Lidless passively-retaining rotor, closed-loop PID speed control, clinical validation.</div>
+    <div class="card-desc">Integrated instrument replacing manual microhematocrit reading with deep-learning segmentation: lidless passively-retaining rotor, closed-loop PID speed control, clinical validation.</div>
     <div class="card-specs">
       <span class="card-tag">1.535 pp MAE</span>
       <span class="card-tag">78% CLIA</span>
@@ -247,7 +247,7 @@
     </div>
     <h3>Flapping-Wing Robot</h3>
     <div class="card-meta">Full-Stack Design, Simulation &amp; Prototype</div>
-    <div class="card-desc">Complete bio-inspired ornithopter — mechanical design, ANSYS + Adams simulation, custom ROS+Gazebo aerodynamic plugins, ESP32 comms, and a load-cell test bench for force validation.</div>
+    <div class="card-desc">Bio-inspired ornithopter from design to prototype: mechanical design, ANSYS + Adams simulation, custom ROS+Gazebo aerodynamic plugins, ESP32 comms, and a load-cell test bench for force validation.</div>
     <div class="card-specs">
       <span class="card-tag">ROS+Gazebo</span>
       <span class="card-tag">Custom aero plugins</span>
@@ -270,7 +270,7 @@
     </div>
     <h3>Quay Crane Fan Tester</h3>
     <div class="card-meta">Industrial test rig · CICT</div>
-    <div class="card-desc">Dedicated tester for QC inverter cooling fans — drives the fan via PWM and monitors tachometer feedback to instantly isolate the faulty unit out of four.</div>
+    <div class="card-desc">Tester for QC inverter cooling fans: drives each fan by PWM and reads its tachometer to isolate the faulty one of four.</div>
     <div class="card-specs">
       <span class="card-tag">PWM</span>
       <span class="card-tag">industrial</span>
@@ -285,7 +285,7 @@
     </div>
     <h3>Water Pump Controller</h3>
     <div class="card-meta">4-relay retentive switch · Home install</div>
-    <div class="card-desc">Enclosed controller for two solenoid valves — retentive state across power cycles, mains PSU, and front-panel LED indication. Deployed and running.</div>
+    <div class="card-desc">Enclosed controller for two solenoid valves: retentive state across power cycles, mains PSU and front-panel LED indication. Deployed and running.</div>
     <div class="card-specs">
       <span class="card-tag">relay logic</span>
       <span class="card-tag">mains install</span>
@@ -298,8 +298,7 @@
     <h3>Other Undergraduate Work</h3>
     <div class="card-meta">5 course projects · 2023 – 2025</div>
     <div class="card-desc">
-      Coursework and side builds from my undergraduate years — covering embedded systems, control,
-      and mechanical design.
+      Coursework and side builds from my undergraduate years in embedded systems, control and mechanical design.
     </div>
     <div class="card-specs">
       <span class="card-tag">embedded</span>
@@ -324,7 +323,7 @@
     </div>
     <h3>FOC Driver Iterations</h3>
     <div class="card-meta">3 revisions · v1 → v2 → v3</div>
-    <div class="card-desc">Three generations of three-phase FOC driver hardware — a hand-wired v1 prototype, the integrated v2 board running the current firmware, and a v3 four-layer revision in design.</div>
+    <div class="card-desc">Three generations of three-phase FOC driver hardware: a hand-wired v1 prototype, the integrated v2 board running the current firmware, and a four-layer v3 in design.</div>
     <div class="card-specs">
       <span class="card-tag">three-phase</span>
       <span class="card-tag">FOC</span>
@@ -339,7 +338,7 @@
     </div>
     <h3>Motor Drivers</h3>
     <div class="card-meta">Full-bridge prototype · isolated half-bridge PCB</div>
-    <div class="card-desc">Hand-wired H-bridge prototype followed by a fabricated isolated half-bridge — gate drivers, optocoupler isolation, and bidirectional current sensing.</div>
+    <div class="card-desc">Hand-wired H-bridge prototype, then a fabricated isolated half-bridge: gate drivers, optocoupler isolation and bidirectional current sensing.</div>
     <div class="card-specs">
       <span class="card-tag">H-bridge</span>
       <span class="card-tag">6N137 isolation</span>
@@ -349,12 +348,12 @@
 
   <a class="project-card" href="telemetry-board.html">
     <div class="card-image">
-      <img src="assets/images/hardware/telemetry.jpg" alt="High-speed sensor telemetry board"
+      <img src="assets/images/hardware/telemetry.jpg" alt="Sensor telemetry board"
            onerror="this.style.display='none';">
     </div>
-    <h3>High-Speed Sensor Telemetry</h3>
+    <h3>Sensor Telemetry Board</h3>
     <div class="card-meta">STM32F407VGT · 200 Hz</div>
-    <div class="card-desc">Sensor fusion board for observer validation — IMU, magnetometer, ToF, load cell, and encoder interfaces streaming 84-byte binary over USB.</div>
+    <div class="card-desc">Sensor fusion board for observer validation: IMU, magnetometer, ToF, load cell and encoder interfaces, streaming 84-byte binary packets over USB.</div>
     <div class="card-specs">
       <span class="card-tag">200 Hz</span>
       <span class="card-tag">PySide6 GUI</span>
@@ -369,7 +368,7 @@
     </div>
     <h3>Digital Signal Processing Platform</h3>
     <div class="card-meta">STM32G431 · 1 kHz DSP</div>
-    <div class="card-desc">Filter pipeline evaluation testbed — full Betaflight signal chain with hardware CORDIC acceleration, live FFT resonance analysis, and configurable filter topology.</div>
+    <div class="card-desc">Filter-pipeline testbed: the full Betaflight signal chain with hardware CORDIC acceleration, live FFT resonance analysis and configurable filter topology.</div>
     <div class="card-specs">
       <span class="card-tag">1 kHz</span>
       <span class="card-tag">Hardware CORDIC</span>
@@ -384,7 +383,7 @@
     </div>
     <h3>Modular Industrial PLC</h3>
     <div class="card-meta">STM32F407VET6 · 168 MHz</div>
-    <div class="card-desc">Ruggedized PLC platform for education — 8 opto-isolated inputs, 8 outputs, 4 PWM channels, 8 analog inputs, RS-485, and Wi-Fi.</div>
+    <div class="card-desc">Ruggedized PLC for teaching: 8 opto-isolated inputs, 8 outputs, 4 PWM channels, 8 analog inputs, RS-485 and Wi-Fi.</div>
     <div class="card-specs">
       <span class="card-tag">16 opto-isolated I/O</span>
       <span class="card-tag">RS-485 + Wi-Fi</span>
@@ -399,7 +398,7 @@
     </div>
     <h3>FPV Platforms</h3>
     <div class="card-meta">10-inch custom · 5-inch reference</div>
-    <div class="card-desc">Two quadcopter builds — a custom 10-inch used as the H743 firmware testbed, and a kit-built 5-inch as a reference baseline.</div>
+    <div class="card-desc">Two quadcopters: a custom 10-inch used as the H743 firmware testbed, and a kit-built 5-inch reference.</div>
     <div class="card-specs">
       <span class="card-tag">10-inch</span>
       <span class="card-tag">5-inch</span>
@@ -415,7 +414,7 @@
     </div>
     <h3>Li-ion Battery Packs</h3>
     <div class="card-meta">2× 6S1P · 1× 4S3P</div>
-    <div class="card-desc">Three hand-built Li-ion packs for FPV platforms — spot-welded cells, XT60 output, and JST balance charging leads.</div>
+    <div class="card-desc">Three hand-built Li-ion packs for the FPV platforms: spot-welded cells, XT60 output and JST balance charging leads.</div>
     <div class="card-specs">
       <span class="card-tag">6S1P</span>
       <span class="card-tag">4S3P</span>
@@ -431,7 +430,7 @@
     </div>
     <h3>Small Circuit Builds</h3>
     <div class="card-meta">Home-etched + perfboard · 5 builds</div>
-    <div class="card-desc">USB charging stages, battery level indicator, PWM signal generator, single-MOSFET micro motor driver, and BMS modules — the small-signal work behind the bigger boards.</div>
+    <div class="card-desc">USB charging stages, battery level indicator, PWM signal generator, single-MOSFET micro motor driver and BMS modules: the small-signal work behind the larger boards.</div>
     <div class="card-specs">
       <span class="card-tag">analog</span>
       <span class="card-tag">utility</span>
@@ -453,7 +452,7 @@
     </div>
     <h3>IC Engine Design Work</h3>
     <div class="card-meta">V12 · 16-cylinder radial</div>
-    <div class="card-desc">Two complete IC engine CAD assemblies — full part-by-part modeling from crank geometry through cylinder heads.</div>
+    <div class="card-desc">Two complete IC engine CAD assemblies, modelled part by part from crank geometry to cylinder heads.</div>
     <div class="card-specs">
       <span class="card-tag">CAD</span>
       <span class="card-tag">2 engines</span>
@@ -472,7 +471,7 @@
   <a class="project-card" href="paintings.html">
     <h3>Paintings</h3>
     <div class="card-meta">Wildlife &amp; landscapes · 2023 – Present</div>
-    <div class="card-desc">I am a human, and painting is a hobby — owls, wolves, waterfalls, and forest scenes. The same patience, 40 hours of painting, a single canvas.</div>
+    <div class="card-desc">Painting is a hobby of mine: owls, wolves, waterfalls and forest scenes, with 40 hours of painting on a single canvas.</div>
     <div class="card-specs">
       <span class="card-tag">Series ongoing</span>
     </div>

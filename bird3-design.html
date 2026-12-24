@@ -44,18 +44,14 @@
 
   <h2 class="section-h2">What it is</h2>
   <p>
-    A complete design for a buildable flapping-wing robot: the mechanism and airframe in FreeCAD, its own flight
-    controller board in KiCad, and the firmware for that board. Everything was designed against the
-    <a href="ornithopter-sim-v2.html">v3 simulator</a>, so the CAD masses, the mechanism and the controller tuning
-    feed the same flight model. In the simulator it flies level at 9.5 m/s on 14.9 W, 20.5 % less drive power
-    than my earlier bird2 at the same speed.
+    A complete design for a buildable flapping-wing robot: mechanism and airframe in FreeCAD, its own flight controller board in KiCad, and that board's firmware. Everything was designed against the <a href="ornithopter-sim-v2.html">v3 simulator</a>, so CAD masses, mechanism and controller tuning feed one flight model. In simulation it flies level at 9.5 m/s on 14.9 W, 20.5 % less drive power than my earlier bird2 at the same speed.
   </p>
 
   <h2 class="section-h2">Mechanism</h2>
   <ul>
-    <li><strong>Dual-crank gearbox:</strong> a Hacker A10-9L motor drives two opposed cranks through two reduction stages (20.1:1), with a centric crank-rocker per wing so the down- and upstroke take equal time.</li>
-    <li><strong>Hinge springs:</strong> titanium torsion bars inside the carbon longerons carry the wing's inertial load at the ends of the stroke, so the motor and pushrods see mainly the aerodynamic load. In the simulator this halves the peak pushrod force.</li>
-    <li><strong>Real hardware:</strong> flanged bearings in the bulkheads, built-up D-flat cranks with E-clips, pins in double shear. A mate check of all 368 solids finds no loose part and no unintended overlap.</li>
+    <li><strong>Dual-crank gearbox:</strong> a Hacker A10-9L motor drives two opposed cranks through two reduction stages (20.1:1), with a centric crank-rocker per wing for equal down- and upstroke times.</li>
+    <li><strong>Hinge springs:</strong> titanium torsion bars in the carbon longerons carry the wing's inertial load at the stroke ends, leaving the motor and pushrods mainly the aerodynamic load; in simulation this halves the peak pushrod force.</li>
+    <li><strong>Real hardware:</strong> flanged bearings in the bulkheads, built-up D-flat cranks with E-clips, pins in double shear. A mate check of all 368 solids finds no loose part or unintended overlap.</li>
   </ul>
   <div class="media-grid">
     <div class="media-item">
@@ -82,10 +78,10 @@
 
   <h2 class="section-h2">Airframe</h2>
   <ul>
-    <li><strong>Frame kit:</strong> carbon rods and tubes joined by printed connectors, with the longerons on the wing hinge lines and a braced front cage.</li>
+    <li><strong>Frame kit:</strong> carbon rods and tubes joined by printed connectors, longerons on the wing hinge lines, and a braced front cage.</li>
     <li><strong>Wings and tail:</strong> battened membrane wings with 4 % camber and a two-point root; elevons steered through Bowden cables; a dorsal fin for a stable motor-off glide.</li>
     <li><strong>Head:</strong> a bird-shaped head on the front cage with space for an optional camera.</li>
-    <li><strong>Clearance:</strong> every moving part was checked against the frame and the wiring at 72 positions through the flap cycle; the nearest cable is 3.1 mm from a moving part.</li>
+    <li><strong>Clearance:</strong> every moving part checked against frame and wiring at 72 positions through the flap cycle; the nearest cable is 3.1 mm from a moving part.</li>
   </ul>
   <div class="media-grid">
     <div class="media-item">
@@ -112,8 +108,8 @@
 
   <h2 class="section-h2">Structure</h2>
   <ul>
-    <li><strong>Connectors:</strong> finite-element analysis of all 22 printed connectors under the flight loads; every margin is at or above 1.0, the lowest 1.04 at the rear yoke.</li>
-    <li><strong>Vibration:</strong> the first elastic mode of the whole airframe is at 16.9 Hz, with no mode inside the 4–10.5 Hz flapping range.</li>
+    <li><strong>Connectors:</strong> finite-element analysis of all 22 printed connectors under flight loads; every margin is at or above 1.0, the lowest 1.04 at the rear yoke.</li>
+    <li><strong>Vibration:</strong> the airframe's first elastic mode is at 16.9 Hz, with no mode inside the 4–10.5 Hz flapping range.</li>
   </ul>
   <div class="media-full">
     <div class="media-box">
@@ -127,8 +123,8 @@
 
   <h2 class="section-h2">Flight controller</h2>
   <ul>
-    <li><strong>Board:</strong> 36 × 36 mm, 4 layers, STM32F405 with two IMUs of different make (ICM-42688-P and BMI270) on separate SPI buses, a DPS310 barometer, 16 MB log flash, USB-C, and connectors for an ExpressLRS receiver and a GPS. The outline, holes and connector positions come from the airframe CAD.</li>
-    <li><strong>Checks:</strong> 0 DRC, 0 ERC and 0 schematic–layout mismatches in KiCad 9. A second layout pass put every fast signal over a solid ground reference and fixed the current widths, raising the engineering checks from 291 to 303 of about 330.</li>
+    <li><strong>Board:</strong> 36 × 36 mm, 4 layers, STM32F405 with two IMUs of different make (ICM-42688-P and BMI270) on separate SPI buses, a DPS310 barometer, 16 MB log flash, USB-C, and ExpressLRS receiver and GPS connectors. Outline, holes and connector positions come from the airframe CAD.</li>
+    <li><strong>Checks:</strong> 0 DRC, 0 ERC and 0 schematic–layout mismatches in KiCad 9. A second layout pass put every fast signal over solid ground and fixed the current widths, raising the engineering checks from 291 to 303 of about 330.</li>
   </ul>
   <div class="media-grid">
     <div class="media-item">
@@ -156,8 +152,8 @@
   <h2 class="section-h2">Firmware</h2>
   <ul>
     <li><strong>What it does:</strong> dual-IMU attitude estimation, filtering of the wingbeat vibration, elevon control, altitude hold, CRSF radio, GPS, flash logging, USB configuration and failsafes. 59 KB of flash.</li>
-    <li><strong>Tested in closed loop:</strong> the same C controller, tuned for the final 421 g airframe, runs against the simulator's physics with noisy, sensor-like data only. Five simulated flights (133 s) pass, including turns with the primary IMU dropping out and a cruise without the barometer; height is held within 2.5 cm RMS.</li>
-    <li><strong>Tied to the board:</strong> every build compares the firmware's pin map, sensor positions and orientations with the KiCad files, and stops if they disagree.</li>
+    <li><strong>Tested in closed loop:</strong> the C controller, tuned for the final 421 g airframe, runs against the simulator's physics on noisy, sensor-like data only. Five simulated flights (133 s) pass, including turns with the primary IMU dropping out and a cruise without the barometer; height is held within 2.5 cm RMS.</li>
+    <li><strong>Tied to the board:</strong> every build checks the firmware's pin map, sensor positions and orientations against the KiCad files and stops on any mismatch.</li>
   </ul>
   <div class="media-full">
     <div class="media-box">
@@ -175,21 +171,21 @@
            onerror="this.style.display='none'; this.parentNode.textContent='IMU axes — assets/images/bird3-design/imu_axes.png';">
     </div>
     <div class="media-caption">
-      IMU positions and sensing axes, drawn from the board file. The BMI270 is turned 90° against the ICM-42688-P, and the firmware corrects for it.
+      IMU positions and sensing axes from the board file; the BMI270 is turned 90° against the ICM-42688-P, and the firmware corrects for it.
     </div>
   </div>
 
   <h2 class="section-h2">Limits</h2>
   <ul>
-    <li>Nothing has been built. Masses, fits, bond strengths and the membrane's real camber are model values.</li>
-    <li>The flight controller has not been manufactured, and the firmware has only run in simulation. Sensor orientations, servo directions and the real motor response must be checked on the bench before any flight.</li>
+    <li>Nothing is built; masses, fits, bond strengths and the membrane's real camber are model values.</li>
+    <li>The flight controller is not manufactured and the firmware has run only in simulation; sensor orientations, servo directions and the real motor response must be bench-checked before any flight.</li>
     <li>The rear yoke has the smallest strength margin (1.04) and should be tested before any powered trial.</li>
   </ul>
 
   <h2 class="section-h2">How AI was used</h2>
   <ul>
-    <li><strong>AI agents:</strong> they produced the FreeCAD models, the PCB layout, the firmware, the analyses and the manufacturing guide, each agent working on its own part.</li>
-    <li><strong>Me:</strong> I set the requirements and the design direction, made the decisions on mechanism, structure and layout, checked the results against the saved files, and kept the parts consistent with each other.</li>
+    <li><strong>AI agents:</strong> produced the FreeCAD models, PCB layout, firmware, analyses and manufacturing guide, each agent on its own part.</li>
+    <li><strong>Me:</strong> I set the requirements and design direction, decided on mechanism, structure and layout, checked results against the saved files, and kept the parts consistent.</li>
   </ul>
 
   <div class="project-cta">
