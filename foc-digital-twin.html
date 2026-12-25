@@ -76,7 +76,7 @@
     <strong>What it caught:</strong> in one flight Betaflight held one motor at 100 % throttle while the others were at about 5 %, 30 % and 80 %, and that motor's firmware entered its fault state; the black box recorded up to about 30 A on the motor at 80 %. A bench script never produces such a case. It led to a 67 % throttle limit in Betaflight for now, and a planned fault recovery and rate limit inside the firmware.
   </p>
   <p>
-    <strong>Limits:</strong> the airframe is deliberately simple (constant inertia, linear drag, quadratic propeller), the DShot decoder is bypassed (throttle is set directly), and WSL is not a real-time OS: the logged loop period averaged 128.9 µs against the 125 µs target, so the simulation ran about 3 % slower than real time. The SITL will get its own fuller project page.
+    <strong>Limits:</strong> the airframe is deliberately simple (constant inertia, linear drag, quadratic propeller), the DShot decoder is bypassed (throttle is set directly), and WSL is not a real-time OS: the logged loop period averaged 128.9 µs against the 125 µs target, so the simulation ran about 3 % slower than real time. A 3D version in Gazebo, with wind and propeller contact, now has <a href="foc-sitl-3d.html">its own page</a>.
   </p>
 
   <h2 class="section-h2">What only the board can prove</h2>

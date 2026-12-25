@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadcopter Simulator with Four FOC ESCs — Chanu Kalubowila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+<nav>
+  <div class="brand"><a href="index.html"><img src="assets/images/logo.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-right:8px;border-radius:5px">chanu@workbench</a></div>
+  <div class="links">
+    <a href="index.html">← all projects</a>
+    <a href="cv.pdf" target="_blank">cv.pdf</a>
+    <a href="https://github.com/CK20000" target="_blank">github</a>
+    <a href="mailto:chanuk@uom.ac.lk">email</a>
+  </div>
+</nav>
+
+<main class="project-page">
+
+  <div class="hero-image">
+    <img src="assets/images/foc-sitl-3d/flight.jpg" alt="Simulated quadcopter above the launch pad in Gazebo"
+         onerror="this.style.display='none'; this.parentNode.textContent='Simulator — assets/images/foc-sitl-3d/flight.jpg';">
+  </div>
+  <div class="hero-caption">The 650 g quadcopter over the launch pad in Gazebo Harmonic, flown by Betaflight through four copies of my FOC firmware.</div>
+
+  <div class="project-title-block">
+    <h1>Quadcopter Simulator with Four FOC ESCs</h1>
+    <div class="meta">Dec 2026 · Betaflight SITL + Gazebo Harmonic + ROS 2 Jazzy · Simulation only</div>
+    <div class="project-specs">
+      <span class="spec"><span class="k">firmware:</span><span class="v">4 independent copies, 48 kHz each</span></span>
+      <span class="spec"><span class="k">physics step:</span><span class="v">125 µs (8 kHz)</span></span>
+      <span class="spec"><span class="k">flight controller:</span><span class="v">Betaflight 2026.6.0-alpha SITL</span></span>
+      <span class="spec"><span class="k">3D physics:</span><span class="v">Gazebo Harmonic (DART)</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">works in simulation; ESC board not built yet</span></span>
+    </div>
+  </div>
+
+  <h2 class="section-h2">What it is</h2>
+  <p>
+    A 3D test environment for the firmware of my <a href="foc-esc-revb.html">sensorless FOC ESC</a>. Betaflight flies a simulated quadcopter, and each of its four motors is driven by its own running copy of the ESC firmware against a C model of the motor and inverter. The firmware therefore sees the throttle demands of real flight-controller software, along with wind, ground contact and propeller strikes.
+  </p>
+  <p>
+    It is the 3D successor of the C simulation described on the <a href="foc-digital-twin.html">FOC ESC Digital Twin</a> page, where a flight first drove one motor's firmware into its fault state. That version had a single rigid body and no contact with the surroundings.
+  </p>
+
+  <h2 class="section-h2">How it works</h2>
+  <ul>
+    <li><strong>Four ESCs:</strong> firmware and motor model are built as four separate libraries, each with its own state and noise seed. Every 125 µs physics step runs each of them six times, which keeps every current loop at 48 kHz.</li>
+    <li><strong>Closed loop:</strong> Betaflight's motor outputs go to the firmware, the resulting rotor speeds give thrust and torque on the airframe, and simulated gyro, accelerometer and attitude go back to Betaflight.</li>
+    <li><strong>Airframe and world:</strong> body and motor hubs are separate links in Gazebo's DART engine, with collision shapes for the frame, feet and propeller disks. The course has a launch pad, gates, pylons and an optional gusting wind.</li>
+    <li><strong>Contact reaches the motor:</strong> when a propeller disk touches something, the contact force becomes a load torque on that motor's shaft, and the firmware has to react to it.</li>
+    <li><strong>Data out:</strong> eight ROS 2 topics, a live motor panel, a flight log that can be replayed in 3D, and a fault recorder that keeps up to 5 s before a fault at 8 kHz.</li>
+    <li><strong>Viewer kept separate:</strong> the 3D window only receives data, so the physics never waits for the graphics.</li>
+  </ul>
+
+  <h2 class="section-h2">Results (all simulated)</h2>
+  <ul>
+    <li><strong>Matches the C simulation in calm air:</strong> with the same motor models and seeds, both hover at 34.34 % throttle and 5,188 RPM with the same phase currents. In Betaflight flights at a fixed throttle, the average speeds agree within 0.2 RPM.</li>
+    <li><strong>Axes and signs checked first:</strong> positive and negative roll, pitch and yaw were each passed through the Betaflight controller, and its correction opposed the disturbance every time.</li>
+    <li><strong>Wind:</strong> a free body in wind and gusts matches an independent integration of the drag law within 5 × 10<sup>−10</sup> m/s. In a windy flight without position hold the quad drifted 7.5 m, with no motor fault.</li>
+    <li><strong>Propeller strikes:</strong> the quad was dropped at 1.5 m/s with a fixed peg under each propeller in turn. The struck motor fell from about 5,190 RPM to under 25 RPM, and its firmware declared a fault 21 to 36 ms later. The other three motors were not braked. No fault was scripted.</li>
+  </ul>
+  <div class="media-full" style="max-width:100%">
+    <div class="media-box">
+      <img src="assets/images/foc-sitl-3d/strike.png" alt="Motor speed and phase currents during a propeller strike"
+           onerror="this.style.display='none'; this.parentNode.textContent='Propeller strike — assets/images/foc-sitl-3d/strike.png';">
+    </div>
+    <div class="media-caption">
+      Strike on the rear-right propeller. Top: the struck motor stops while another keeps its speed. Bottom: phase currents of the struck motor reach about 30 A before the firmware faults at 21 ms.
+    </div>
+  </div>
+
+  <h2 class="section-h2">Limits</h2>
+  <ul>
+    <li><strong>Recorded test flights are short:</strong> the Betaflight flights in the results were scripted runs of about 17 s, close to the ground. The automated checks of the RadioMaster transmitter input used simulated stick events.</li>
+    <li><strong>Strike loads are not calibrated:</strong> contact is rigid and friction is assumed, so a propeller stops faster than a real one would. The fault times show how the firmware reacts, not what a real crash would give.</li>
+    <li><strong>Current after a fault is not realistic:</strong> the motor model ignores the firmware switching its outputs off, so some current remains in the plot after the fault.</li>
+    <li><strong>Airframe values are assumed:</strong> inertia and arm length come from the C simulation, not from a measured frame. The DShot decoder is bypassed, as in the C version.</li>
+    <li><strong>Not hard real time:</strong> in the recorded runs, 8 % of the 125 µs steps took longer than 125 µs of computing time without the 3D view, and 20 % with it. The simulation ran about 1 to 2 % slower than real time.</li>
+  </ul>
+
+  <h2 class="section-h2">How AI was used</h2>
+  <ul>
+    <li><strong>AI coding agent:</strong> built the Gazebo and ROS 2 version from my C simulation, and wrote and ran its checks.</li>
+    <li><strong>Me:</strong> I built the setup it started from, with four firmware copies flying under Betaflight, and set the goal for the 3D version: keep the firmware core unchanged and test it under flight loads. I then checked the agent's results.</li>
+  </ul>
+
+  <div class="project-cta">
+    <a href="foc-digital-twin.html">→ FOC ESC Digital Twin and the original C simulation</a>
+    <a href="foc-esc-revb.html">→ FOC ESC Rev B</a>
+    <a href="index.html">← all projects</a>
+  </div>
+
+</main>
+
+<footer>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
+</footer>
+
+</body>
+</html>
