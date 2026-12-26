@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -47,6 +48,22 @@
   <p>
     A complete design for a buildable flapping-wing robot: mechanism and airframe in FreeCAD, its own flight controller board in KiCad, and that board's firmware. Everything was designed against the <a href="ornithopter-sim-v2.html">v3 simulator</a>, so CAD masses, mechanism and controller tuning feed one flight model. In simulation it flies level at 9.5 m/s on 14.9 W, 20.5 % less drive power than my earlier bird2 at the same speed.
   </p>
+
+  <h2 class="section-h2">3D model</h2>
+  <div class="media-full media-wide">
+    <div class="media-box">
+      <model-viewer src="assets/models/bird3-design/bird3.glb"
+                    alt="Interactive 3D model of the bird3 ornithopter design"
+                    loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none"
+                    camera-orbit="35deg 62deg 68%" min-camera-orbit="auto auto 0.12m" min-field-of-view="8deg"
+                    exposure="0.75" shadow-intensity="0.4"
+                    style="display:block;width:100%;height:min(70vh,560px);background:#2a313c;">
+      </model-viewer>
+    </div>
+    <div class="media-caption">
+      Interactive model exported from the FreeCAD design. Drag to rotate, scroll or pinch to zoom, and drag with the right mouse button or two fingers to move the view. The model shows the design; the aircraft has not been built.
+    </div>
+  </div>
 
   <h2 class="section-h2">Mechanism</h2>
   <ul>
@@ -198,7 +215,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers. The 3D viewer uses Google's open-source model-viewer library, hosted on this site.</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 
