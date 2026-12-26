@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Map — Chanu Kalubowila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+.map-hero { padding-bottom: 0; }
+.map-key {
+  max-width: 1100px; margin: 28px auto 0; padding: 0 32px; list-style: none;
+  display: flex; flex-wrap: wrap; gap: 10px 28px;
+  font-family: var(--mono); font-size: 12px; color: var(--text);
+}
+.map-key li { display: flex; align-items: center; gap: 10px; }
+.map-key i { width: 28px; border-top: 2px solid var(--c); }
+.foc { --c: var(--accent); } .fc { --c: var(--accent-2); } .tools { --c: var(--warn); } .flown { --c: #bc8cff; } .same { --c: var(--accent-2); }
+
+.map {
+  position: relative; max-width: 1100px; margin: 24px auto 0; padding: 0 32px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 56px 40px;
+}
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.map path.edge { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; }
+.map path.tip { fill: var(--c); }
+@media (min-width: 1061px) {
+.map-six { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 32px; }
+#foc-drivers { grid-area: 1 / 2; }
+#motor-drivers { grid-area: 1 / 1; }
+#foc-esc { grid-area: 1 / 3; }
+#foc-esc-revb { grid-area: 1 / 4; }
+#foc-digital-twin { grid-area: 1 / 5; }
+#foc-sitl-3d { grid-area: 1 / 6; }
+#battery-packs { grid-area: 3 / 2; }
+#flapping-wing { grid-area: 1 / 4; }
+#fpv-platforms { grid-area: 2 / 1; }
+#h743-flight-controller { grid-area: 2 / 2; }
+#h743-fc-revb { grid-area: 2 / 3; }
+#ornithopter-sim-v2 { grid-area: 2 / 4; }
+#bird3-design { grid-area: 2 / 5; }
+#telemetry-engine { grid-area: 1 / 2; }
+#digital-twin { grid-area: 3 / 3; }
+#pcbx { grid-area: 3 / 4; }
+}
+
+.node {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); transition: border-color .2s;
+}
+.node:hover, .node:focus-visible { border-color: var(--accent); text-decoration: none; outline: none; }
+.node img { display: block; width: 100%; height: 100px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.node-text { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+.node-title { font: 700 14px/1.35 var(--mono); color: #fff; letter-spacing: -.3px; }
+.node-meta { font: 400 11px/1.5 var(--mono); color: #8b949e; }
+.node-version {
+  align-self: flex-start; margin-top: auto; padding: 3px 9px;
+  font: 700 12px/1.3 var(--mono); color: var(--accent);
+  background: var(--surface-2); border: 1px solid var(--accent); border-radius: 3px;
+}
+
+.map:last-of-type { margin-bottom: 60px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 1060px) {
+  .map { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 600px; padding-left: 48px; }
+  .map .node { flex-direction: row; }
+  .node img { width: 104px; height: auto; min-height: 96px; flex: none; border-bottom: 0; border-right: 1px solid var(--border); }
+  .node-text { min-width: 0; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><a href="index.html"><img src="assets/images/logo.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-right:8px;border-radius:5px">chanu@workbench</a></div>
+  <div class="links">
+    <a href="index.html">← all projects</a>
+    <a href="project-map.html" aria-current="page">Project Map</a>
+    <a href="cv.pdf" target="_blank">cv.pdf</a>
+    <a href="https://github.com/CK20000" target="_blank">github</a>
+    <a href="mailto:chanuk@uom.ac.lk">email</a>
+  </div>
+</nav>
+
+<header class="hero map-hero">
+  <h1>Project <span class="accent">Map</span></h1>
+  <p class="bio">This map shows how the projects connect. Each arrow points from a project to the one that followed from it, except the purple arrows, which point to the drone that uses the flight controller and batteries. The line without an arrow joins two projects on the same aircraft. Select a project to open its page.</p>
+</header>
+
+<div class="section-label">FOC ESC Development</div>
+<ul class="map-key"><li class="foc"><i></i>Motor control</li></ul>
+<div class="map map-six" data-edges="motor-drivers>foc-drivers:foc foc-drivers>foc-esc:foc foc-esc>foc-esc-revb:foc foc-esc-revb>foc-digital-twin:foc foc-digital-twin>foc-sitl-3d:foc">
+  <a class="node " id="motor-drivers" href="motor-drivers.html">
+    <img src="assets/images/hardware/full-bridge.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">Motor Drivers</span>
+      <span class="node-meta">Full-bridge prototype · isolated half-bridge PCB</span>
+    </span>
+  </a>
+  <a class="node " id="foc-drivers" href="foc-drivers.html">
+    <img src="assets/images/hardware/foc-v1-build.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">FOC Driver Iterations</span>
+      <span class="node-meta">First FOC board</span>
+      <span class="node-version">v1</span>
+    </span>
+  </a>
+  <a class="node " id="foc-esc" href="foc-esc.html">
+    <img src="assets/images/foc-esc/prototype.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">Bare-Metal Sensorless FOC ESC</span>
+      <span class="node-meta">May 2026 – Present · STM32G431</span>
+      <span class="node-version">v2</span>
+    </span>
+  </a>
+  <a class="node " id="foc-esc-revb" href="foc-esc-revb.html">
+    <img src="assets/images/foc-esc-revb/title.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">FOC ESC Rev B (Designed, Pre-Manufacture)</span>
+      <span class="node-meta">Sep 2026 – Present · 3S to 6S Drone ESC</span>
+      <span class="node-version">v3</span>
+    </span>
+  </a>
+  <a class="node " id="foc-digital-twin" href="foc-digital-twin.html">
+    <img src="assets/images/foc-esc-digital-twin/foc-dt-scope.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">FOC ESC Digital Twin (Pre-Hardware)</span>
+      <span class="node-meta">2026 · Pre-hardware simulation model</span>
+    </span>
+  </a>
+  <a class="node " id="foc-sitl-3d" href="foc-sitl-3d.html">
+    <img src="assets/images/foc-sitl-3d/flight.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">Quadcopter Simulator with Four FOC ESCs</span>
+      <span class="node-meta">Dec 2026 · Betaflight · Gazebo · ROS 2</span>
+    </span>
+  </a>
+</div>
+
+<div class="section-label">Flight Controllers, Design Tools and Flapping-Wing Work</div>
+<ul class="map-key">
+  <li class="fc"><i></i>Flight controllers and flapping-wing work</li>
+  <li class="flown"><i></i>Flight controller and batteries used on the drone</li>
+  <li class="tools"><i></i>Analysis and design tools</li>
+</ul>
+<div class="map" data-edges="battery-packs>fpv-platforms:flown flapping-wing>ornithopter-sim-v2:fc h743-flight-controller>telemetry-engine:tools h743-flight-controller>fpv-platforms:flown h743-flight-controller>h743-fc-revb:fc h743-fc-revb>ornithopter-sim-v2:fc digital-twin>h743-fc-revb:tools h743-fc-revb>pcbx:tools digital-twin>pcbx:tools ornithopter-sim-v2>bird3-design:same">
+  <a class="node " id="battery-packs" href="battery-packs.html">
+    <img src="assets/images/hardware/battery-4s3p.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">Li-ion Battery Packs</span>
+      <span class="node-meta">2× 6S1P · 1× 4S3P</span>
+    </span>
+  </a>
+  <a class="node " id="fpv-platforms" href="fpv-platforms.html">
+    <img src="assets/images/hardware/drone-10inch.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">FPV Platforms</span>
+      <span class="node-meta">10-inch · Custom build</span>
+    </span>
+  </a>
+  <a class="node " id="h743-flight-controller" href="h743-flight-controller.html">
+    <img src="assets/images/h743-fc/fc.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">Betaflight Flight Controller</span>
+      <span class="node-meta">2026 – Present · Bare-Metal H743 Port</span>
+    </span>
+  </a>
+  <a class="node " id="telemetry-engine" href="telemetry-engine.html">
+    <img src="assets/images/gx/battery-kinetics.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">GX Telemetry Engine</span>
+      <span class="node-meta">2026 – Present · Blackbox log analysis</span>
+    </span>
+  </a>
+  <a class="node " id="digital-twin" href="digital-twin.html">
+    <img src="assets/images/digital-twin/dashboard.png" alt="">
+    <span class="node-text">
+      <span class="node-title">KiCad PCB Digital Twin (Simulation Model)</span>
+      <span class="node-meta">Sep 2026 – Present · Independent Research</span>
+    </span>
+  </a>
+  <a class="node " id="h743-fc-revb" href="h743-fc-revb.html">
+    <img src="assets/images/h743-fc-revb/title.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">H743 Flight Controller PCB (Rev B)</span>
+      <span class="node-meta">Nov 2026 · 36 × 36 mm · 8-layer</span>
+    </span>
+  </a>
+  <a class="node " id="pcbx" href="pcbx.html">
+    <img src="assets/images/pcbx/v2-1-20-boards.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">pcbx — Offline Placer and Router</span>
+      <span class="node-meta">Dec 2026 – Present · Expert-System EDA Tool</span>
+    </span>
+  </a>
+  <a class="node " id="flapping-wing" href="flapping-wing.html">
+    <img src="assets/images/flapping-wing/final-model.jpg" alt="">
+    <span class="node-text">
+      <span class="node-title">Flapping-Wing Robot</span>
+      <span class="node-meta">Full-Stack Design, Simulation &amp; Prototype</span>
+    </span>
+  </a>
+  <a class="node " id="ornithopter-sim-v2" href="ornithopter-sim-v2.html">
+    <img src="assets/images/ornithopter-sim-v2/gazebo_flight.png" alt="">
+    <span class="node-text">
+      <span class="node-title">Flapping-Wing Robot Simulation v3.2</span>
+      <span class="node-meta">Dec 2026 – Present · ROS 2 Jazzy + Gazebo Harmonic · OpenFOAM</span>
+    </span>
+  </a>
+  <a class="node " id="bird3-design" href="bird3-design.html">
+    <img src="assets/images/bird3-design/bird3_v3_iso.png" alt="">
+    <span class="node-text">
+      <span class="node-title">bird3 Ornithopter Design (Pre-Hardware)</span>
+      <span class="node-meta">Dec 2026 · FreeCAD · KiCad · STM32F405</span>
+    </span>
+  </a>
+</div>
+
+<footer>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
+</footer>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const name = n => n.querySelector('.node-title').textContent;
+  const maps = [...document.querySelectorAll('.map')].map(map => {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true'); map.append(svg);
+    const edges = map.dataset.edges.split(' ').map(e => {
+      const [, a, b, kind] = e.match(/(.+)>(.+):(.+)/);
+      return { a: document.getElementById(a), b: document.getElementById(b), kind };
+    });
+    // The same connections as text, for screen readers.
+    const list = document.createElement('ul'); list.className = 'sr-only';
+    edges.forEach(e => {
+      const li = document.createElement('li');
+      li.textContent = e.kind === 'same' ? `${name(e.a)} and ${name(e.b)} cover the same aircraft` : e.kind === 'flown' ? `${name(e.a)} used on ${name(e.b)}, 10-inch custom build` : `${name(e.a)} leads to ${name(e.b)}`;
+      list.append(li);
+    });
+    map.after(list);
+    return { map, svg, edges };
+  });
+  const box = n => ({ l: n.offsetLeft, t: n.offsetTop, r: n.offsetLeft + n.offsetWidth, b: n.offsetTop + n.offsetHeight, w: n.offsetWidth });
+
+  function route(a, b, phone, kind) {
+    if (phone) {
+      const x = a.l + a.w / 2;
+      if (b.t < a.t && a.t - b.b < 50) return [[x, a.t], [x, b.b]];
+      if (b.t > a.t && b.t - a.b < 50) return [[x, a.b], [x, b.t]];
+      // Skips a project: use the right margin for design tools, the left margin for the rest.
+      const side = kind === 'tools' ? 'r' : 'l', lane = side === 'r' ? a.r + 20 : a.l - 22, ya = a.b - 28, yb = b.t + 28;
+      return [[a[side], ya], [lane, ya], [lane, yb], [b[side], yb]];
+    }
+    const y = c => c.t + 50;
+    if (Math.abs(a.t - b.t) < 3) return b.l < a.l ? [[a.l, y(a)], [b.r, y(b)]] : [[a.r, y(a)], [b.l, y(b)]];
+    if (Math.abs(a.l - b.l) < 3) { // same column
+      const up = b.t < a.t, x = a.l + a.w / 2;
+      return up ? [[x, a.t], [x, b.b]] : [[x, a.b], [x, b.t]];
+    }
+    if (b.t < a.t) { const x = b.l + b.w / 2; return [[b.l < a.l ? a.l : a.r, y(a)], [x, y(a)], [x, b.b]]; }
+    const x = a.l + a.w * .65, x2 = b.l + b.w / 2, lane = (a.b + b.t) / 2; return [[x, a.b], [x, lane], [x2, lane], [x2, b.t]];
+  }
+  function add(svg, cls, d) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('class', cls); p.setAttribute('d', d); svg.append(p);
+  }
+  function draw() {
+    const phone = matchMedia('(max-width: 1060px)').matches;
+    maps.forEach(({ svg, edges }) => {
+      svg.replaceChildren();
+      edges.forEach(({ a, b, kind }) => {
+        const pts = route(box(a), box(b), phone, kind);
+        const [px, py] = pts.at(-2), end = pts.at(-1), [x, y] = end;
+        const ux = Math.sign(x - px), uy = Math.sign(y - py);
+        if (kind !== 'same') { // arrowhead; two projects on the same aircraft have no direction
+          add(svg, `tip ${kind}`, `M${x} ${y}L${x - 9 * ux - 5 * uy} ${y - 9 * uy - 5 * ux}L${x - 9 * ux + 5 * uy} ${y - 9 * uy + 5 * ux}Z`);
+          pts[pts.length - 1] = [x - 7 * ux, y - 7 * uy];
+        }
+        add(svg, `edge ${kind}`, 'M' + pts.map(p => p.join(' ')).join('L'));
+      });
+    });
+  }
+  new ResizeObserver(draw).observe(document.body);
+  addEventListener('load', draw);
+  draw();
+})();
+</script>
+
+</body>
+</html>

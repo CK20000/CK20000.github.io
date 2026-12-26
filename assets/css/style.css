@@ -101,6 +101,14 @@ nav .status {
 }
 .hero .links a { color: var(--accent-2); }
 .hero .links a::before { content: "→ "; color: var(--text-dim); }
+/* Project map: network icon in place of the arrow, at the same width */
+.hero .links .map-link { color: var(--accent); }
+.hero .links .map-link::before { content: none; }
+.hero .links .map-link svg {
+  width: 13px; height: 13px; margin: 0 calc(2ch - 9px) 0 -4px; vertical-align: -2px;
+  fill: currentColor;
+}
+.hero .links .map-link path { fill: none; stroke: currentColor; }
 
 /* ---------- SECTION LABEL ---------- */
 .section-label {
@@ -742,3 +750,5 @@ footer .accent { color: var(--accent); }
 .bar-row.human .fill { background: var(--warn); }
 .bar-row .val { color: #fff; text-align: right; }
 @media (max-width: 640px) { .bar-row { grid-template-columns: 1fr 1fr 48px; } }
+
+@media (max-width: 640px) { nav .links { row-gap: 4px; } } /* menu wraps on phones */

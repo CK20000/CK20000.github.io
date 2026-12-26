@@ -16,6 +16,7 @@
   <div class="brand"><a href="index.html"><img src="assets/images/logo.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-right:8px;border-radius:5px">chanu@workbench</a></div>
   <div class="links">
     <a href="index.html">← all projects</a>
+    <a href="project-map.html">Project Map</a>
     <a href="cv.pdf" target="_blank">cv.pdf</a>
     <a href="https://github.com/CK20000" target="_blank">github</a>
     <a href="mailto:chanuk@uom.ac.lk">email</a>
@@ -32,7 +33,7 @@
   <h2 class="section-h2">Overview</h2>
   <p>
     Three generations of FOC driver hardware — a v1 prototype, a v2 integrated board, and a v3
-    four-layer revision currently in design. Each version was driven by a specific limitation
+    six-layer revision, including two ground layers, designed but not yet built. Each version was driven by a specific limitation
     from the previous one.
   </p>
 
@@ -96,21 +97,22 @@
   </div>
 
   <!-- ============================== V3 ============================== -->
-  <h2 class="section-h2">v3 · Four-layer revision (in progress)</h2>
+  <h2 class="section-h2">v3 · Six-layer revision (designed, not yet built)</h2>
   <p>
-    Next revision currently in layout. The design goal here is specific: build a board whose
+    The design of this revision is finished, but the board is not built yet. The design goal here is specific: build a board whose
     thermal behavior can be predicted accurately by the KiCad Digital Twin before fabrication.
-    The four-layer stack — top copper, two inner layers, bottom copper — is modeled for thermal
+    The six-layer stack — top copper, four inner layers including two ground layers, bottom copper — is modeled for thermal
     simulation, so the twin's per-component θ<sub>ja</sub> and 2D thermal diffusion fields can be
-    checked against a real board once it's fabricated.
+    checked against a real board once it's fabricated. The layer images below show four of the six
+    copper layers; the two ground layers (layers 2 and 5) are not shown.
   </p>
 
   <div class="media-grid">
 
     <div class="media-item">
       <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-layer-top.png" alt="FOC v3 top copper layer"
-             onerror="this.style.display='none'; this.parentNode.textContent='Top — assets/images/hardware/foc-v3-layer-top.png';">
+        <img src="assets/images/hardware/foc-v3-revb-layer-1.png" alt="FOC v3 top copper layer"
+             onerror="this.style.display='none'; this.parentNode.textContent='Top — assets/images/hardware/foc-v3-revb-layer-1.png';">
       </div>
       <div class="media-caption">
         <strong>Layer 1 · Top copper</strong>
@@ -120,67 +122,89 @@
 
     <div class="media-item">
       <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-layer-inner1.png" alt="FOC v3 inner layer 1"
-             onerror="this.style.display='none'; this.parentNode.textContent='Inner 1 — assets/images/hardware/foc-v3-layer-inner1.png';">
-      </div>
-      <div class="media-caption">
-        <strong>Layer 2 · Inner</strong>
-        Ground plane and current return paths.
-      </div>
-    </div>
-
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-layer-inner2.png" alt="FOC v3 inner layer 2"
-             onerror="this.style.display='none'; this.parentNode.textContent='Inner 2 — assets/images/hardware/foc-v3-layer-inner2.png';">
+        <img src="assets/images/hardware/foc-v3-revb-layer-3.png" alt="FOC v3 layer 3, inner signal layer"
+             onerror="this.style.display='none'; this.parentNode.textContent='Layer 3 — assets/images/hardware/foc-v3-revb-layer-3.png';">
       </div>
       <div class="media-caption">
         <strong>Layer 3 · Inner</strong>
-        Secondary copper pour and signal routing.
+        Signal routing, including gate-drive signals, with ground fill.
       </div>
     </div>
 
     <div class="media-item">
       <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-layer-bottom.png" alt="FOC v3 bottom copper layer"
-             onerror="this.style.display='none'; this.parentNode.textContent='Bottom — assets/images/hardware/foc-v3-layer-bottom.png';">
+        <img src="assets/images/hardware/foc-v3-revb-layer-4.png" alt="FOC v3 layer 4, inner signal layer"
+             onerror="this.style.display='none'; this.parentNode.textContent='Layer 4 — assets/images/hardware/foc-v3-revb-layer-4.png';">
       </div>
       <div class="media-caption">
-        <strong>Layer 4 · Bottom copper</strong>
+        <strong>Layer 4 · Inner</strong>
+        Further signal routing and phase connections, with ground fill.
+      </div>
+    </div>
+
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/hardware/foc-v3-revb-layer-6.png" alt="FOC v3 bottom copper layer"
+             onerror="this.style.display='none'; this.parentNode.textContent='Bottom — assets/images/hardware/foc-v3-revb-layer-6.png';">
+      </div>
+      <div class="media-caption">
+        <strong>Layer 6 · Bottom copper</strong>
         Signal routing and thermal vias.
       </div>
     </div>
 
     <div class="media-item">
       <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-render-1.jpg" alt="FOC v3 board render — front view"
-             onerror="this.style.display='none'; this.parentNode.textContent='Render front — assets/images/hardware/foc-v3-render-1.jpg';">
+        <img src="assets/images/hardware/foc-v3-render-2.jpg" alt="FOC v3 board render — front view"
+             onerror="this.style.display='none'; this.parentNode.textContent='Render front — assets/images/hardware/foc-v3-render-2.jpg';">
       </div>
       <div class="media-caption">
-        <strong>Render · front</strong>
+        <strong>Earlier four-layer version · front</strong>
         Full board layout — capacitor bank on the left, three-phase stage center-right.
       </div>
     </div>
 
     <div class="media-item">
       <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-render-2.jpg" alt="FOC v3 board render — back view"
-             onerror="this.style.display='none'; this.parentNode.textContent='Render back — assets/images/hardware/foc-v3-render-2.jpg';">
+        <img src="assets/images/hardware/foc-v3-revb-render-front.jpg" alt="FOC ESC Rev B board render — front view"
+             onerror="this.style.display='none'; this.parentNode.textContent='Rev B render front — assets/images/hardware/foc-v3-revb-render-front.jpg';">
       </div>
       <div class="media-caption">
-        <strong>Render · back</strong>
+        <strong>Rev B, current six-layer version · front</strong>
+        The same view of the current design. The two bulk capacitors are not included in this model.
+      </div>
+    </div>
+
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/hardware/foc-v3-render-1.jpg" alt="FOC v3 board render — back view"
+             onerror="this.style.display='none'; this.parentNode.textContent='Render back — assets/images/hardware/foc-v3-render-1.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Earlier four-layer version · back</strong>
         Opposite view showing the gate driver and current-sense front end.
       </div>
     </div>
 
     <div class="media-item">
       <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-layers.png" alt="FOC v3 combined layers view"
-             onerror="this.style.display='none'; this.parentNode.textContent='Layers view — assets/images/hardware/foc-v3-layers.png';">
+        <img src="assets/images/hardware/foc-v3-revb-render-back.jpg" alt="FOC ESC Rev B board render — back view"
+             onerror="this.style.display='none'; this.parentNode.textContent='Rev B render back — assets/images/hardware/foc-v3-revb-render-back.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Rev B, current six-layer version · back</strong>
+        The same view of the current design. The two bulk capacitors are not included in this model.
+      </div>
+    </div>
+
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/hardware/foc-v3-revb-combined.png" alt="FOC v3 combined layers view"
+             onerror="this.style.display='none'; this.parentNode.textContent='Layers view — assets/images/hardware/foc-v3-revb-combined.png';">
       </div>
       <div class="media-caption">
         <strong>Combined view</strong>
-        All four copper layers overlaid — used as input for the digital twin's trace resistance and thermal modeling.
+        The four copper layers shown above, overlaid; the two ground layers are not shown. The digital twin models all six layers.
       </div>
     </div>
 
