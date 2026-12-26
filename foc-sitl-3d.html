@@ -51,6 +51,19 @@
     It is the 3D successor of the C simulation described on the <a href="foc-digital-twin.html">FOC ESC Digital Twin</a> page, where a flight first drove one motor's firmware into its fault state. That version had a single rigid body and no contact with the surroundings.
   </p>
 
+  <div class="media-full media-wide">
+    <div class="media-box">
+      <video controls playsinline preload="metadata"
+             poster="assets/images/foc-sitl-3d/course-telemetry-poster.jpg"
+             onerror="this.style.display='none'; this.parentNode.textContent='Simulated course flight — assets/videos/foc-sitl-3d/course-telemetry.mp4';">
+        <source src="assets/videos/foc-sitl-3d/course-telemetry.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="media-caption">
+      Simulation: the quadcopter flies around the course in Gazebo under Betaflight, with one copy of the FOC firmware per motor. The panel shows telemetry from this flight. The motors and flight physics are simulated, and the ESC board is not built. Full screen makes the labels easier to read.
+    </div>
+  </div>
+
   <h2 class="section-h2">How it works</h2>
   <ul>
     <li><strong>Four ESCs:</strong> firmware and motor model are built as four separate libraries, each with its own state and noise seed. Every 125 µs physics step runs each of them six times, which keeps every current loop at 48 kHz.</li>
