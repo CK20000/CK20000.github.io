@@ -61,6 +61,36 @@
     <li><strong>Timing on real silicon:</strong> the earlier firmware's loop ran 240,000 iterations on an STM32G431 with a worst case of 1,224 cycles (7.2 µs) from the DWT counter. The longer final firmware is <em>estimated</em>, not measured, at 1,455 cycles worst case, 60 % of the 3,541-cycle budget.</li>
   </ul>
 
+  <h2 class="section-h2">The 16 firmware test groups</h2>
+  <p>
+    The suite runs 125 simulated cases in 16 groups, with fixed random seeds and fixed pass limits. The results below are for the original firmware on the original plant.
+  </p>
+  <h3 class="section-h3">Passed: 10 groups</h3>
+  <ul>
+    <li>Start from rest at 50 different rotor angles</li>
+    <li>Start on a 4S battery (16.8 V)</li>
+    <li>Start on a 3S battery (12.6 V)</li>
+    <li>Start with a hot motor (winding resistance 30 % higher)</li>
+    <li>Steady running at 30 % throttle</li>
+    <li>Steady running at 60 % throttle</li>
+    <li>Steady running at 60 % throttle on a 4S battery</li>
+    <li>Low-speed running at 6 % and then 3 % throttle</li>
+    <li>Throttle cut for 0.2 s and applied again while the rotor is turning</li>
+    <li>Locked rotor detected within 100 ms</li>
+  </ul>
+  <h3 class="section-h3">Failed: 6 groups</h3>
+  <ul>
+    <li>Start with a heavy propeller (three times the inertia): 5 of 10 starts succeeded</li>
+    <li>Steady running with 30 % less motor inductance: 12.9° angle error against a 10° limit</li>
+    <li>Current step from 30 % to 50 % throttle: 29.5 % overshoot against a 25 % limit</li>
+    <li>Full throttle from standstill</li>
+    <li>Full throttle with the propeller removed</li>
+    <li>Throttle step from 30 % to 100 %</li>
+  </ul>
+  <p>
+    One cause of the full-throttle failures was a conflict between two limits: at high speed the firmware could request up to 40 A, while its over-current trip was set to 39 A. The request is now capped at 35 A. The final firmware passes all 16 groups on the more accurate plant.
+  </p>
+
   <h2 class="section-h2">Closed-loop drone test (SITL)</h2>
   <p>
     Scripted throttle steps only test what I think of testing. To see how the firmware copes with real flight-controller demands, I ran four copies of it under <strong>Betaflight SITL</strong> (2026.6.0-alpha) on a simulated quadcopter that I flew from a real transmitter. Everything ran in C under WSL 2 on my laptop.
