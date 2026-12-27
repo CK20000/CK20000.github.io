@@ -58,7 +58,7 @@
     <li><strong>Plant (C model):</strong> PWM-resolved inverter with dead time, body diodes, temperature-dependent Rds(on), DC-link and current-sense chain, and a motor with saturation, friction and cogging. Part values come from datasheets; assumed ones are marked in <code>PLANT_SOURCES.md</code>.</li>
     <li><strong>PCB analysis (my scripts and an AI model):</strong> a ground-bounce analyzer, a 6-layer thermal solver and a copper-resistance extractor, plus agent models for switching loops, bus ripple and voltage peaks.</li>
     <li><strong>Rev B board, no part changed:</strong> four layout changes kept, three variants rejected. Ground bounce at 40 A falls from 73.8 mV to 40.1 mV, confirmed by my own script. From agent models: switch-node peak 39.0 V to 33.6 V, and battery-to-motor copper 6.52 to 3.84 mΩ. DRC and ERC show 0 errors after every step.</li>
-    <li><strong>Timing on real silicon:</strong> the earlier firmware's loop ran 240,000 iterations on an STM32G431 with a worst case of 1,224 cycles (7.2 µs) from the DWT counter. The longer final firmware is <em>estimated</em>, not measured, at 1,455 cycles worst case, 60 % of the 3,541-cycle budget.</li>
+    <li><strong>Timing on real silicon:</strong> the earlier firmware's loop ran 240,000 iterations on an STM32G431 with a worst case of 1,224 cycles (7.2 µs) from the DWT counter. The longer final firmware is <em>estimated</em>, not measured, at 1,455 cycles worst case, 41 % of the 3,541-cycle budget, or 2,125 cycles (60 %) with DShot edges interrupting the loop.</li>
   </ul>
 
   <h2 class="section-h2">The 16 firmware test groups</h2>
@@ -111,15 +111,18 @@
   </p>
 
   <h2 class="section-h2">What only the board can prove</h2>
+  <p>
+    <strong>Still to be written:</strong> <code>main.c</code> does not yet select the ADC clock, calibrate the ADCs or enable them. This setup is needed before the firmware can read the motor currents on the board.
+  </p>
   <p>What the simulation cannot settle, and the first things to measure on the board:</p>
   <ul>
-    <li><strong>Drain-source peak at turn-off:</strong> modelled 34 V on rev B (39 V on rev A) against a 40 V FET rating.</li>
+    <li><strong>Drain-source peak at turn-off:</strong> modelled 34 V on rev B (39 V on rev A) against the 40 V rating of the stand-in FET (AOD4184A).</li>
     <li><strong>DC-link capacitor ripple:</strong> modelled 7.9 and 6.7 A rms through the two 470 µF capacitors at the current limit, against an assumed rating of about 2 A rms. No layout change fixes that; it is a part question.</li>
-    <li><strong>Gate of the off FET:</strong> Miller current lifts it to about 2.5 V at each opposite-switch turn-on, close to the part's 1.7 to 2.1 V threshold.</li>
+    <li><strong>Gate of the off FET:</strong> Miller current lifts it to about 2.5 V at each opposite-switch turn-on, close to the stand-in FET's 1.7 to 2.1 V threshold.</li>
     <li><strong>The rest:</strong> dead time, current-sample timing, the start sequence with a real propeller, the observer at 35 A, and FET temperature with real airflow.</li>
   </ul>
   <p>
-    The reports also record two corrections. The model first used a 60 V FET type, but the AOD4184A I use is rated 40 V, so the voltage margin is smaller than first thought. And the final firmware does not start on the original plant, which skipped the ADC offset calibration and mixed up the leg currents; the accurate plant is the one to use.
+    The reports also record two corrections. The model first used a 60 V FET type and now uses the AOD4184A, rated 40 V, as a stand-in. The final FET is not chosen yet; it will be a drop-in TO-252 part with a suitable voltage rating, and the FET figures on this page will change with it. The second correction is that the final firmware does not start on the original plant, which skipped the ADC offset calibration and mixed up the leg currents; the accurate plant is the one to use.
   </p>
 
   <h2 class="section-h2">How AI was used</h2>
