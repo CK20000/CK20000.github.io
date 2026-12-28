@@ -54,15 +54,15 @@
     A Python control panel writes into Renode's memory bus like an external field signal: a slider change propagates through firmware → SPICE solver → heat diffusion, and every viewer on the dashboard updates live.
   </p>
 
-  <!-- ============================== SEVEN VIEWERS ============================== -->
+  <!-- ============================== LIVE VIEWERS ============================== -->
   <h2 class="section-h2">What it is, and what it is not</h2>
   <p>
     A simulation model built from a board's design files, datasheet-based part models and stated assumptions. It is not calibrated against measurements of a real board, so it is not a full digital twin and its numbers are predictions. The reports list every part it could not model and every value it had to assume.
   </p>
 
-  <h2 class="section-h2">Seven live viewers</h2>
+  <h2 class="section-h2">Live viewers</h2>
   <p>
-    Each viewer renders one physical quantity on the real PCB geometry; all seven subscribe to the same ZeroMQ stream and update in lockstep.
+    Each viewer renders one physical quantity on the real PCB geometry, and all of them subscribe to the same ZeroMQ stream and update in lockstep.
   </p>
 
   <div class="media-grid">
@@ -70,8 +70,8 @@
     <!-- LED overlay — VIDEO -->
     <div class="media-item">
       <div class="media-box">
-        <video autoplay muted loop playsinline
-               poster="assets/images/digital-twin/led-overlay-poster.png"
+        <video autoplay muted loop playsinline width="1892" height="952"
+               poster="assets/images/digital-twin/led-overlay-poster.jpg"
                onerror="this.style.display='none'; this.parentNode.textContent='LED overlay animation — assets/videos/digital-twin/led-overlay.mp4';">
           <source src="assets/videos/digital-twin/led-overlay.mp4" type="video/mp4">
         </video>
@@ -84,7 +84,7 @@
     <!-- Current flow — VIDEO -->
     <div class="media-item">
       <div class="media-box">
-        <video autoplay muted loop playsinline
+        <video autoplay muted loop playsinline width="1896" height="944"
                poster="assets/images/digital-twin/current-flow-poster.png"
                onerror="this.style.display='none'; this.parentNode.textContent='Current flow animation — assets/videos/digital-twin/current-flow.mp4';">
           <source src="assets/videos/digital-twin/current-flow.mp4" type="video/mp4">
@@ -131,25 +131,14 @@
     <!-- Thermal field v2 — VIDEO -->
     <div class="media-item">
       <div class="media-box">
-        <video autoplay muted loop playsinline
-               poster="assets/images/digital-twin/thermal-field-poster.png"
+        <video autoplay muted loop playsinline width="1896" height="950"
+               poster="assets/images/digital-twin/thermal-field-poster.jpg"
                onerror="this.style.display='none'; this.parentNode.textContent='Thermal field animation — assets/videos/digital-twin/thermal-field.mp4';">
           <source src="assets/videos/digital-twin/thermal-field.mp4" type="video/mp4">
         </video>
       </div>
       <div class="media-caption"><strong>06 · Thermal field v2</strong>
         2D heat diffusion with two-layer copper, vias as vertical thermal bridges and FR4 substrate; sparse LU solver, 7 ms per packet.
-      </div>
-    </div>
-
-    <!-- Thermal θja — IMAGE -->
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/digital-twin/thermal-theta.png" alt="Per-component junction temperature"
-             onerror="this.style.display='none'; this.parentNode.textContent='Per-component θja — assets/images/digital-twin/thermal-theta.png';">
-      </div>
-      <div class="media-caption"><strong>07 · Thermal (θ<sub>ja</sub>)</strong>
-        Per-component junction temperature from a package thermal-resistance lookup; peak 37 °C at the buck converter.
       </div>
     </div>
 
