@@ -19,16 +19,13 @@
 .sel-go { font: 400 12px/1.4 var(--mono); color: var(--accent-2); margin-top: auto; }
 .sel-go::after { content: " →"; }
 
-.sel-row, .sel-sim {
+.sel-sim {
   background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
   color: var(--text); overflow: hidden; transition: border-color .2s;
 }
-.sel-row:hover, .sel-row:focus-visible, .sel-sim:hover, .sel-sim:focus-visible {
+.sel-sim:hover, .sel-sim:focus-visible {
   border-color: var(--accent); text-decoration: none; outline: none;
 }
-.sel-row { display: grid; align-items: stretch; grid-template-columns: 5fr 6fr; }
-.sel-row > img { display: block; width: 100%; height: 0; min-height: max(100%, 290px); object-fit: cover; }
-.sel-row .sel-text { display: flex; flex-direction: column; gap: 14px; padding: 28px; }
 .sel-facts { display: flex; flex-wrap: wrap; gap: 14px 32px; }
 .sel-facts b { display: block; font: 700 18px/1.3 var(--mono); color: var(--accent); }
 .sel-facts span { font-size: 12px; color: #8b949e; }
@@ -38,10 +35,14 @@
 .sel-sim img { display: block; width: 100%; height: 170px; object-fit: cover; border-bottom: 1px solid var(--border); }
 .sel-sim .sel-text { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 20px; font-size: 14px; }
 
+.sel-built img { height: 230px; }
+.sel-built .sel-text { gap: 12px; }
+.sel-built h2 { font-size: 17px; }
+.sel-built .sel-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sel-built .sel-facts span { line-height: 1.45; }
+
 @media (max-width: 800px) {
-  .sel-row, .sel-three { grid-template-columns: minmax(0, 1fr); }
-  .sel-row > img { min-height: 0; height: 230px; }
-  .sel-row .sel-text { padding: 22px; }
+  .sel-three { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -64,8 +65,8 @@
 </header>
 
 <div class="section-label">Built and Tested</div>
-<div class="sel">
-  <a class="sel-row" href="pcv-analyzer.html">
+<div class="sel sel-three">
+  <a class="sel-sim sel-built" href="pcv-analyzer.html">
     <img src="assets/images/pcv-analyzer/instrument.jpg" alt="Assembled PCV analyzer with its lid open" style="object-position:50% 40%">
     <div class="sel-text">
       <h2>Vision-Based PCV Analyzer</h2>
@@ -79,7 +80,7 @@
     </div>
   </a>
 
-  <a class="sel-row" href="h743-flight-controller.html">
+  <a class="sel-sim sel-built" href="h743-flight-controller.html">
     <img src="assets/images/h743-fc/fc.jpg" alt="Assembled H743 flight controller carrier board">
     <div class="sel-text">
       <h2>Betaflight Flight Controller</h2>
@@ -93,7 +94,7 @@
     </div>
   </a>
 
-  <a class="sel-row" href="flapping-wing.html">
+  <a class="sel-sim sel-built" href="flapping-wing.html">
     <img src="assets/images/flapping-wing/final-model.jpg" alt="Flapping-wing robot prototype">
     <div class="sel-text">
       <h2>Flapping-Wing Robot</h2>
@@ -137,16 +138,16 @@
 </div>
 
 <div class="section-label">Designed, Not Yet Built</div>
-<div class="sel">
-  <a class="sel-row" href="foc-esc-revb.html">
+<div class="sel sel-three">
+  <a class="sel-sim sel-built" href="foc-esc-revb.html">
     <img src="assets/images/foc-esc-revb/title.jpg" alt="FOC ESC Rev B board render">
     <div class="sel-text">
       <h2>FOC ESC Rev B</h2>
       <div class="sel-meta">Sep 2026 – Present · 3S to 6S drone ESC · 6 layers</div>
       <p>The next revision of my sensorless FOC ESC, with the same parts and reworked copper. It is to be manufactured next, so these figures are calculated, not measured.</p>
       <div class="sel-facts">
-        <span><b>73.8 → 40.1 mV</b>ground bounce at 40 A</span>
-        <span><b>130 → 106 °C</b>hottest junction at the current limit</span>
+        <span><b>40.1 mV</b>ground bounce at 40 A, down from 73.8 mV</span>
+        <span><b>106 °C</b>hottest junction at the current limit, down from 130 °C</span>
       </div>
       <div class="sel-go">view project</div>
     </div>
