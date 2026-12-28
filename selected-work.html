@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selected Work — Chanu Kalubowila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+.sel-hero { padding-bottom: 0; }
+.sel { max-width: 1100px; margin: 24px auto 0; padding: 0 32px; display: grid; gap: 24px; }
+.sel:last-of-type { margin-bottom: 80px; }
+.sel h2 { font: 700 20px/1.3 var(--mono); color: #fff; letter-spacing: -.3px; }
+.sel h3 { font: 700 15px/1.35 var(--mono); color: #fff; letter-spacing: -.3px; }
+.sel-meta { font: 400 12px/1.6 var(--mono); color: #8b949e; }
+.sel-go { font: 400 12px/1.4 var(--mono); color: var(--accent-2); margin-top: auto; }
+.sel-go::after { content: " →"; }
+
+.sel-row, .sel-sim {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); overflow: hidden; transition: border-color .2s;
+}
+.sel-row:hover, .sel-row:focus-visible, .sel-sim:hover, .sel-sim:focus-visible {
+  border-color: var(--accent); text-decoration: none; outline: none;
+}
+.sel-row { display: grid; align-items: stretch; grid-template-columns: 5fr 6fr; }
+.sel-row > img { display: block; width: 100%; height: 0; min-height: max(100%, 290px); object-fit: cover; }
+.sel-row .sel-text { display: flex; flex-direction: column; gap: 14px; padding: 28px; }
+.sel-facts { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+.sel-facts b { display: block; font: 700 18px/1.3 var(--mono); color: var(--accent); }
+.sel-facts span { font-size: 12px; color: #8b949e; }
+
+.sel-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sel-sim { display: flex; flex-direction: column; }
+.sel-sim img { display: block; width: 100%; height: 170px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.sel-sim .sel-text { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 20px; font-size: 14px; }
+
+@media (max-width: 800px) {
+  .sel-row, .sel-three { grid-template-columns: minmax(0, 1fr); }
+  .sel-row > img { min-height: 0; height: 230px; }
+  .sel-row .sel-text { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><a href="index.html"><img src="assets/images/logo.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-right:8px;border-radius:5px">chanu@workbench</a></div>
+  <div class="links">
+    <a href="index.html">← all projects</a>
+    <a href="project-map.html">Project Map</a>
+    <a href="cv.pdf" target="_blank">cv.pdf</a>
+    <a href="https://github.com/CK20000" target="_blank">github</a>
+    <a href="mailto:chanuk@uom.ac.lk">email</a>
+  </div>
+</nav>
+
+<header class="hero sel-hero">
+  <h1>Selected <span class="accent">Work</span></h1>
+  <p class="bio">Three systems I have built and tested, the simulations behind my current work, and the board I plan to build next.</p>
+</header>
+
+<div class="section-label">Built and Tested</div>
+<div class="sel">
+  <a class="sel-row" href="pcv-analyzer.html">
+    <img src="assets/images/pcv-analyzer/instrument.jpg" alt="Assembled PCV analyzer with its lid open" style="object-position:50% 40%">
+    <div class="sel-text">
+      <h2>Vision-Based PCV Analyzer</h2>
+      <div class="sel-meta">Project lead, team of three · Best Paper, MERCon 2026</div>
+      <p>A clinical instrument that replaces manual microhematocrit reading. I led the team and designed the mechanical system, including the lidless rotor that lets a camera see every tube.</p>
+      <div class="sel-facts">
+        <span><b>1.535 pp</b>mean error, against 2.202 pp for manual reading</span>
+        <span><b>50</b>samples compared with a clinical analyzer</span>
+      </div>
+      <div class="sel-go">view project</div>
+    </div>
+  </a>
+
+  <a class="sel-row" href="h743-flight-controller.html">
+    <img src="assets/images/h743-fc/fc.jpg" alt="Assembled H743 flight controller carrier board">
+    <div class="sel-text">
+      <h2>Betaflight Flight Controller</h2>
+      <div class="sel-meta">2026 – Present · STM32H743 · 4-layer carrier board</div>
+      <p>A carrier board and custom target files that run standard Betaflight on a generic industrial H743 devboard. Three board-specific start-up bugs were found, fixed and documented.</p>
+      <div class="sel-facts">
+        <span><b>500+</b>flights to date</span>
+        <span><b>8 + 4</b>motor and servo outputs</span>
+      </div>
+      <div class="sel-go">view project</div>
+    </div>
+  </a>
+
+  <a class="sel-row" href="flapping-wing.html">
+    <img src="assets/images/flapping-wing/final-model.jpg" alt="Flapping-wing robot prototype">
+    <div class="sel-text">
+      <h2>Flapping-Wing Robot</h2>
+      <div class="sel-meta">2023 – 2024 · Mechanical design, simulation and prototype</div>
+      <p>A bio-inspired ornithopter taken from CAD through multibody dynamics, CFD and a custom Gazebo simulation to a physical prototype, with a load-cell test bench to measure its forces.</p>
+      <div class="sel-facts">
+        <span><b>110 cm</b>wingspan</span>
+        <span><b>6 Hz</b>flapping frequency</span>
+      </div>
+      <div class="sel-go">view project</div>
+    </div>
+  </a>
+</div>
+
+<div class="section-label">Simulation</div>
+<div class="sel sel-three">
+  <a class="sel-sim" href="foc-digital-twin.html">
+    <img src="assets/images/foc-esc-digital-twin/foc-dt-scope.jpg" alt="Scope view of the FOC ESC simulation">
+    <div class="sel-text">
+      <h3>FOC ESC Digital Twin (Pre-Hardware)</h3>
+      <p>My sensorless FOC firmware running at 48 kHz against a C model of the motor and inverter.</p>
+      <div class="sel-go">view project</div>
+    </div>
+  </a>
+  <a class="sel-sim" href="foc-sitl-3d.html">
+    <img src="assets/images/foc-sitl-3d/flight.jpg" alt="Simulated quadcopter above the launch pad in Gazebo">
+    <div class="sel-text">
+      <h3>Quadcopter Simulator with Four FOC ESCs</h3>
+      <p>Four instances of the same firmware drive a simulated 3D quadcopter under Betaflight flight control.</p>
+      <div class="sel-go">view project</div>
+    </div>
+  </a>
+  <a class="sel-sim" href="ornithopter-sim-v2.html">
+    <img src="assets/images/ornithopter-sim-v2/gazebo_flight.png" alt="Ornithopter flying in Gazebo Harmonic">
+    <div class="sel-text">
+      <h3>Flapping-Wing Robot Simulation</h3>
+      <p>An open-source simulator for any flapping-wing robot, with an unsteady vortex wake and dynamic stall.</p>
+      <div class="sel-go">view project</div>
+    </div>
+  </a>
+</div>
+
+<div class="section-label">Designed, Not Yet Built</div>
+<div class="sel">
+  <a class="sel-row" href="foc-esc-revb.html">
+    <img src="assets/images/foc-esc-revb/title.jpg" alt="FOC ESC Rev B board render">
+    <div class="sel-text">
+      <h2>FOC ESC Rev B</h2>
+      <div class="sel-meta">Sep 2026 – Present · 3S to 6S drone ESC · 6 layers</div>
+      <p>The next revision of my sensorless FOC ESC, with the same parts and reworked copper. It is to be manufactured next, so these figures are calculated, not measured.</p>
+      <div class="sel-facts">
+        <span><b>73.8 → 40.1 mV</b>ground bounce at 40 A</span>
+        <span><b>130 → 106 °C</b>hottest junction at the current limit</span>
+      </div>
+      <div class="sel-go">view project</div>
+    </div>
+  </a>
+</div>
+
+<footer>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
+</footer>
+
+</body>
+</html>
