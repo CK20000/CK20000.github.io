@@ -10,7 +10,7 @@ document.querySelectorAll('.product-video').forEach(link => {
     close.textContent = '\u00d7';
     close.setAttribute('aria-label', 'Close video');
     const video = document.createElement('video');
-    video.controls = video.autoplay = video.playsInline = true;
+    video.controls = video.autoplay = video.loop = video.playsInline = true;
     video.poster = link.querySelector('img').src;
     video.src = link.href;
     dialog.append(close, video);
