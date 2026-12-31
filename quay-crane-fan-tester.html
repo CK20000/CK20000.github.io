@@ -25,30 +25,23 @@
 
 <main class="project-page">
 
-    <div class="hero-image" style="max-width: 520px; margin: 0 auto;">
+  <div class="hero-image" style="max-width: 520px; margin: 0 auto;">
     <img src="assets/images/hardware/quay-crane-tester.jpg" alt="Quay crane inverter fan tester"
          onerror="this.style.display='none'; this.parentNode.textContent='Tester — assets/images/hardware/quay-crane-tester.jpg';">
   </div>
-  <div class="hero-caption" style="max-width: 520px; margin: 0 auto 40px auto;">Dedicated QC inverter fan tester — identifies faulty cooling fans before they trigger a crane fault.</div>
+  <div class="hero-caption" style="max-width: 520px; margin: 0 auto 40px auto;">The finished tester.</div>
+
   <div class="project-title-block">
     <h1>Quay Crane Inverter Fan Tester</h1>
     <div class="meta">Industrial project · Colombo International Container Terminals</div>
+    <p class="lead">A tester that finds the faulty cooling fan in a quay crane inverter.</p>
   </div>
 
   <h2 class="section-h2">The problem</h2>
-  <p>
-    Quay cranes use large inverters to drive their hoist and trolley motors. These inverters rely on
-    four cooling fans. When one fails, the inverter throws a generic "blower fan fault" — but there
-    was no device on-site to identify <em>which</em> of the four fans was actually faulty. Technicians
-    had to guess or swap them out one by one, causing unnecessary downtime.
-  </p>
+  <p>Quay crane inverters rely on four cooling fans. When one fails, the inverter gives only a generic "blower fan fault", not <em>which</em> fan.</p>
 
   <h2 class="section-h2">The solution</h2>
-  <p>
-    I designed and built a dedicated tester. It applies a PWM signal to drive the fans and monitors
-    the feedback from the built-in tachometer. By comparing the commanded speed against the actual
-    measured RPM, the device instantly identifies which fan is underperforming or dead.
-  </p>
+  <p>The tester drives each fan by PWM and compares the commanded speed with the tachometer's RPM to find the faulty one.</p>
 
   <div class="media-grid">
     <div class="media-item">
@@ -58,7 +51,6 @@
       </div>
       <div class="media-caption">
         <strong>Internal build</strong>
-        Custom controller board, PWM driver stage, and feedback monitoring wiring.
       </div>
     </div>
   </div>
@@ -71,7 +63,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

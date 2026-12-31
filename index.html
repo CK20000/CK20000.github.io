@@ -44,18 +44,18 @@
 
 <div class="project-grid">
 
-  <a class="project-card" href="pcbx.html">
+  <a class="project-card" href="ornithopter-sim-v2.html">
     <div class="card-image">
-      <img src="assets/images/pcbx/v2-1-20-boards.jpg" alt="20 boards designed with pcbx"
+      <img src="assets/images/ornithopter-sim-v2/gazebo_flight.png" alt="Ornithopter flying in Gazebo Harmonic"
            onerror="this.style.display='none';">
     </div>
-    <h3>pcbx — Offline Placer and Router</h3>
-    <div class="card-meta">Dec 2026 – Present · Expert-System EDA Tool</div>
-    <div class="card-desc">Offline expert-system placer, router and design checker for KiCad, built with AI coding agents from my flight-controller design work; it runs without a language model. Version 2.1 adds a command-line interface for AI agents, evaluated on 20 small boards, all fully routed with zero DRC errors.</div>
+    <h3>Flapping-Wing Robot Simulation v3.2</h3>
+    <div class="card-meta">Dec 2026 – Present · ROS 2 Jazzy + Gazebo Harmonic · OpenFOAM</div>
+    <div class="card-desc">Import any flapping-wing robot and fly it. Simulated only.</div>
     <div class="card-specs">
-      <span class="card-tag">no LLM</span>
-      <span class="card-tag">v2.1: AI-agent interface</span>
-      <span class="card-tag">KiCad plugin</span>
+      <span class="card-tag">93/93 tests</span>
+      <span class="card-tag">bring your own model</span>
+      <span class="card-tag">OpenFOAM CFD (in progress)</span>
       <span class="card-tag">open source</span>
     </div>
     <div class="card-cta">view project</div>
@@ -71,7 +71,7 @@
     </div>
     <h3>FOC ESC Rev B (Designed, Pre-Manufacture)</h3>
     <div class="card-meta">Sep 2026 – Present · 3S to 6S Drone ESC</div>
-    <div class="card-desc">Next revision of my 6S sensorless-FOC ESC: same parts, reworked copper. Calculated ground bounce 73.8 to 40.1 mV and hottest junction 130 to 106 °C at the current limit. Not built yet; to be manufactured next.</div>
+    <div class="card-desc">Calculated ground bounce 73.8 to 40.1 mV, hottest junction 130 to 106 °C. Not built yet.</div>
     <div class="card-specs">
       <span class="card-tag">6 layers</span>
       <span class="card-tag">DRC 0</span>
@@ -82,18 +82,18 @@
   </a>
 
 
-  <a class="project-card" href="ornithopter-sim-v2.html">
+  <a class="project-card" href="pcbx.html">
     <div class="card-image">
-      <img src="assets/images/ornithopter-sim-v2/gazebo_flight.png" alt="Ornithopter flying in Gazebo Harmonic"
+      <img src="assets/images/pcbx/v2-1-20-boards.jpg" alt="20 boards designed with pcbx"
            onerror="this.style.display='none';">
     </div>
-    <h3>Flapping-Wing Robot Simulation v3.2</h3>
-    <div class="card-meta">Dec 2026 – Present · ROS 2 Jazzy + Gazebo Harmonic · OpenFOAM</div>
-    <div class="card-desc">Open-source simulator for any flapping-wing robot: import an SDF/URDF model, correct the detected wings and control surfaces, and fly it. Unsteady vortex wake, dynamic stall and a motor-driven linkage with hinge springs. v3.2 adds an OpenFOAM check of the wing model on single-surface, flexible-sail sections, now about 3× faster. Simulated only.</div>
+    <h3>pcbx — Offline Placer and Router</h3>
+    <div class="card-meta">Dec 2026 – Present · Expert-System EDA Tool</div>
+    <div class="card-desc">Rule-based placer and router for KiCad, with no language model. Fully routed 6 of 11 test boards alone; AI agents using it, manual work or both, 20 of 20.</div>
     <div class="card-specs">
-      <span class="card-tag">93/93 tests</span>
-      <span class="card-tag">bring your own model</span>
-      <span class="card-tag">OpenFOAM CFD (in progress)</span>
+      <span class="card-tag">no LLM</span>
+      <span class="card-tag">v2.1: AI-agent interface</span>
+      <span class="card-tag">KiCad plugin</span>
       <span class="card-tag">open source</span>
     </div>
     <div class="card-cta">view project</div>
@@ -113,7 +113,7 @@
     </div>
     <h3>Quadcopter Simulator with Four FOC ESCs</h3>
     <div class="card-meta">Dec 2026 · Betaflight · Gazebo · ROS 2</div>
-    <div class="card-desc">Four independent instances of my sensorless FOC firmware drive the motors of a simulated 3D quadcopter under Betaflight flight control, with wind, ground contact and propeller strikes. Simulation only; the ESC board is not built yet.</div>
+    <div class="card-desc">Four copies of my FOC firmware fly a simulated quadcopter under Betaflight.</div>
     <div class="card-specs">
       <span class="card-tag">4 × 48 kHz</span>
       <span class="card-tag">8 kHz physics</span>
@@ -130,7 +130,7 @@
     </div>
     <h3>H743 Flight Controller PCB (Rev B)</h3>
     <div class="card-meta">Nov 2026 · 36 × 36 mm · 8-layer</div>
-    <div class="card-desc">Redundant-sensor STM32H743 flight controller designed in KiCad with AI assistance: 43-finding analysis, Rev B fixes, fully routed, 0 DRC errors. Designed, not yet built.</div>
+    <div class="card-desc">Redundant-sensor flight controller designed with AI assistance: 43-finding analysis. Not built yet.</div>
     <div class="card-specs">
       <span class="card-tag">STM32H743</span>
       <span class="card-tag">8 layers</span>
@@ -152,7 +152,7 @@
     </div>
     <h3>bird3 Ornithopter Design (Pre-Hardware)</h3>
     <div class="card-meta">Dec 2026 · FreeCAD · KiCad · STM32F405</div>
-    <div class="card-desc">A buildable flapping-wing robot: dual crank-rocker gearbox with titanium hinge springs, carbon frame kit, its own 36 × 36 mm flight controller and firmware tested in closed loop against the simulator. 20.5 % less drive power than bird2 in simulation. Not built yet.</div>
+    <div class="card-desc">Airframe, flight controller and firmware; 20.5 % less drive power than bird2 in simulation. Not built yet.</div>
     <div class="card-specs">
       <span class="card-tag">FreeCAD</span>
       <span class="card-tag">4-layer PCB</span>
@@ -169,7 +169,7 @@
     </div>
     <h3>FOC ESC Digital Twin (Pre-Hardware)</h3>
     <div class="card-meta">2026 · Pre-hardware simulation model</div>
-    <div class="card-desc">Pre-hardware digital twin of my 6S ESC: sensorless FOC firmware against a C model of the motor and inverter, plus PCB heat and ground-bounce analysis. The board is not built yet; all results are simulated.</div>
+    <div class="card-desc">FOC firmware against a C model of the motor and inverter. All results are simulated.</div>
     <div class="card-specs">
       <span class="card-tag">48 kHz</span>
       <span class="card-tag">16/16 test groups</span>
@@ -186,7 +186,7 @@
     </div>
     <h3>KiCad PCB Digital Twin (Simulation Model)</h3>
     <div class="card-meta">Sep – Dec 2026 · Independent Research</div>
-    <div class="card-desc">Simulation model that builds an ngspice circuit from any <code>.kicad_pcb</code> file, with real firmware on a virtual MCU and live thermal and current views. Tested on 13 boards.</div>
+    <div class="card-desc">Turns any .kicad_pcb file into a live simulation with real firmware.</div>
     <div class="card-specs">
       <span class="card-tag">13 boards</span>
       <span class="card-tag">ngspice + Renode</span>
@@ -203,7 +203,7 @@
     </div>
     <h3>Bare-Metal Sensorless FOC ESC</h3>
     <div class="card-meta">May – Sep 2026 · STM32G431</div>
-    <div class="card-desc">High-frequency sensorless FOC drive for low-inductance UAV motors: State-Space Flux Observer and hardware CORDIC acceleration in a fixed 24 kHz loop, at 30,000+ RPM.</div>
+    <div class="card-desc">Sensorless FOC drive for low-inductance UAV motors.</div>
     <div class="card-specs">
       <span class="card-tag">24 kHz loop</span>
       <span class="card-tag">16.05 µs cycle</span>
@@ -220,7 +220,7 @@
     </div>
     <h3>Betaflight Flight Controller</h3>
     <div class="card-meta">Jan – Sep 2026 · Bare-Metal H743 Port</div>
-    <div class="card-desc">Custom target files and a 4-layer carrier board running standard Betaflight on a generic industrial H743 devboard, with fixes for three board-specific boot and peripheral bugs documented.</div>
+    <div class="card-desc">Standard Betaflight on a generic industrial H743 devboard; 500+ flights to date.</div>
     <div class="card-specs">
       <span class="card-tag">STM32H743</span>
       <span class="card-tag">Bare-metal port</span>
@@ -237,7 +237,7 @@
     </div>
     <h3>GX Telemetry Engine</h3>
     <div class="card-meta">2026 · Blackbox log analysis</div>
-    <div class="card-desc">Post-flight analysis toolchain for FPV blackbox logs: PID tracking, FFT spectral analysis, Kalman-fused 3D trajectory, GPS path, and battery and RF link health in one interface.</div>
+    <div class="card-desc">Blackbox log analysis in one interface.</div>
     <div class="card-specs">
       <span class="card-tag">FFT</span>
       <span class="card-tag">Kalman fusion</span>
@@ -260,7 +260,7 @@
     </div>
     <h3>Vision-Based PCV Analyzer</h3>
     <div class="card-meta">Final Year Research · IESL Inventor of the Year 2025 · Mobil Award Best ME FYP · Best Paper MERCon 2026</div>
-    <div class="card-desc">Integrated instrument replacing manual microhematocrit reading with deep-learning segmentation: lidless passively-retaining rotor, closed-loop PID speed control, clinical validation.</div>
+    <div class="card-desc">Replaces manual microhematocrit reading, with a lidless rotor and deep-learning segmentation.</div>
     <div class="card-specs">
       <span class="card-tag">1.535 pp MAE</span>
       <span class="card-tag">78% CLIA</span>
@@ -276,7 +276,7 @@
     </div>
     <h3>Flapping-Wing Robot</h3>
     <div class="card-meta">Full-Stack Design, Simulation &amp; Prototype</div>
-    <div class="card-desc">Bio-inspired ornithopter from design to prototype: mechanical design, ANSYS + Adams simulation, custom ROS+Gazebo aerodynamic plugins, ESP32 comms, and a load-cell test bench for force validation.</div>
+    <div class="card-desc">From CAD and simulation to a prototype and load-cell test bench.</div>
     <div class="card-specs">
       <span class="card-tag">ROS+Gazebo</span>
       <span class="card-tag">Custom aero plugins</span>
@@ -299,7 +299,7 @@
     </div>
     <h3>Quay Crane Fan Tester</h3>
     <div class="card-meta">Industrial test rig · CICT</div>
-    <div class="card-desc">Tester for QC inverter cooling fans: drives each fan by PWM and reads its tachometer to isolate the faulty one of four.</div>
+    <div class="card-desc">Finds the faulty one of four inverter cooling fans.</div>
     <div class="card-specs">
       <span class="card-tag">PWM</span>
       <span class="card-tag">industrial</span>
@@ -314,7 +314,7 @@
     </div>
     <h3>Water Pump Controller</h3>
     <div class="card-meta">4-relay retentive switch · Home install</div>
-    <div class="card-desc">Enclosed controller for two solenoid valves: retentive state across power cycles, mains PSU and front-panel LED indication. Deployed and running.</div>
+    <div class="card-desc">Keeps its state through power cuts. Deployed and running.</div>
     <div class="card-specs">
       <span class="card-tag">relay logic</span>
       <span class="card-tag">mains install</span>
@@ -326,9 +326,7 @@
   <a class="project-card" href="other-work.html">
     <h3>Other Undergraduate Work</h3>
     <div class="card-meta">5 course projects · 2023 – 2025</div>
-    <div class="card-desc">
-      Coursework and side builds from my undergraduate years in embedded systems, control and mechanical design.
-    </div>
+    <div class="card-desc">Embedded systems, control and mechanical design.</div>
     <div class="card-specs">
       <span class="card-tag">embedded</span>
       <span class="card-tag">control</span>
@@ -352,7 +350,7 @@
     </div>
     <h3>FOC Driver Iterations</h3>
     <div class="card-meta">3 revisions · v1 → v2 → v3</div>
-    <div class="card-desc">Three generations of three-phase FOC driver hardware: a hand-wired v1 prototype, the integrated v2 board running the current firmware, and a six-layer v3, including two ground layers, designed but not yet built.</div>
+    <div class="card-desc">Hand-wired v1, integrated v2, and six-layer v3 (not built yet).</div>
     <div class="card-specs">
       <span class="card-tag">three-phase</span>
       <span class="card-tag">FOC</span>
@@ -367,7 +365,7 @@
     </div>
     <h3>Motor Drivers</h3>
     <div class="card-meta">Full-bridge prototype · isolated half-bridge PCB</div>
-    <div class="card-desc">Hand-wired H-bridge prototype, then a fabricated isolated half-bridge: gate drivers, optocoupler isolation and bidirectional current sensing.</div>
+    <div class="card-desc">Hand-wired H-bridge, then a fabricated isolated half-bridge.</div>
     <div class="card-specs">
       <span class="card-tag">H-bridge</span>
       <span class="card-tag">6N137 isolation</span>
@@ -382,7 +380,7 @@
     </div>
     <h3>Sensor Telemetry Board</h3>
     <div class="card-meta">STM32F407VGT · 200 Hz</div>
-    <div class="card-desc">Sensor fusion board for observer validation: IMU, magnetometer, ToF, load cell and encoder interfaces, streaming 84-byte binary packets over USB.</div>
+    <div class="card-desc">Five sensor types streamed over USB in 84-byte packets.</div>
     <div class="card-specs">
       <span class="card-tag">200 Hz</span>
       <span class="card-tag">PySide6 GUI</span>
@@ -397,7 +395,7 @@
     </div>
     <h3>Digital Signal Processing Platform</h3>
     <div class="card-meta">STM32G431 · 1 kHz DSP</div>
-    <div class="card-desc">Filter-pipeline testbed: the full Betaflight signal chain with hardware CORDIC acceleration, live FFT resonance analysis and configurable filter topology.</div>
+    <div class="card-desc">The full Betaflight filter chain on hardware, with live FFT.</div>
     <div class="card-specs">
       <span class="card-tag">1 kHz</span>
       <span class="card-tag">Hardware CORDIC</span>
@@ -412,7 +410,7 @@
     </div>
     <h3>Modular Industrial PLC</h3>
     <div class="card-meta">STM32F407VET6 · 168 MHz</div>
-    <div class="card-desc">Ruggedized PLC for teaching: 8 opto-isolated inputs, 8 outputs, 4 PWM channels, 8 analog inputs, RS-485 and Wi-Fi.</div>
+    <div class="card-desc">Teaching PLC: 8 inputs, 8 outputs, 4 PWM channels, 8 analog inputs.</div>
     <div class="card-specs">
       <span class="card-tag">16 opto-isolated I/O</span>
       <span class="card-tag">RS-485 + Wi-Fi</span>
@@ -427,7 +425,7 @@
     </div>
     <h3>FPV Platforms</h3>
     <div class="card-meta">10-inch custom · 5-inch reference</div>
-    <div class="card-desc">Two quadcopters: a custom 10-inch used as the H743 firmware testbed, and a kit-built 5-inch reference.</div>
+    <div class="card-desc">H743 firmware testbed and a kit-built reference.</div>
     <div class="card-specs">
       <span class="card-tag">10-inch</span>
       <span class="card-tag">5-inch</span>
@@ -443,7 +441,7 @@
     </div>
     <h3>Li-ion Battery Packs</h3>
     <div class="card-meta">2× 6S1P · 1× 4S3P</div>
-    <div class="card-desc">Three hand-built Li-ion packs for the FPV platforms: spot-welded cells, XT60 output and JST balance charging leads.</div>
+    <div class="card-desc">Three hand-built, spot-welded packs.</div>
     <div class="card-specs">
       <span class="card-tag">6S1P</span>
       <span class="card-tag">4S3P</span>
@@ -459,7 +457,7 @@
     </div>
     <h3>Small Circuit Builds</h3>
     <div class="card-meta">Home-etched + perfboard · 5 builds</div>
-    <div class="card-desc">USB charging stages, battery level indicator, PWM signal generator, single-MOSFET micro motor driver and BMS modules: the small-signal work behind the larger boards.</div>
+    <div class="card-desc">Chargers, indicators, a PWM generator and BMS modules.</div>
     <div class="card-specs">
       <span class="card-tag">analog</span>
       <span class="card-tag">utility</span>
@@ -481,7 +479,7 @@
     </div>
     <h3>IC Engine Design Work</h3>
     <div class="card-meta">V12 · 16-cylinder radial</div>
-    <div class="card-desc">Two complete IC engine CAD assemblies, modelled part by part from crank geometry to cylinder heads.</div>
+    <div class="card-desc">Two complete engine assemblies, modelled part by part.</div>
     <div class="card-specs">
       <span class="card-tag">CAD</span>
       <span class="card-tag">2 engines</span>
@@ -504,7 +502,7 @@
     </div>
     <h3>3D Product Animations</h3>
     <div class="card-meta">Blender · Dec 2026</div>
-    <div class="card-desc">Short product films of my own electronics designs, made in Blender: the FOC ESC, the PocketScope USB oscilloscope and the H743 flight controller, from assembly to use.</div>
+    <div class="card-desc">Blender films of my own electronics designs.</div>
     <div class="card-specs">
       <span class="card-tag">3D rendering</span>
       <span class="card-tag">animation</span>
@@ -515,7 +513,7 @@
   <a class="project-card" href="paintings.html">
     <h3>Paintings</h3>
     <div class="card-meta">Wildlife &amp; landscapes · 2023 – Present</div>
-    <div class="card-desc">Painting is a hobby of mine: owls, wolves, waterfalls and forest scenes, with 40 hours of painting on a single canvas.</div>
+    <div class="card-desc">Wildlife and landscapes, with 40 hours on a single canvas.</div>
     <div class="card-specs">
       <span class="card-tag">Series ongoing</span>
     </div>
@@ -525,7 +523,7 @@
 </div>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

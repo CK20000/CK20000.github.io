@@ -30,24 +30,23 @@
     <img src="assets/images/bird3-design/bird3_v3_iso.png" alt="bird3 ornithopter in FreeCAD"
          onerror="this.style.display='none'; this.parentNode.textContent='bird3 — assets/images/bird3-design/bird3_v3_iso.png';">
   </div>
-  <div class="hero-caption">bird3 in FreeCAD: carbon frame kit, battened membrane wings, elevons and dorsal fin.</div>
+  <div class="hero-caption">bird3 in FreeCAD.</div>
 
   <div class="project-title-block">
     <h1>bird3 Ornithopter: Airframe, Flight Controller and Firmware</h1>
     <div class="meta">Dec 2026 · Designed for the <a href="ornithopter-sim-v2.html">v3 simulator</a> · Pre-hardware design, not yet built</div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">airframe:</span><span class="v">1.14 m span, 421 g predicted, carbon frame kit</span></span>
-      <span class="spec"><span class="k">drive:</span><span class="v">dual crank-rocker, Ti torsion-bar springs, 20.1:1</span></span>
-      <span class="spec"><span class="k">controller:</span><span class="v">STM32F405, 36 × 36 mm, 4 layers, dual IMU</span></span>
-      <span class="spec"><span class="k">firmware:</span><span class="v">bare-metal C, tested in closed loop against the simulator</span></span>
-      <span class="spec"><span class="k">status:</span><span class="v">design and simulation only, not built or flown</span></span>
-    </div>
+    <p class="lead">A flapping-wing robot designed to be built: airframe, flight controller and firmware in one project. Designed and simulated, not built or flown.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="n">14.9 W</span><span class="l">to fly level at 9.5 m/s in simulation, 20.5 % less than bird2</span></div>
+    <div class="stat"><span class="n">421 g</span><span class="l">predicted weight, with a 1.14 m span</span></div>
+    <div class="stat"><span class="n">2.5 cm</span><span class="l">RMS height hold over five simulated flights</span></div>
+    <div class="stat"><span class="n">1.04</span><span class="l">lowest strength margin of 22 printed connectors; the limit is 1.0</span></div>
   </div>
 
   <h2 class="section-h2">What it is</h2>
-  <p>
-    A complete design for a buildable flapping-wing robot: mechanism and airframe in FreeCAD, its own flight controller board in KiCad, and that board's firmware. Everything was designed against the <a href="ornithopter-sim-v2.html">v3 simulator</a>, so CAD masses, mechanism and controller tuning feed one flight model. In simulation it flies level at 9.5 m/s on 14.9 W, 20.5 % less drive power than my earlier bird2 at the same speed.
-  </p>
+  <p>A complete design for a buildable flapping-wing robot: airframe, flight controller and firmware, designed against the <a href="ornithopter-sim-v2.html">v3 simulator</a>. In simulation it flies level at 9.5 m/s on 14.9 W, 20.5 % less drive power than my earlier bird2.</p>
 
   <h2 class="section-h2">3D model</h2>
   <div class="media-full media-wide">
@@ -61,20 +60,17 @@
       </model-viewer>
     </div>
     <div class="media-caption">
-      Interactive model exported from the FreeCAD design. The model shows the design; the aircraft has not been built.<br><br>
-      <strong>Rotate:</strong> drag with the left or middle mouse button<br>
-      <strong>Move:</strong> hold Shift and drag, or drag with the right mouse button<br>
-      <strong>Zoom:</strong> scroll the mouse wheel<br>
-      <strong>Touch:</strong> one finger to rotate, two fingers to move, pinch to zoom
+      Interactive model; the aircraft has not been built.<br><strong>Rotate:</strong> drag · <strong>Move:</strong> Shift + drag · <strong>Zoom:</strong> scroll · <strong>Touch:</strong> one finger rotates, two move, pinch zooms
     </div>
   </div>
 
-  <h2 class="section-h2">Mechanism</h2>
-  <ul>
-    <li><strong>Dual-crank gearbox:</strong> a Hacker A10-9L motor drives two opposed cranks through two reduction stages (20.1:1), with a centric crank-rocker per wing for equal down- and upstroke times.</li>
-    <li><strong>Hinge springs:</strong> titanium torsion bars in the carbon longerons carry the wing's inertial load at the stroke ends, leaving the motor and pushrods mainly the aerodynamic load; in simulation this halves the peak pushrod force.</li>
-    <li><strong>Real hardware:</strong> flanged bearings in the bulkheads, built-up D-flat cranks with E-clips, pins in double shear. A mate check of all 368 solids finds no loose part or unintended overlap.</li>
-  </ul>
+  <h2 class="section-h2">How it is built</h2>
+  <div class="steps">
+    <div class="step"><span class="k">Mechanism</span>One motor drives two opposed cranks, with titanium hinge springs.</div>
+    <div class="step"><span class="k">Airframe</span>Carbon rods and printed connectors under membrane wings.</div>
+    <div class="step"><span class="k">Board</span>Its own 4-layer flight controller with two IMUs.</div>
+    <div class="step"><span class="k">Firmware</span>Bare-metal C, flown in closed loop in simulation.</div>
+  </div>
   <div class="media-grid">
     <div class="media-item">
       <div class="media-box">
@@ -83,7 +79,6 @@
       </div>
       <div class="media-caption">
         <strong>Gearbox cutaway</strong>
-        Built-up cranks, gears and pins between transparent bulkheads.
       </div>
     </div>
     <div class="media-item">
@@ -93,61 +88,9 @@
       </div>
       <div class="media-caption">
         <strong>Bearings and retainers</strong>
-        Flanged bearings, E-clips and spacers on the rocker shafts.
       </div>
     </div>
   </div>
-
-  <h2 class="section-h2">Airframe</h2>
-  <ul>
-    <li><strong>Frame kit:</strong> carbon rods and tubes joined by printed connectors, longerons on the wing hinge lines, and a braced front cage.</li>
-    <li><strong>Wings and tail:</strong> battened membrane wings with 4 % camber and a two-point root; elevons steered through Bowden cables; a dorsal fin for a stable motor-off glide.</li>
-    <li><strong>Head:</strong> a bird-shaped head on the front cage with space for an optional camera.</li>
-    <li><strong>Clearance:</strong> every moving part checked against frame and wiring at 72 positions through the flap cycle; the nearest cable is 3.1 mm from a moving part.</li>
-  </ul>
-  <div class="media-grid">
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/bird3-design/bird3_head_front.png" alt="Front cage and head"
-             onerror="this.style.display='none'; this.parentNode.textContent='Head — assets/images/bird3-design/bird3_head_front.png';">
-      </div>
-      <div class="media-caption">
-        <strong>Front cage and head</strong>
-        Gearbox, electronics tray and the head with its camera space.
-      </div>
-    </div>
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/bird3-design/bird3_wiring_overview.png" alt="Wiring overview"
-             onerror="this.style.display='none'; this.parentNode.textContent='Wiring — assets/images/bird3-design/bird3_wiring_overview.png';">
-      </div>
-      <div class="media-caption">
-        <strong>Power train and wiring</strong>
-        Battery, ESC, BEC, receiver and flight controller, routed clear of the gears.
-      </div>
-    </div>
-  </div>
-
-  <h2 class="section-h2">Structure</h2>
-  <ul>
-    <li><strong>Connectors:</strong> finite-element analysis of all 22 printed connectors under flight loads; every margin is at or above 1.0, the lowest 1.04 at the rear yoke.</li>
-    <li><strong>Vibration:</strong> the airframe's first elastic mode is at 16.9 Hz, with no mode inside the 4–10.5 Hz flapping range.</li>
-  </ul>
-  <div class="media-full">
-    <div class="media-box">
-      <img src="assets/images/bird3-design/frame_map.png" alt="Frame load paths and connector margins"
-           onerror="this.style.display='none'; this.parentNode.textContent='Frame map — assets/images/bird3-design/frame_map.png';">
-    </div>
-    <div class="media-caption">
-      Side view of the hinge-line frame with the strength margin of each printed connector (limit 1.00).
-    </div>
-  </div>
-
-  <h2 class="section-h2">Flight controller</h2>
-  <ul>
-    <li><strong>Board:</strong> 36 × 36 mm, 4 layers, STM32F405 with two IMUs of different make (ICM-42688-P and BMI270) on separate SPI buses, a DPS310 barometer, 16 MB log flash, USB-C, and ExpressLRS receiver and GPS connectors. Outline, holes and connector positions come from the airframe CAD.</li>
-    <li><strong>Checks:</strong> 0 DRC, 0 ERC and 0 schematic–layout mismatches in KiCad 9. A second layout pass put every fast signal over solid ground and fixed the current widths, raising the engineering checks from 291 to 303 of about 330.</li>
-  </ul>
   <div class="media-grid">
     <div class="media-item">
       <div class="media-box">
@@ -156,7 +99,6 @@
       </div>
       <div class="media-caption">
         <strong>Board, layout B</strong>
-        KiCad render of the assembled board.
       </div>
     </div>
     <div class="media-item">
@@ -166,16 +108,21 @@
       </div>
       <div class="media-caption">
         <strong>Schematic</strong>
-        One sheet in titled blocks: supply, sensors, flash, MCU, USB, servo rail.
       </div>
     </div>
   </div>
 
-  <h2 class="section-h2">Firmware</h2>
+  <h2 class="section-h2">My role</h2>
   <ul>
-    <li><strong>What it does:</strong> dual-IMU attitude estimation, filtering of the wingbeat vibration, elevon control, altitude hold, CRSF radio, GPS, flash logging, USB configuration and failsafes. 59 KB of flash.</li>
-    <li><strong>Tested in closed loop:</strong> the C controller, tuned for the final 421 g airframe, runs against the simulator's physics on noisy, sensor-like data only. Five simulated flights (133 s) pass, including turns with the primary IMU dropping out and a cruise without the barometer; height is held within 2.5 cm RMS.</li>
-    <li><strong>Tied to the board:</strong> every build checks the firmware's pin map, sensor positions and orientations against the KiCad files and stops on any mismatch.</li>
+    <li><strong>AI agents:</strong> CAD models, PCB layout, firmware, analyses and manufacturing guide.</li>
+    <li><strong>Me:</strong> requirements, design decisions and checking the results.</li>
+  </ul>
+
+  <h2 class="section-h2">Results (simulated)</h2>
+  <ul>
+    <li><strong>Tested in closed loop:</strong> five simulated flights (133 s) pass at 421 g, including a primary-IMU dropout and a cruise without the barometer; height is held within 2.5 cm RMS.</li>
+    <li><strong>Connectors:</strong> finite-element analysis of all 22 printed connectors; the lowest margin is 1.04, at the rear yoke (limit 1.0).</li>
+    <li><strong>Checks:</strong> 0 DRC, 0 ERC and 0 schematic–layout mismatches in KiCad 9; 303 of about 330 engineering checks pass, up from 291.</li>
   </ul>
   <div class="media-full">
     <div class="media-box">
@@ -183,9 +130,93 @@
            onerror="this.style.display='none'; this.parentNode.textContent='Firmware flights — assets/images/bird3-design/bird3-421g-flights.png';">
     </div>
     <div class="media-caption">
-      Firmware in the loop with the simulator: height hold, speed, bank response with the primary IMU absent (shaded), and climb and recapture.
+      Height hold, speed, bank response with the primary IMU absent (shaded), and climb.
     </div>
   </div>
+
+  <h2 class="section-h2">Limits</h2>
+  <ul>
+    <li>Nothing is built; masses, fits, bond strengths and camber are model values.</li>
+    <li>The firmware has run only in simulation and must be bench-checked before any flight.</li>
+  </ul>
+
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">Mechanism</span><span class="s">gearbox and springs</span></summary>
+  <div class="more-body">
+  <ul>
+    <li><strong>Dual-crank gearbox:</strong> a Hacker A10-9L motor drives two opposed cranks through two reduction stages (20.1:1).</li>
+    <li><strong>Hinge springs:</strong> titanium torsion bars halve the peak pushrod force in simulation.</li>
+    <li><strong>Mate check:</strong> no loose part or unintended overlap in all 368 solids.</li>
+  </ul>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">Airframe</span><span class="s">frame, wings and clearance</span></summary>
+  <div class="more-body">
+  <ul>
+    <li><strong>Frame:</strong> carbon rods and tubes joined by printed connectors.</li>
+    <li><strong>Wings and tail:</strong> battened membrane wings with 4 % camber, elevons and a dorsal fin.</li>
+    <li><strong>Clearance:</strong> 3.1 mm at the nearest cable, checked at 72 positions through the flap cycle.</li>
+  </ul>
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/bird3-design/bird3_head_front.png" alt="Front cage and head"
+             onerror="this.style.display='none'; this.parentNode.textContent='Head — assets/images/bird3-design/bird3_head_front.png';">
+      </div>
+      <div class="media-caption">
+        <strong>Front cage and head</strong>
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/bird3-design/bird3_wiring_overview.png" alt="Wiring overview"
+             onerror="this.style.display='none'; this.parentNode.textContent='Wiring — assets/images/bird3-design/bird3_wiring_overview.png';">
+      </div>
+      <div class="media-caption">
+        <strong>Power train and wiring</strong>
+      </div>
+    </div>
+  </div>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">Structure</span><span class="s">strength margins and vibration</span></summary>
+  <div class="more-body">
+  <ul>
+    
+    <li><strong>Vibration:</strong> first elastic mode at 16.9 Hz, outside the 4–10.5 Hz flapping range.</li>
+  </ul>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/bird3-design/frame_map.png" alt="Frame load paths and connector margins"
+           onerror="this.style.display='none'; this.parentNode.textContent='Frame map — assets/images/bird3-design/frame_map.png';">
+    </div>
+    <div class="media-caption">
+      Strength margin of each printed connector (limit 1.00).
+    </div>
+  </div>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">Flight controller and firmware</span><span class="s">parts, functions and sensor axes</span></summary>
+  <div class="more-body">
+  <ul>
+    <li><strong>Board:</strong> 36 × 36 mm, 4 layers, STM32F405, two IMUs (ICM-42688-P and BMI270), DPS310 barometer, 16 MB flash, USB-C, ExpressLRS and GPS.</li>
+    
+  </ul>
+  <ul>
+    <li><strong>Functions:</strong> attitude estimation, elevon control, altitude hold, CRSF radio, GPS, logging and failsafes, in 59 KB of flash.</li>
+    
+    <li><strong>Tied to the board:</strong> every build checks the pin map and sensor orientations against the KiCad files.</li>
+  </ul>
+  
 
   <div class="media-full">
     <div class="media-box">
@@ -193,22 +224,24 @@
            onerror="this.style.display='none'; this.parentNode.textContent='IMU axes — assets/images/bird3-design/imu_axes.png';">
     </div>
     <div class="media-caption">
-      IMU positions and sensing axes from the board file; the BMI270 is turned 90° against the ICM-42688-P, and the firmware corrects for it.
+      IMU positions and axes; the BMI270 is turned 90° against the ICM-42688-P, and the firmware corrects for it.
     </div>
   </div>
+  </div>
+  </details>
 
-  <h2 class="section-h2">Limits</h2>
-  <ul>
-    <li>Nothing is built; masses, fits, bond strengths and the membrane's real camber are model values.</li>
-    <li>The flight controller is not manufactured and the firmware has run only in simulation; sensor orientations, servo directions and the real motor response must be bench-checked before any flight.</li>
-    <li>The rear yoke has the smallest strength margin (1.04) and should be tested before any powered trial.</li>
-  </ul>
-
-  <h2 class="section-h2">How AI was used</h2>
-  <ul>
-    <li><strong>AI agents:</strong> produced the FreeCAD models, PCB layout, firmware, analyses and manufacturing guide, each agent on its own part.</li>
-    <li><strong>Me:</strong> I set the requirements and design direction, decided on mechanism, structure and layout, checked results against the saved files, and kept the parts consistent.</li>
-  </ul>
+  <details class="more">
+  <summary><span class="t">Specifications</span><span class="s"></span></summary>
+  <div class="more-body">
+  <div class="project-specs">
+      <span class="spec"><span class="k">airframe:</span><span class="v">1.14 m span, 421 g predicted, carbon frame kit</span></span>
+      <span class="spec"><span class="k">drive:</span><span class="v">dual crank-rocker, Ti torsion-bar springs, 20.1:1</span></span>
+      <span class="spec"><span class="k">controller:</span><span class="v">STM32F405, 36 × 36 mm, 4 layers, dual IMU</span></span>
+      <span class="spec"><span class="k">firmware:</span><span class="v">bare-metal C, tested in closed loop against the simulator</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">design and simulation only, not built or flown</span></span>
+    </div>
+  </div>
+  </details>
 
   <div class="project-cta">
     <a href="https://github.com/CK20000/bird3-ornithopter-design" target="_blank">→ Design files and manufacturing guide on GitHub</a>

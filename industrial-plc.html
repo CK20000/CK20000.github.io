@@ -29,7 +29,7 @@
     <img src="assets/images/hardware/plc.jpg" alt="STM32F407 modular industrial PLC"
          onerror="this.style.display='none'; this.parentNode.textContent='Industrial PLC — assets/images/hardware/plc.jpg';">
   </div>
-  <div class="hero-caption">STM32F407VET6-based modular industrial PLC — ruggedized for teaching and lab environments.</div>
+  <div class="hero-caption">STM32F407VET6 modular PLC.</div>
 
   <div class="project-title-block">
     <h1>Modular Industrial PLC</h1>
@@ -37,48 +37,39 @@
       2024 · STM32F407VET6 · 168 MHz · 
       <a href="https://github.com/CK20000/STM32F407-Industrial-PLC" target="_blank">GitHub ↗</a>
     </div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">mcu:</span><span class="v">STM32F407VET6</span></span>
-      <span class="spec"><span class="k">clock:</span><span class="v">168 MHz</span></span>
-      <span class="spec"><span class="k">digital I/O:</span><span class="v">8 in / 8 out</span></span>
-      <span class="spec"><span class="k">analog:</span><span class="v">8× 0–10 V in · 2 DAC out</span></span>
-      <span class="spec"><span class="k">comms:</span><span class="v">RS-485 · Wi-Fi</span></span>
-    </div>
+    <p class="lead">A ruggedized PLC for teaching labs, with Modbus RTU over RS-485 and field isolation.</p>
   </div>
 
-  <h2 class="section-h2">What it is</h2>
-  <p>
-    A ruggedized, student-accessible PLC platform built around the STM32F407VET6. Designed for
-    educational lab environments — combines real industrial communication protocols (Modbus RTU over
-    RS-485) with proper field isolation so students can safely learn industrial automation on hardware
-    that behaves like the real thing.
-  </p>
+  <div class="stats">
+    <div class="stat"><span class="n">8 + 8</span><span class="l">digital inputs and outputs, opto-isolated</span></div>
+    <div class="stat"><span class="n">8 + 2</span><span class="l">analog 0–10 V inputs and DAC outputs</span></div>
+    <div class="stat"><span class="n">168 MHz</span><span class="l">STM32F407VET6</span></div>
+    <div class="stat"><span class="n">RS-485</span><span class="l">and Wi-Fi</span></div>
+  </div>
 
   <h2 class="section-h2">Key features</h2>
   <ul>
-    <li><strong>Full field isolation</strong> — 8 opto-isolated digital inputs (PC817), 8 opto-isolated outputs, and 4 isolated PWM channels (6N137)</li>
-    <li><strong>Analog interface</strong> — 8 buffered 0–10 V inputs (resistor dividers + Zener clamping) and 2 DAC outputs via LM358 op-amp stage</li>
-    <li><strong>Industrial comms</strong> — half-duplex RS-485 (MAX3485) with selectable 120 Ω termination; Wi-Fi via ESP-12S on USART3</li>
-    <li><strong>Expansion</strong> — I2C (OLED/peripherals), SPI2 (external IO modules), onboard 8 Mbit SPI flash for data logging</li>
-    <li><strong>Debug + DFU</strong> — 4-pin SWD header and USB-C DFU interface</li>
+    <li><strong>Field isolation</strong>: 8 opto-isolated digital inputs (PC817), 8 opto-isolated outputs, 4 isolated PWM channels (6N137)</li>
+    <li><strong>Analog</strong>: 8 buffered 0–10 V inputs and 2 DAC outputs (LM358)</li>
+    <li><strong>Comms</strong>: half-duplex RS-485 (MAX3485) with selectable 120 Ω termination; Wi-Fi via ESP-12S on USART3</li>
+    <li><strong>Expansion</strong>: I2C, SPI2, onboard 8 Mbit SPI flash for data logging</li>
+    <li><strong>Debug + DFU</strong>: 4-pin SWD header and USB-C</li>
   </ul>
 
-  <!-- ============================== SCHEMATIC DESIGN ============================== -->
-  <h2 class="section-h2">Schematic design</h2>
-  <p>
-    The board was designed in KiCad with separate sheets for power and the main microcontroller.
-    The power stage converts a 12V rail down to 5V using an XL1509 buck converter, then to two
-    independent 3.3V rails via AMS1117 regulators. The main controller is an STM32F407VET6,
-    supported by an ESP-12F for Wi-Fi, isolated RS-485, and dedicated analog front-end stages
-    for the 0-10V inputs and DAC outputs.
-  </p>
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">Schematics</span><span class="s">power supply and main MCU</span></summary>
+  <div class="more-body">
+  <p>An XL1509 buck converter takes 12V to 5V, then AMS1117 regulators give two independent 3.3V rails.</p>
 
   <div class="media-full media-wide">
     <div class="media-box">
       <img src="assets/images/hardware/plc-schematic-power.png" alt="PLC power supply and Wi-Fi schematic"
            onerror="this.style.display='none'; this.parentNode.textContent='Schematic — assets/images/hardware/plc-schematic-power.png';">
     </div>
-    <div class="media-caption">Power supply and ESP-12F schematic — XL1509 buck converter, AMS1117 LDOs, and Wi-Fi module.</div>
+    <div class="media-caption">Power supply and ESP-12F schematic.</div>
   </div>
 
   <div class="media-full media-wide">
@@ -86,8 +77,10 @@
       <img src="assets/images/hardware/plc-schematic-mcu.png" alt="PLC main MCU schematic"
            onerror="this.style.display='none'; this.parentNode.textContent='Schematic — assets/images/hardware/plc-schematic-mcu.png';">
     </div>
-    <div class="media-caption">Main MCU schematic — STM32F407VET6, analog input buffers, RS-485, and USB.</div>
+    <div class="media-caption">Main MCU schematic.</div>
   </div>
+  </div>
+  </details>
 
   <div class="project-cta">
     <a href="https://github.com/CK20000/STM32F407-Industrial-PLC" target="_blank">→ Full source on GitHub</a>
@@ -97,7 +90,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

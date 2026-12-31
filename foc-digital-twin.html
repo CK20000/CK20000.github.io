@@ -29,42 +29,89 @@
     <img src="assets/images/foc-esc-digital-twin/foc-dt-scope.jpg" alt="FOC Digital Twin Scope Dashboard"
          onerror="this.style.display='none'; this.parentNode.textContent='Dashboard — assets/images/foc-esc-digital-twin/foc-dt-scope.jpg';">
   </div>
-  <div class="hero-caption">Live PyQt6 dashboard of the 48 kHz FOC loop: PWM duty, phase currents, rotor angle, D/Q currents and ADC ground bounce.</div>
+  <div class="hero-caption">Live dashboard of the 48 kHz FOC loop.</div>
 
   <div class="project-title-block">
     <h1>FOC ESC Digital Twin (Pre-Hardware)</h1>
     <div class="meta">2026 · Simulation Model: SIL + PCB Analysis · STM32G431</div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">loop:</span><span class="v">48 kHz</span></span>
-      <span class="spec"><span class="k">firmware tests:</span><span class="v">16 of 16 groups (simulated)</span></span>
-      <span class="spec"><span class="k">plant:</span><span class="v">C model, 150k cycles/s</span></span>
-      <span class="spec"><span class="k">PCB analysis:</span><span class="v">6-layer thermal + ground bounce</span></span>
-      <span class="spec"><span class="k">status:</span><span class="v">board not built yet</span></span>
+    <p class="lead">My drone ESC, tested before it is built. The FOC firmware runs against a C model of the motor, inverter and battery, and the circuit board is analysed for heat and ground bounce.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="n">16 of 16</span><span class="l">simulated test groups passed by the final firmware; the original passed 0 of 16 in the strict run</span></div>
+    <div class="stat"><span class="n">1.13°</span><span class="l">rotor angle error at 30 % throttle, down from 14.8° with the original firmware</span></div>
+    <div class="stat"><span class="n">40.1 mV</span><span class="l">calculated ground bounce at 40 A on the Rev B board, down from 73.8 mV</span></div>
+    <div class="stat"><span class="n">7.2 µs</span><span class="l">worst-case loop time of the earlier firmware, measured on a real STM32G431</span></div>
+  </div>
+
+  <h2 class="section-h2">What it is</h2>
+  <p><strong>It is a pre-hardware digital twin, not a full one.</strong> The ESC is not built yet, so nothing here has been compared with the real board. Values come from datasheets, my PCB files and stated assumptions. The only real-silicon measurement is the firmware's execution time on an STM32G431 dev board.</p>
+
+  <h2 class="section-h2">How it works</h2>
+  <div class="steps">
+    <div class="step"><span class="k">Motor model</span>A C model of the inverter, motor and battery, with dead time, saturation and friction.</div>
+    <div class="step"><span class="k">Firmware</span>My FOC firmware runs at 48 kHz against that model.</div>
+    <div class="step"><span class="k">Board</span>The 6-layer PCB is analysed for heat, ground bounce and copper resistance.</div>
+    <div class="step"><span class="k">Flight</span>Four copies fly a simulated quadcopter under Betaflight.</div>
+  </div>
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/foc-esc-digital-twin/foc-dt-thermal.jpg" alt="6-Layer PCB Thermal FDM"
+             onerror="this.style.display='none'; this.parentNode.textContent='Thermal — assets/images/foc-esc-digital-twin/foc-dt-thermal.jpg';">
+      </div>
+      <div class="media-caption"><strong>6-Layer PCB Thermal FDM</strong> Simulated heat from FET conduction and switching losses.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/foc-esc-digital-twin/foc-dt-gnd-bounce.jpg" alt="3D Tensor Ground Bounce Map"
+             onerror="this.style.display='none'; this.parentNode.textContent='Ground Bounce — assets/images/foc-esc-digital-twin/foc-dt-gnd-bounce.jpg';">
+      </div>
+      <div class="media-caption"><strong>3D Tensor Ground Bounce</strong> Error (mV) injected into the ADC measurements at 27.7 A.
+      </div>
     </div>
   </div>
 
-  <h2 class="section-h2">What it is, and what it is not</h2>
-  <p>
-    A simulation model of my custom 3S to 6S drone ESC: the sensorless FOC firmware (48 kHz, STM32G431) runs against a C model of the motor, inverter and battery, and the ESC's 6-layer PCB is analysed for heat, ground bounce, copper resistance and switching loops.
-  </p>
-  <p>
-    <strong>It is a pre-hardware digital twin, not a full one.</strong> A true digital twin follows a built device and is calibrated against its measurements; the ESC is not built or tested yet, so nothing here has been compared with the real board. Values come from datasheets, my PCB files and stated assumptions (marked ASSUMED in the reports), and are predictions to check on the first board. The only real-silicon measurement is the firmware's execution time on an STM32G431 dev board.
-  </p>
-
-  <h2 class="section-h2">Key results (all simulated unless stated)</h2>
+  <h2 class="section-h2">My role</h2>
   <ul>
-    <li><strong>Firmware tested against a better plant:</strong> the original firmware passed 10 of 16 test groups on the original plant, but on a more accurate plant modelling the real timer and ADC registers only 0 of 16 (strict) and 6 of 16 (ideal peripherals). After 15 tracked firmware changes, the final firmware passes <strong>16 of 16 groups</strong> on both board variants, with the same 125 cases and seeds each time.</li>
-    <li><strong>Start and tracking:</strong> the final firmware starts from all 50 seeded rotor angles. Observer angle error at 30 % throttle is 1.13° (original, accurate plant, ideal peripherals: 14.8°); phase-current distortion is about 1 % (original: 9.1 %). A locked rotor is detected in 12.6 ms.</li>
-    <li><strong>Plant (C model):</strong> PWM-resolved inverter with dead time, body diodes, temperature-dependent Rds(on), DC-link and current-sense chain, and a motor with saturation, friction and cogging. Part values come from datasheets; assumed ones are marked in <code>PLANT_SOURCES.md</code>.</li>
-    <li><strong>PCB analysis (my scripts and an AI model):</strong> a ground-bounce analyzer, a 6-layer thermal solver and a copper-resistance extractor, plus agent models for switching loops, bus ripple and voltage peaks.</li>
-    <li><strong>Rev B board, no part changed:</strong> four layout changes kept, three variants rejected. Ground bounce at 40 A falls from 73.8 mV to 40.1 mV, confirmed by my own script. From agent models: switch-node peak 39.0 V to 33.6 V, and battery-to-motor copper 6.52 to 3.84 mΩ. DRC and ERC show 0 errors after every step.</li>
-    <li><strong>Timing on real silicon:</strong> the earlier firmware's loop ran 240,000 iterations on an STM32G431 with a worst case of 1,224 cycles (7.2 µs) from the DWT counter. The longer final firmware is <em>estimated</em>, not measured, at 1,455 cycles worst case, 41 % of the 3,541-cycle budget, or 2,125 cycles (60 %) with DShot edges interrupting the loop.</li>
+    <li><strong>Me:</strong> decided what to build and keep, and corrected three wrong assumptions by the agent (the FET type, the bulk capacitors and the solder on open copper).</li>
+    <li><strong>Judging:</strong> my own scripts wherever possible; the PCB report states which numbers come only from the agent's models.</li>
+    <li><strong>AI agent:</strong> built the more accurate plant, changed the firmware and edited the PCB for rev B; every change is logged.</li>
   </ul>
 
-  <h2 class="section-h2">The 16 firmware test groups</h2>
-  <p>
-    The suite runs 125 simulated cases in 16 groups, with fixed random seeds and fixed pass limits. The results below are for the original firmware on the original plant.
-  </p>
+  <h2 class="section-h2">Results</h2>
+  <ul>
+    <li><strong>Firmware:</strong> the original passed 10 of 16 test groups on the original plant, but on a more accurate one only 0 of 16 (strict) and 6 of 16 (ideal peripherals). After 15 tracked changes, the final firmware passes <strong>16 of 16 groups</strong> on both board variants, with the same 125 cases and seeds.</li>
+    <li><strong>Start and tracking:</strong> starts from all 50 seeded rotor angles. At 30 % throttle, observer angle error is 1.13° (original, accurate plant, ideal peripherals: 14.8°) and phase-current distortion about 1 % (original: 9.1 %). A locked rotor is detected in 12.6 ms.</li>
+    <li><strong>Rev B board:</strong> four layout changes kept, three variants rejected. Ground bounce at 40 A falls from 73.8 mV to 40.1 mV, confirmed by my own script. From agent models: switch-node peak 39.0 V to 33.6 V, and battery-to-motor copper 6.52 to 3.84 mΩ. DRC and ERC show 0 errors.</li>
+    <li><strong>Timing on real silicon:</strong> the earlier firmware's worst case was 1,224 cycles (7.2 µs) over 240,000 iterations. The final firmware is <em>estimated</em>, not measured, at 1,455 cycles, 41 % of the 3,541-cycle budget, or 2,125 cycles (60 %) with DShot interrupts.</li>
+  </ul>
+
+  <h2 class="section-h2">What failed</h2>
+  <div class="failure-block">
+    <h4>FAILURE · FULL THROTTLE TRIPPED ITS OWN PROTECTION</h4>
+    <p>The firmware could request up to 40 A while its over-current trip was 39 A.</p>
+    <p><strong>Fix:</strong> The request is capped at 35 A. The final firmware passes all 16 groups on the more accurate plant.</p>
+  </div>
+  <div class="failure-block">
+    <h4>FAILURE · ONE MOTOR FAULTED IN FLIGHT</h4>
+    <p>Betaflight held one motor at 100 % throttle while the others were at about 5 %, 30 % and 80 %. Its firmware entered the fault state; the motor at 80 % reached about 30 A.</p>
+    <p><strong>Fix:</strong> A 67 % throttle limit for now; fault recovery and a rate limit are planned.</p>
+  </div>
+  <div class="failure-block">
+    <h4>FAILURE · WRONG FET, WRONG PLANT</h4>
+    <p>The model first used a 60 V FET type, and the original plant skipped ADC offset calibration and mixed up the leg currents. The final firmware does not start on that plant.</p>
+    <p><strong>Fix:</strong> The AOD4184A, rated 40 V, stands in until the final TO-252 FET is chosen, and the accurate plant is the one to use.</p>
+  </div>
+
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">The 16 test groups</span><span class="s">what the original firmware passed and failed</span></summary>
+  <div class="more-body">
+  <p>125 simulated cases in 16 groups, with fixed seeds and pass limits. Results below: original firmware, original plant.</p>
   <h3 class="section-h3">Passed: 10 groups</h3>
   <ul>
     <li>Start from rest at 50 different rotor angles</li>
@@ -87,81 +134,78 @@
     <li>Full throttle with the propeller removed</li>
     <li>Throttle step from 30 % to 100 %</li>
   </ul>
-  <p>
-    One cause of the full-throttle failures was a conflict between two limits: at high speed the firmware could request up to 40 A, while its over-current trip was set to 39 A. The request is now capped at 35 A. The final firmware passes all 16 groups on the more accurate plant.
-  </p>
-
-  <h2 class="section-h2">Closed-loop drone test (SITL)</h2>
-  <p>
-    Scripted throttle steps only test what I think of testing. To see how the firmware copes with real flight-controller demands, I ran four copies of it under <strong>Betaflight SITL</strong> (2026.6.0-alpha) on a simulated quadcopter that I flew from a real transmitter. Everything ran in C under WSL 2 on my laptop.
-  </p>
-  <ul>
-    <li><strong>Four independent ESCs:</strong> firmware and motor plant built as four separate shared libraries, one per motor, each with its own state and random seed. Each 125 µs tick steps each of them six times, keeping every FOC loop at 48 kHz.</li>
-    <li><strong>Raw commands:</strong> Betaflight's motor outputs reach the firmware unchanged, only clamped to 0–1; any rate limiting must live in the firmware, so the test exercises the real code.</li>
-    <li><strong>Shared battery:</strong> one pack (25.2 V open circuit, 20 mΩ) for all four motors, so a hard punch on one sags the bus for the others.</li>
-    <li><strong>Airframe:</strong> a 650 g quad as a 6-DOF rigid body with quaternion attitude. Thrust and yaw torque come from each rotor's speed (k·ω²), roll and pitch from thrust differences, plus frame drag; gyro, accelerometer and attitude go back to Betaflight every tick.</li>
-    <li><strong>Plumbing:</strong> a fixed-step 8 kHz loop exchanges motor, IMU and RC packets with Betaflight over UDP. RC comes from a RadioMaster Pocket passed into WSL over USB, read at 250 Hz on its own real-time thread, with Angle mode on a switch. The loops are pinned to separate CPU cores.</li>
-    <li><strong>Black box:</strong> keeps the last 5 seconds of throttle command, drive state, speed and current for all four motors in memory at 8 kHz, and writes the moments around a fault to CSV when any motor enters its fault state. Live telemetry also streams to a 3D attitude viewer and a plotting dashboard.</li>
-  </ul>
-  <p>
-    <strong>What it caught:</strong> in one flight Betaflight held one motor at 100 % throttle while the others were at about 5 %, 30 % and 80 %, and that motor's firmware entered its fault state; the black box recorded up to about 30 A on the motor at 80 %. A bench script never produces such a case. It led to a 67 % throttle limit in Betaflight for now, and a planned fault recovery and rate limit inside the firmware.
-  </p>
-  <p>
-    <strong>Limits:</strong> the airframe is deliberately simple (constant inertia, linear drag, quadratic propeller), the DShot decoder is bypassed (throttle is set directly), and WSL is not a real-time OS: the logged loop period averaged 128.9 µs against the 125 µs target, so the simulation ran about 3 % slower than real time. A 3D version in Gazebo, with wind and propeller contact, now has <a href="foc-sitl-3d.html">its own page</a>.
-  </p>
-
-  <h2 class="section-h2">What only the board can prove</h2>
-  <p>
-    <strong>Still to be written:</strong> <code>main.c</code> does not yet select the ADC clock, calibrate the ADCs or enable them. This setup is needed before the firmware can read the motor currents on the board.
-  </p>
-  <p>What the simulation cannot settle, and the first things to measure on the board:</p>
-  <ul>
-    <li><strong>Drain-source peak at turn-off:</strong> modelled 34 V on rev B (39 V on rev A) against the 40 V rating of the stand-in FET (AOD4184A).</li>
-    <li><strong>DC-link capacitor ripple:</strong> modelled 7.9 and 6.7 A rms through the two 470 µF capacitors at the current limit, against an assumed rating of about 2 A rms. No layout change fixes that; it is a part question.</li>
-    <li><strong>Gate of the off FET:</strong> Miller current lifts it to about 2.5 V at each opposite-switch turn-on, close to the stand-in FET's 1.7 to 2.1 V threshold.</li>
-    <li><strong>The rest:</strong> dead time, current-sample timing, the start sequence with a real propeller, the observer at 35 A, and FET temperature with real airflow.</li>
-  </ul>
-  <p>
-    The reports also record two corrections. The model first used a 60 V FET type and now uses the AOD4184A, rated 40 V, as a stand-in. The final FET is not chosen yet; it will be a drop-in TO-252 part with a suitable voltage rating, and the FET figures on this page will change with it. The second correction is that the final firmware does not start on the original plant, which skipped the ADC offset calibration and mixed up the leg currents; the accurate plant is the one to use.
-  </p>
-
-  <h2 class="section-h2">How AI was used</h2>
-  <ul>
-    <li><strong>AI agent:</strong> built the more accurate plant, made the firmware changes and edited the PCB for rev B, working from a baseline snapshot; every change is a patch with a changelog line, and rejected changes stay in the log.</li>
-    <li><strong>Judging:</strong> my own scripts judged wherever possible; the PCB report states, row by row, which numbers my scripts confirm and which come only from the agent's models.</li>
-    <li><strong>Me:</strong> I decided what to build and keep, and corrected the agent's three wrong assumptions (the FET type, the bulk capacitors and the solder on open copper).</li>
-  </ul>
-
-  <h2 class="section-h2">Simulation Layers</h2>
-  <p>
-    The model solves several physical domains together: the thermal model tracks heat across the copper layers, and the ground bounce model computes the voltage differentials from high-current switching.
-  </p>
-
-  <div class="media-grid">
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/foc-esc-digital-twin/foc-dt-thermal.jpg" alt="6-Layer PCB Thermal FDM"
-             onerror="this.style.display='none'; this.parentNode.textContent='Thermal — assets/images/foc-esc-digital-twin/foc-dt-thermal.jpg';">
-      </div>
-      <div class="media-caption"><strong>6-Layer PCB Thermal FDM</strong>
-        Simulated heat diffusion across F_Cu, In1_Cu, In2_Cu, In3_Cu, In4_Cu and B_Cu from FET conduction and switching losses.
-      </div>
-    </div>
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/foc-esc-digital-twin/foc-dt-gnd-bounce.jpg" alt="3D Tensor Ground Bounce Map"
-             onerror="this.style.display='none'; this.parentNode.textContent='Ground Bounce — assets/images/foc-esc-digital-twin/foc-dt-gnd-bounce.jpg';">
-      </div>
-      <div class="media-caption"><strong>3D Tensor Ground Bounce</strong>
-        Spatial map of the differential ground bounce error (mV) injected into the ADC measurements at 27.7 A.
-      </div>
-    </div>
   </div>
+  </details>
 
-  <h2 class="section-h2">The Designed Hardware</h2>
-  <p>
-    Built from this custom PCB's design files (rev A, with rev B changes analysed separately); the board is not built yet.
-  </p>
+  <details class="more">
+  <summary><span class="t">Drone flight test</span><span class="s">four copies of the firmware under Betaflight</span></summary>
+  <div class="more-body">
+  <p>I ran four copies of the firmware under <strong>Betaflight SITL</strong> (2026.6.0-alpha) on a simulated quadcopter that I flew from a real transmitter, all in C under WSL 2.</p>
+  <ul>
+    <li><strong>Four independent ESCs:</strong> each stepped six times per 125 µs tick, keeping every FOC loop at 48 kHz.</li>
+    <li><strong>Raw commands:</strong> Betaflight's outputs reach the firmware unchanged, clamped to 0–1.</li>
+    <li><strong>Shared battery:</strong> one pack (25.2 V open circuit, 20 mΩ), so one motor's load sags the bus for the others.</li>
+    <li><strong>Airframe:</strong> a 650 g quad as a 6-DOF rigid body, with thrust from rotor speed (k·ω²) and frame drag.</li>
+    <li><strong>Plumbing:</strong> a fixed-step 8 kHz loop over UDP, with a RadioMaster Pocket read at 250 Hz.</li>
+    <li><strong>Black box:</strong> the last 5 seconds of all four motors at 8 kHz, saved around any fault.</li>
+  </ul>
+  
+  <p><strong>Limits:</strong> simple airframe, DShot decoder bypassed, and a loop period of 128.9 µs against the 125 µs target, about 3 % slower than real time. The Gazebo version has <a href="foc-sitl-3d.html">its own page</a>.</p>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">DShot input on real silicon</span><span class="s">three decoder failures and their fixes</span></summary>
+  <div class="more-body">
+  <p>I wrote the DShot300 decoder from scratch and tested it on a WeAct STM32G431 dev board, with no gate driver or motor. The ESC PCB has passed DFM checks but is not built yet.</p>
+  <ul>
+    <li><strong>Inverted CRC:</strong> both normal and bidirectional DShot forms are accepted.</li>
+    <li><strong>Flash-logged result:</strong> 240,000 loop iterations with a throttle value of 480 (48%) reaching the FOC core. The drive was OFF, so its 1,162-cycle worst case is not a closed-loop timing.</li>
+  </ul>
+
+  <div class="failure-block">
+    <h4>FAILURE · DECODER WAITED FOR 42 EDGES</h4>
+    <p>It used GCR decoding, but a normal DShot frame is 16 bits, or 32 edges.</p>
+    <p><strong>Fix:</strong> Rewritten for the raw 32-edge frame.</p>
+  </div>
+  <div class="failure-block">
+    <h4>FAILURE · FIXED BIT THRESHOLD</h4>
+    <p>The chip ran at 150 MHz, not 170 MHz.</p>
+    <p><strong>Fix:</strong> The decoder now measures the bit period.</p>
+  </div>
+  <div class="failure-block">
+    <h4>FAILURE · EVERY SECOND FRAME COLLIDED</h4>
+    <p>The 1 kHz SysTick interrupt delayed the edge timestamp.</p>
+    <p><strong>Fix:</strong> The edge interrupt now has priority.</p>
+  </div>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">Timing measured on real silicon</span><span class="s">how the worst case was read</span></summary>
+  <div class="more-body">
+  <p>The loop runs for 5 seconds (240,000 iterations) and saves its worst case to flash: 1,224 cycles (7.2 µs) for the earlier firmware. The newer, longer firmware is only estimated.</p>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">What only the board can prove</span><span class="s">first things to measure</span></summary>
+  <div class="more-body">
+  <p><strong>Still to be written:</strong> ADC clock selection, calibration and enabling in <code>main.c</code>, needed to read motor currents on the board.</p>
+  <p>First things to measure:</p>
+  <ul>
+    <li><strong>Drain-source peak:</strong> modelled 34 V on rev B (39 V on rev A) against the stand-in FET's 40 V rating (AOD4184A).</li>
+    <li><strong>Capacitor ripple:</strong> modelled 7.9 and 6.7 A rms through the two 470 µF capacitors at the current limit, against an assumed rating of about 2 A rms.</li>
+    <li><strong>Gate of the off FET:</strong> lifted to about 2.5 V, close to the stand-in FET's 1.7 to 2.1 V threshold.</li>
+    <li><strong>The rest:</strong> dead time, current-sample timing, start with a real propeller, the observer at 35 A, and FET temperature.</li>
+  </ul>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">The designed hardware</span><span class="s">top and bottom copper</span></summary>
+  <div class="more-body">
+  <p>Rev A design files; the board is not built yet.</p>
 
   <div class="media-grid">
     <div class="media-item">
@@ -171,7 +215,6 @@
       </div>
       <div class="media-caption">
         <strong>Top Layer</strong>
-        Three-phase power stage, gate drivers, MCU, and shunt resistors.
       </div>
     </div>
     <div class="media-item">
@@ -180,27 +223,29 @@
              onerror="this.style.display='none'; this.parentNode.textContent='Bottom Layer — assets/images/foc-esc-digital-twin/foc-esc-bottom.png';">
       </div>
       <div class="media-caption"><strong>Bottom Layer</strong>
-        Ground plane, return paths and thermal vias modelled in the PCB solver.
       </div>
     </div>
   </div>
+  </div>
+  </details>
 
-  <h2 class="section-h2">Timing Measured on Real Silicon</h2>
-  <p>
-    The worst case comes from a flash readout benchmark in <code>main.c</code>: the loop runs for 5 seconds (240,000 iterations), the worst-case time is saved to the last 2 KB flash page and read back over DFU, giving 1,224 cycles (7.2 µs) for the earlier firmware, inside the budget. It does not carry over to the newer, longer firmware, which is only estimated.
-  </p>
-
-  <h2 class="section-h2">DShot Input on Real Silicon</h2>
-  <p>
-    Throttle reaches the FOC through a DShot300 decoder I wrote from scratch and tested on a WeAct STM32G431 dev board. The ESC PCB has passed DFM checks but is not built yet, so these tests ran on the dev board with no gate driver or motor.
-  </p>
+  <details class="more">
+  <summary><span class="t">Model and specifications</span><span class="s">inputs and tools</span></summary>
+  <div class="more-body">
+  <p>A simulation model of my custom 3S to 6S drone ESC: the sensorless FOC firmware (48 kHz, STM32G431) runs against a C model of the motor, inverter and battery, and the 6-layer PCB is analysed for heat, ground bounce and copper resistance.</p>
   <ul>
-    <li><strong>Raw 32-edge decoder:</strong> the earlier decoder waited for 42 edges and used GCR decoding, which only the ESC's replies in bidirectional DShot use. A normal DShot frame is 16 bits, or 32 edges, so I rewrote it to decode the raw frame.</li>
-    <li><strong>Adaptive bit threshold:</strong> the Arduino core ran the chip at 150 MHz, not 170 MHz, so a fixed threshold failed; the decoder now measures the bit period and sets the 0/1 threshold from it.</li>
-    <li><strong>Inverted CRC:</strong> with bidirectional DShot enabled, Betaflight sends an inverted CRC; the decoder accepts both forms.</li>
-    <li><strong>Interrupt priority:</strong> every second frame collided with the 1 kHz SysTick interrupt, delaying the edge timestamp; giving the EXTI edge interrupt priority over SysTick fixed it.</li>
-    <li><strong>Flash-logged result:</strong> a debug record read back from flash over DFU shows 240,000 loop iterations with DShot decoding running and a throttle value of 480 (48%) reaching the FOC core. The drive state was still OFF with no motor attached, so its 1,162-cycle worst case is not a closed-loop timing; that figure is the 1,224 cycles (7.2 µs) above.</li>
+    <li><strong>Plant (C model):</strong> PWM-resolved inverter with dead time and temperature-dependent Rds(on); motor with saturation, friction and cogging. Assumed values are marked in <code>PLANT_SOURCES.md</code>.</li>
+    <li><strong>PCB analysis:</strong> my ground-bounce, 6-layer thermal and copper-resistance tools, plus AI-agent models for switching loops, bus ripple and voltage peaks.</li>
   </ul>
+  <div class="project-specs">
+      <span class="spec"><span class="k">loop:</span><span class="v">48 kHz</span></span>
+      <span class="spec"><span class="k">firmware tests:</span><span class="v">16 of 16 groups (simulated)</span></span>
+      <span class="spec"><span class="k">plant:</span><span class="v">C model, 150k cycles/s</span></span>
+      <span class="spec"><span class="k">PCB analysis:</span><span class="v">6-layer thermal + ground bounce</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">board not built yet</span></span>
+    </div>
+  </div>
+  </details>
 
   <div class="project-cta">
     <a href="https://github.com/CK20000/FOC-ESC-firmware-digital-twin-and-DShot-input-STM32G431-" target="_blank">→ Source on GitHub</a>
@@ -211,7 +256,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

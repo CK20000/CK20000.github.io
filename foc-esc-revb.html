@@ -29,88 +29,119 @@
     <img src="assets/images/foc-esc-revb/title.jpg" alt="FOC ESC Rev B, top side"
          onerror="this.style.display='none'; this.parentNode.textContent='Title — assets/images/foc-esc-revb/title.jpg';">
   </div>
-  <div class="hero-caption">Rev B top side, rendered from the board file in KiCad; about 71 × 31 mm.</div>
+  <div class="hero-caption">Rev B top side; about 71 × 31 mm.</div>
 
   <div class="project-title-block">
     <h1>FOC ESC, Rev B</h1>
     <div class="meta">Sep 2026 – Present · 3S to 6S Drone ESC · STM32G431 · KiCad 9</div>
-    <div class="project-specs">
+    <p class="lead">The next revision of my drone ESC: the same parts, with the copper reworked to cut resistance, ground bounce and heat. Not built yet, so every figure is calculated.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="n">40.1 mV</span><span class="l">ground bounce at 40 A, down from 73.8 mV</span></div>
+    <div class="stat"><span class="n">3.84 mΩ</span><span class="l">copper from battery to motor, worst leg, down from 6.52 mΩ</span></div>
+    <div class="stat"><span class="n">106 °C</span><span class="l">hottest junction at the current limit, down from 130 °C</span></div>
+    <div class="stat"><span class="n">0</span><span class="l">DRC and ERC errors</span></div>
+  </div>
+
+  <h2 class="section-h2">What it is</h2>
+  <p>The next revision of my 6S sensorless-FOC ESC: STM32G431, EG2134 gate driver, two AD8418 current-sense amplifiers and 60 V-class TO-252 FETs. Same parts as Rev A; only copper and solder-mask openings change. <strong>It is not built yet, so every figure here is calculated, not measured.</strong></p>
+  <p>Firmware and simulation: <a href="foc-digital-twin.html">FOC ESC digital twin</a>.</p>
+
+  <h2 class="section-h2">The four changes</h2>
+  <div class="steps">
+    <div class="step"><span class="k">1 · Ground</span>Inner planes now carry the power ground.</div>
+    <div class="step"><span class="k">2 · Phase V</span>A second copper layer under the output.</div>
+    <div class="step"><span class="k">3 · Capacitors</span>The feed track goes from 1.0 to 1.4 mm.</div>
+    <div class="step"><span class="k">4 · Solder</span>The mask opening goes from 1.35 to 2.8 mm.</div>
+  </div>
+
+  <h2 class="section-h2">Results</h2>
+  <div class="table-wrap"><table class="data-table"><tr><th>quantity</th><th>Rev A</th><th>Rev B</th></tr>
+<tr><td>Copper, battery to motor, worst leg (no solder)</td><td>6.52&nbsp;mΩ</td><td>3.84&nbsp;mΩ</td></tr>
+<tr><td>Ground return, bridge to battery pad</td><td>4.41&nbsp;mΩ</td><td>2.44&nbsp;mΩ</td></tr>
+<tr><td>Ground bounce at 40 A</td><td>73.8&nbsp;mV</td><td>40.1&nbsp;mV</td></tr>
+<tr><td>Commutation loop U / V / W</td><td>6.57 / 6.16 / 11.41 nH</td><td>6.70 / 6.09 / 6.95 nH</td></tr>
+<tr><td>Voltage peak at the switch, 25.2&nbsp;V bus (FET rating 40&nbsp;V)</td><td>39.0&nbsp;V</td><td>33.6&nbsp;V</td></tr>
+<tr><td>Bus ripple at the current limit</td><td>1.53&nbsp;V&nbsp;p-p</td><td>1.32&nbsp;V&nbsp;p-p</td></tr>
+<tr><td>Hottest junction at 20 A rms / at the limit (24.7 A rms)</td><td>92 / 130 °C</td><td>79 / 106 °C</td></tr>
+<tr><td>Switching copper lying over signal ground</td><td>137&nbsp;pF</td><td>89&nbsp;pF</td></tr>
+</table></div>
+  <p class="table-note">Only the ground bounce (73.8 to 40.1 mV) is confirmed by my own script; the rest depend on AI-written models and stated assumptions.</p>
+
+  <h2 class="section-h2">What failed</h2>
+  <div class="failure-block">
+    <h4>REV A PROBLEM · GROUND THROUGH A 1.2 mm STRIP</h4>
+    <p>The phase U and V low-side strips returned through one narrow back-layer strip: 73.8 mV of ground bounce at 40 A.</p>
+    <p><strong>Fix:</strong> Inner planes In4 and In1 now carry power ground under them: 40.1 mV.</p>
+  </div>
+  <div class="failure-block">
+    <h4>OPEN PROBLEM · BULK CAPACITORS</h4>
+    <p>7.9 and 6.7 A rms at the current limit, well above the roughly 2 A rms assumed for that size.</p>
+    <p><strong>Status:</strong> No layout change fixes this; it is a question of part choice.</p>
+  </div>
+
+  <h2 class="section-h2">To check on the first board</h2>
+  <ul>
+    <li><strong>Switch voltage peak:</strong> calculated 33.6 V on a 25.2 V bus, against the stand-in FET's 40 V rating.</li>
+    <li><strong>Gate margin:</strong> the off-FET's gate rises to about 2.5 V through the 10 Ω gate resistor, at the FET's threshold.</li>
+    <li><strong>Final FET:</strong> heat and peak values change with the part fitted.</li>
+  </ul>
+
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">The four changes in detail</span><span class="s">copper pictures and tables</span></summary>
+  <div class="more-body">
+  <p>Copper before and after (hatched = changed). Each change starts from the previous state.</p>
+  <h3 class="section-h3">1. Power-ground spine on the inner planes</h3>
+  
+  <div class="hero-image">
+    <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-032-in1-in4.jpg" alt="In1 and In4 copper before and after change 032"
+         onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-032-in1-in4.jpg';">
+  </div>
+  <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Battery to motor, U low side</td><td>5.33&nbsp;mΩ</td><td>3.15&nbsp;mΩ</td></tr><tr><td>Battery to motor, V low side</td><td>6.52&nbsp;mΩ</td><td>4.58&nbsp;mΩ</td></tr><tr><td>Ground return, bridge ceramics to battery pad</td><td>4.41&nbsp;mΩ</td><td>2.44&nbsp;mΩ</td></tr><tr><td>Ground bounce at 40 A (my script)</td><td>73.8&nbsp;mV</td><td>40.1&nbsp;mV</td></tr></table></div>
+  <h3 class="section-h3">2. Second layer for the phase V output</h3>
+  <p>A same-net strip on In1 doubles the single-layer phase V output, with no new via.</p>
+  <div class="hero-image">
+    <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-033-in1.jpg" alt="In1 copper before and after change 033"
+         onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-033-in1.jpg';">
+  </div>
+  <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Battery to motor, V high side</td><td>4.34&nbsp;mΩ</td><td>3.40&nbsp;mΩ</td></tr><tr><td>Battery to motor, V low side</td><td>4.58&nbsp;mΩ</td><td>3.84&nbsp;mΩ</td></tr><tr><td>Hottest junction at 20 A rms</td><td>81.5&nbsp;°C</td><td>78.7&nbsp;°C</td></tr></table></div>
+  <h3 class="section-h3">3. Wider feed to the bulk capacitors</h3>
+  <p>The track feeding both 470 µF capacitors was widened from 1.0 to 1.4 mm, the most the space allows.</p>
+  <div class="hero-image">
+    <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-035-bcu.jpg" alt="Back copper before and after change 035"
+         onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-035-bcu.jpg';">
+  </div>
+  <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Capacitor 1 loop to the bridge</td><td>6.74&nbsp;mΩ</td><td>6.07&nbsp;mΩ</td></tr><tr><td>Capacitor 2 loop to the bridge</td><td>12.39&nbsp;mΩ</td><td>10.06&nbsp;mΩ</td></tr></table></div>
+  <h3 class="section-h3">4. Wider solder-mask opening on the V output</h3>
+  <p>The mask opening over phase V was widened from 1.35 to 2.8 mm; this matters only if it is soldered.</p>
+  <div class="hero-image">
+    <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-036-fcu.jpg" alt="Front copper before and after change 036"
+         onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-036-fcu.jpg';">
+  </div>
+  <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Worst leg with 0.1 mm solder</td><td>3.54&nbsp;mΩ</td><td>3.45&nbsp;mΩ</td></tr><tr><td>Worst leg with 0.3 mm solder</td><td>3.09&nbsp;mΩ</td><td>2.90&nbsp;mΩ</td></tr><tr><td>Hottest junction at the limit, 0.3 mm solder</td><td>101.4&nbsp;°C</td><td>100.5&nbsp;°C</td></tr></table></div>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">Model inputs and specifications</span><span class="s">where the numbers come from</span></summary>
+  <div class="more-body">
+  <ul>
+    <li><strong>Four layout changes kept;</strong> one candidate and two variants rejected. ERC 0, DRC 0, no unconnected nets.</li>
+    <li><strong>Model inputs corrected first:</strong> a stand-in FET (AOD4184A, 40 V), the two 470 µF capacitors, and solder on open mask areas.</li>
+    <li><strong>Sources:</strong> ground bounce and heat come from my own tools; copper resistance, switching loops and bus ripple come from AI-written models, which are less proven.</li>
+  </ul>
+  <div class="project-specs">
       <span class="spec"><span class="k">board:</span><span class="v">about 71 × 31 mm, 6 layers</span></span>
       <span class="spec"><span class="k">parts:</span><span class="v">unchanged from Rev A</span></span>
       <span class="spec"><span class="k">checks:</span><span class="v">ERC 0 · DRC 0 · 0 unconnected</span></span>
       <span class="spec"><span class="k">status:</span><span class="v">designed, not yet built</span></span>
     </div>
   </div>
-
-  <h2 class="section-h2">What it is</h2>
-  <p>
-    The next revision of my 6S sensorless-FOC ESC: STM32G431, EG2134 gate driver, two AD8418 current-sense amplifiers and 60 V-class TO-252 FETs.
-    Rev B keeps every part, footprint and value of Rev A and changes only copper and solder-mask openings, to cut power-path resistance, ground bounce and heat.
-    It is to be manufactured next. <strong>It is not built yet, so every figure here is calculated, not measured.</strong>
-  </p>
-  <p>
-    The firmware and simulation it is checked against are on the <a href="foc-digital-twin.html">FOC ESC digital twin page</a>.
-  </p>
-
-  <h2 class="section-h2">What changed from Rev A</h2>
-  <ul>
-    <li><strong>Four layout changes kept;</strong> one candidate and two variants rejected. ERC 0, DRC 0 and no unconnected nets after every step; Rev A verified unchanged by hash.</li>
-    <li><strong>Plant inputs corrected first:</strong> a stand-in AOD-series FET (AOD4184A, 40 V) with datasheet values, the two 470 µF bulk capacitors, and solder on open mask areas modelled as a parallel conductor.</li>
-    <li><strong>Scripts and AI:</strong> ground bounce comes from my own analyzer and heat from my thermal solver; copper resistance, switching loops and bus ripple come from AI-agent-written models, which are less proven.</li>
-  </ul>
-
-  <h2 class="section-h2">The four layout changes</h2>
-  <p>Each change was scripted on a copy of the board and judged on its own. Pictures show the copper layer before and after (hatched = changed copper). Values are calculated, in the order the changes were made, each starting from the previous state.</p>
-  <h3 class="section-h3">1. Power-ground spine on the inner planes</h3>
-  <p>The phase U and V low-side strips reached the battery rail through a 1.2 mm back-layer strip. Now the inner planes In4 and In1 carry power ground under them. Only inner-layer moats were redrawn; no part, via or outer layer changed.</p>
-  <div class="hero-image">
-    <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-032-in1-in4.jpg" alt="In1 and In4 copper before and after change 032"
-         onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-032-in1-in4.jpg';">
-  </div>
-  <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Battery to motor, U low side</td><td>5.33 mΩ</td><td>3.15 mΩ</td></tr><tr><td>Battery to motor, V low side</td><td>6.52 mΩ</td><td>4.58 mΩ</td></tr><tr><td>Ground return, bridge ceramics to battery pad</td><td>4.41 mΩ</td><td>2.44 mΩ</td></tr><tr><td>Ground bounce at 40 A (my script)</td><td>73.8 mV</td><td>40.1 mV</td></tr></table></div>
-  <h3 class="section-h3">2. Second layer for the phase V output</h3>
-  <p>Phase V ran on one layer from the low-side tabs to the motor pad; a same-net strip was added under it on In1, with no new via.</p>
-  <div class="hero-image">
-    <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-033-in1.jpg" alt="In1 copper before and after change 033"
-         onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-033-in1.jpg';">
-  </div>
-  <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Battery to motor, V high side</td><td>4.34 mΩ</td><td>3.40 mΩ</td></tr><tr><td>Battery to motor, V low side</td><td>4.58 mΩ</td><td>3.84 mΩ</td></tr><tr><td>Hottest junction at 20 A rms</td><td>81.5 °C</td><td>78.7 °C</td></tr></table></div>
-  <h3 class="section-h3">3. Wider feed to the bulk capacitors</h3>
-  <p>Both 470 µF capacitors hang on one back-layer track along the left edge, widened from 1.0 to 1.4 mm, the most the space allows.</p>
-  <div class="hero-image">
-    <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-035-bcu.jpg" alt="Back copper before and after change 035"
-         onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-035-bcu.jpg';">
-  </div>
-  <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Capacitor 1 loop to the bridge</td><td>6.74 mΩ</td><td>6.07 mΩ</td></tr><tr><td>Capacitor 2 loop to the bridge</td><td>12.39 mΩ</td><td>10.06 mΩ</td></tr></table></div>
-  <h3 class="section-h3">4. Wider solder-mask opening on the V output</h3>
-  <p>The mask opening over the phase V pour was widened from 1.35 to 2.8 mm to take more solder; this matters only if the opening is soldered.</p>
-  <div class="hero-image">
-    <img style="max-width:640px;width:100%;max-height:520px;object-fit:contain;display:block;margin:0 auto" src="assets/images/foc-esc-revb/change-036-fcu.jpg" alt="Front copper before and after change 036"
-         onerror="this.style.display='none'; this.parentNode.textContent='Image — assets/images/foc-esc-revb/change-036-fcu.jpg';">
-  </div>
-  <div class="table-wrap"><table class="data-table"><tr><th>quantity (calculated)</th><th>before</th><th>after</th></tr><tr><td>Worst leg with 0.1 mm solder</td><td>3.54 mΩ</td><td>3.45 mΩ</td></tr><tr><td>Worst leg with 0.3 mm solder</td><td>3.09 mΩ</td><td>2.90 mΩ</td></tr><tr><td>Hottest junction at the limit, 0.3 mm solder</td><td>101.4 °C</td><td>100.5 °C</td></tr></table></div>
-  <p>Rejected: a ground via at the sense-amplifier decoupling capacitors, and two variants of change 1. Values come from copper and thermal models, many AI-written; only the change 1 ground bounce is also confirmed by my own analyzer script.</p>
-
-  <h2 class="section-h2">Total difference, Rev A to Rev B</h2>
-  <div class="table-wrap"><table class="data-table"><tr><th>quantity</th><th>Rev A</th><th>Rev B</th></tr>
-<tr><td>Copper, battery to motor, worst leg (no solder)</td><td>6.52 mΩ</td><td>3.84 mΩ</td></tr>
-<tr><td>Ground return, bridge to battery pad</td><td>4.41 mΩ</td><td>2.44 mΩ</td></tr>
-<tr><td>Ground bounce at 40 A</td><td>73.8 mV</td><td>40.1 mV</td></tr>
-<tr><td>Commutation loop U / V / W</td><td>6.57 / 6.16 / 11.41 nH</td><td>6.70 / 6.09 / 6.95 nH</td></tr>
-<tr><td>Voltage peak at the switch, 25.2 V bus (FET rating 40 V)</td><td>39.0 V</td><td>33.6 V</td></tr>
-<tr><td>Bus ripple at the current limit</td><td>1.53 V p-p</td><td>1.32 V p-p</td></tr>
-<tr><td>Hottest junction at 20 A rms / at the limit (24.7 A rms)</td><td>92 / 130 °C</td><td>79 / 106 °C</td></tr>
-<tr><td>Switching copper lying over signal ground</td><td>137 pF</td><td>89 pF</td></tr>
-</table></div>
-  <p class="table-note">All values are modelled, not measured. Only the ground bounce (73.8 to 40.1 mV) is confirmed by my own script; the rest depend on the AI-written models and stated assumptions.</p>
-
-  <h2 class="section-h2">What to check on the first board</h2>
-  <ul>
-    <li><strong>Voltage peak at the switch:</strong> calculated 33.6 V on a 25.2 V bus against the stand-in part's 40 V rating; to be measured.</li>
-    <li><strong>Bulk capacitors:</strong> 7.9 and 6.7 A rms through the two 470 µF capacitors at the current limit, well above the roughly 2 A rms assumed for a part of that size; a part question no layout change removes.</li>
-    <li><strong>Gate margin:</strong> Miller current through the 10 Ω gate resistor lifts the off-FET's gate to about 2.5 V at each opposite-switch turn-on, at the FET's threshold.</li>
-    <li><strong>Final FET part:</strong> results use the stand-in FET model; heat and peak values change with the part actually fitted.</li>
-  </ul>
+  </details>
 
   <div class="project-cta">
     <a href="https://github.com/CK20000/FOC-ESC-firmware-digital-twin-and-DShot-input-STM32G431-" target="_blank">→ Source on GitHub</a>
@@ -122,7 +153,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

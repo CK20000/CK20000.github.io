@@ -25,49 +25,98 @@
 
 <main class="project-page">
 
-  <!-- ============================== HERO ============================== -->
   <div class="hero-image">
     <img src="assets/images/flapping-wing/final-model.jpg" alt="Final flapping-wing prototype"
          onerror="this.style.display='none'; this.parentNode.textContent='Final prototype — assets/images/flapping-wing/final-model.jpg';">
   </div>
-  <div class="hero-caption">Final prototype — 110 cm wingspan, 4.3 N, single-wing mechanism with a 1:14 gearbox and servo-actuated tail.</div>
+  <div class="hero-caption">Final prototype: 110 cm wingspan, 4.3 N, 1:14 gearbox, servo-actuated tail.</div>
 
-  <!-- ============================== TITLE ============================== -->
   <div class="project-title-block">
     <h1>Flapping-Wing Robot</h1>
     <div class="meta">2023 – 2024 · Semester 5 Mechatronics Project · University of Moratuwa · <a href="https://github.com/CK20000" target="_blank">GitHub ↗</a></div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">wingspan:</span><span class="v">110 cm</span></span>
-      <span class="spec"><span class="k">weight:</span><span class="v">4.3 N</span></span>
-      <span class="spec"><span class="k">gearbox:</span><span class="v">1:14 (3-stage)</span></span>
-      <span class="spec"><span class="k">motor:</span><span class="v">1000 kV @ 7.4 V</span></span>
-      <span class="spec"><span class="k">flap freq:</span><span class="v">6 Hz</span></span>
-      <span class="spec"><span class="k">sim:</span><span class="v">ROS + Gazebo</span></span>
-    </div>
+    <p class="lead">A bird-inspired flapping-wing robot, taken from CAD and simulation to a physical prototype and a force test bench.</p>
   </div>
 
-  <!-- ============================== WHAT IT IS ============================== -->
-  <h2 class="section-h2">What it is</h2>
-  <p>
-    A complete bio-inspired ornithopter — designed, simulated, fabricated, and force-validated end-to-end.
-    From a Solid Edge assembly through multibody dynamics and CFD through a custom ROS+Gazebo simulator
-    through a physical prototype flying on an ESP32-controlled radio link.
-  </p>
-  <p>
-    This was my turning point. The first project where I carried a system from CAD through FEA, CFD,
-    simulation, embedded communication, and physical prototyping — and the first time I discovered that
-    the failure modes of a <em>simulation</em> are just as instructive as the failure modes of hardware.
-  </p>
+  <div class="stats">
+    <div class="stat"><span class="n">110 cm</span><span class="l">wingspan</span></div>
+    <div class="stat"><span class="n">6 Hz</span><span class="l">flapping frequency</span></div>
+    <div class="stat"><span class="n">1:14</span><span class="l">three-stage gearbox</span></div>
+    <div class="stat"><span class="n">~30%</span><span class="l">of the output gear's mass removed by topology optimization</span></div>
+  </div>
 
-  <!-- ============================== DESIGN ============================== -->
-  <h2 class="section-h2">Design</h2>
-  <p>
-    Wing geometry was derived from avian scaling laws, not arbitrary choice. An elliptical planform
-    was selected after comparing loading characteristics against five biological wing types. The
-    <strong>single-wing mechanism</strong> was chosen over a folding 4-bar linkage to reduce part count
-    and keep the structure light enough to hit the target flap frequency without exciting its first
-    vibration mode.
-  </p>
+  <h2 class="section-h2">What it is</h2>
+  <p>A bio-inspired ornithopter, taken end-to-end: Solid Edge assembly, multibody dynamics, CFD, a custom ROS+Gazebo simulator, and a prototype on an ESP32-controlled radio link.</p>
+
+  <h2 class="section-h2">How it was made</h2>
+  <div class="steps">
+    <div class="step"><span class="k">Design</span>Wing shape from bird scaling laws, gearbox in Solid Edge.</div>
+    <div class="step"><span class="k">Simulate</span>Loads in Adams, airflow in ANSYS, flight in Gazebo.</div>
+    <div class="step"><span class="k">Build</span>Printed frame, motor, and an ESP32 radio link.</div>
+    <div class="step"><span class="k">Test</span>Three load cells measured the real forces.</div>
+  </div>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/flapping-wing/prototype.jpg" alt="Assembled flapping-wing prototype"
+           onerror="this.style.display='none'; this.parentNode.textContent='Prototype — assets/images/flapping-wing/prototype.jpg';">
+    </div>
+    <div class="media-caption">BLDC motor, ESC, 7.4 V battery, receiver and tail servo.</div>
+  </div>
+  <p>The original ball joints failed under cyclic loads and were replaced. A servo-actuated tail manages yaw and pitch.</p>
+
+  <h2 class="section-h2">Test bench</h2>
+  <p>Three load cells (10 kg range) measured vertical and horizontal force at takeoff. Where prediction and measurement disagreed, measurement won.</p>
+
+  <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/flapping-wing/test-bench.jpg" alt="Load-cell test bench"
+             onerror="this.style.display='none'; this.parentNode.textContent='Test bench — assets/images/flapping-wing/test-bench.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Force test bench</strong> Three load cells measure lift and drag at takeoff.
+      </div>
+    </div>
+
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/flapping-wing/transmitter.jpg" alt="Custom ESP32 transmitter and receiver"
+             onerror="this.style.display='none'; this.parentNode.textContent='Transmitter/receiver — assets/images/flapping-wing/transmitter.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Custom radio link</strong> ESP32 + nRF24L01.
+      </div>
+    </div>
+  </div>
+  <p><strong>Membrane-wing aeroelasticity produces net positive average lift per flap cycle.</strong> The test bench confirmed it: the flexible wing outperformed the rigid one.</p>
+
+  <h2 class="section-h2">What failed</h2>
+  <div class="failure-block">
+    <h4>FAILURE · VLM CONVERGENCE AT HIGH FLAP FREQUENCIES</h4>
+    <p>VLM worked at 2 Hz, degraded at 4 Hz, and diverged at <strong>6 Hz</strong>, the frequency the design needed, because it assumes a steady wake.</p>
+    <p><strong>Fix:</strong> VLM for low frequencies, ANSYS 2D CFD for high.</p>
+  </div>
+
+  <div class="failure-block">
+    <h4>FAILURE · 3D-PRINTED STRUCTURAL FATIGUE</h4>
+    <p>Early PLA brackets and coupler links failed from fatigue along layer lines, not from peak stress.</p>
+    <p><strong>Fix:</strong> Thicker walls, layer lines perpendicular to the load, and a through-bolt geometry in place of the ball joints.</p>
+  </div>
+
+  <div class="failure-block">
+    <h4>FAILURE · AUTO-FLIGHT CONTROL DESCOPED</h4>
+    <p>IMU-based semi-autonomous flight over the ESP32 + nRF24L01 link proved infeasible in the project timeline.</p>
+    <p><strong>Decision:</strong> Kept the prototype flying under manual control.</p>
+  </div>
+
+  <p><strong>Update, Dec 2026:</strong> the simulator has been rebuilt. <a href="ornithopter-sim-v2.html">→ Flapping-Wing Robot Simulation</a></p>
+
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">Wing design</span><span class="s">shape and CAD</span></summary>
+  <div class="more-body">
+  <p>Avian scaling laws, with an elliptical planform chosen from five biological wing types. A <strong>single-wing mechanism</strong> replaced a folding 4-bar linkage to save parts and weight.</p>
 
   <div class="media-grid">
     <div class="media-item">
@@ -76,8 +125,7 @@
              onerror="this.style.display='none'; this.parentNode.textContent='Wing classification — assets/images/flapping-wing/wing-classification.jpg';">
       </div>
       <div class="media-caption">
-        <strong>Wing selection</strong>
-        Five avian profiles compared — elliptical (flycatcher) chosen for minimum induced drag at the root.
+        <strong>Wing selection</strong> Elliptical (flycatcher), for minimum induced drag at the root.
       </div>
     </div>
 
@@ -88,52 +136,40 @@
       </div>
       <div class="media-caption">
         <strong>CAD assembly</strong>
-        Solid Edge model — bird skeleton base, gear bases, brackets, gears, ball joints, and wing links.
       </div>
     </div>
   </div>
+  </div>
+  </details>
 
-  <!-- ============================== GEARBOX ============================== -->
-  <h2 class="section-h2">The gearbox</h2>
-  <p>
-    Three-stage reduction (pinion → intermediate → output) designed in Solid Edge's gear module.
-    Torque multiplication to drive the wing linkage against aerodynamic damping, while keeping the
-    motor in its efficient RPM band.
-  </p>
+  <details class="more">
+  <summary><span class="t">Gearbox and structure</span><span class="s">1:14 reduction and joint loads</span></summary>
+  <div class="more-body">
+  <p>Three-stage reduction (pinion → intermediate → output) that keeps the motor in its efficient RPM band.</p>
 
   <div class="media-full">
     <div class="media-box">
       <img src="assets/images/flapping-wing/gearbox.jpg" alt="Final gear arrangement — 1:14 reduction"
            onerror="this.style.display='none'; this.parentNode.textContent='Gearbox — assets/images/flapping-wing/gearbox.jpg';">
     </div>
-    <div class="media-caption">Final gear arrangement — 1:14 total reduction, base frame 3 mm × 45 mm, PLA.</div>
+    <div class="media-caption">1:14 total reduction, base frame 3 mm × 45 mm, PLA.</div>
   </div>
-
-  <!-- ============================== STRUCTURAL VALIDATION ============================== -->
-  <h2 class="section-h2">Structural validation</h2>
-  <p>
-    MSC Adams multibody dynamics predicted torque and force on every joint and bracket across a full
-    flapping stroke. Results drove material and geometry iteration before a single part was printed.
-    Peak ball-joint forces reached ±0.15 N. Topology optimization removed ~30% of mass from the output
-    gear while keeping stress below the PLA yield derated for FDM anisotropy.
-  </p>
+  <p>MSC Adams predicted the load on every joint before a part was printed; peak ball-joint forces reached ±0.15 N. Topology optimization removed ~30% of the output gear's mass within the derated PLA yield.</p>
 
   <div class="media-full">
     <div class="media-box">
       <img src="assets/images/flapping-wing/adams.jpg" alt="ADAMS multibody simulation"
            onerror="this.style.display='none'; this.parentNode.textContent='ADAMS model — assets/images/flapping-wing/adams.jpg';">
     </div>
-    <div class="media-caption">ADAMS multibody model — force and torque extraction at every joint through the flap cycle.</div>
+    <div class="media-caption">ADAMS multibody model.</div>
   </div>
+  </div>
+  </details>
 
-  <!-- ============================== AERODYNAMICS ============================== -->
-  <h2 class="section-h2">Aerodynamics</h2>
-  <p>
-    Two independent methods cross-validated each other. The Vortex Lattice Method gave a first-pass
-    estimate across the flapping cycle, ANSYS 2D CFD provided ground-truth lift and drag coefficients
-    at representative wing cross-sections. Where VLM converged, the two agreed — which gave confidence
-    to trust CFD alone at high flapping rates.
-  </p>
+  <details class="more">
+  <summary><span class="t">Aerodynamics</span><span class="s">two methods compared</span></summary>
+  <div class="more-body">
+  <p>The Vortex Lattice Method for a first estimate, and ANSYS 2D CFD for lift and drag coefficients. Where VLM converged, the two agreed.</p>
 
   <div class="media-grid">
     <div class="media-item">
@@ -142,8 +178,7 @@
              onerror="this.style.display='none'; this.parentNode.textContent='ANSYS CFD — assets/images/flapping-wing/ansys-cfd.jpg';">
       </div>
       <div class="media-caption">
-        <strong>ANSYS 2D CFD</strong>
-        Parameterized by chord length, angle of attack, and relative velocity — sampled at multiple spanwise sections.
+        <strong>ANSYS 2D CFD</strong> By chord length, angle of attack and relative velocity.
       </div>
     </div>
 
@@ -153,20 +188,17 @@
              onerror="this.style.display='none'; this.parentNode.textContent='VLM results — assets/images/flapping-wing/vlm-plot.jpg';">
       </div>
       <div class="media-caption">
-        <strong>VLM force curves</strong>
-        Lift, drag, and thrust across the flapping cycle. Diverged above 4 Hz — see the post-mortem.
+        <strong>VLM force curves</strong> Lift, drag and thrust. Diverged above 4 Hz.
       </div>
     </div>
   </div>
+  </div>
+  </details>
 
-  <!-- ============================== SIMULATOR ============================== -->
-  <h2 class="section-h2">The simulator</h2>
-  <p>
-    Instead of MATLAB/Simulink, the aerodynamic model was built directly in <strong>ROS + Gazebo</strong> —
-    the same middleware ecosystem as modern UAV stacks. Four custom plugins apply forces to the
-    flapping model at each simulation step, driven by real coefficients computed offline in
-    ANSYS and VLM.
-  </p>
+  <details class="more">
+  <summary><span class="t">The simulator</span><span class="s">four custom Gazebo plugins</span></summary>
+  <div class="more-body">
+  <p>Built directly in <strong>ROS + Gazebo</strong>: four custom plugins apply forces at each step, using ANSYS and VLM coefficients.</p>
 
   <div class="media-full">
     <div class="media-box">
@@ -174,8 +206,7 @@
            onerror="this.style.display='none'; this.parentNode.textContent='Gazebo simulation — assets/images/flapping-wing/gazebo.jpg';">
     </div>
     <div class="media-caption">
-      Custom Python GUI drove the simulation live — throttle, pitch, and roll sliders with real-time
-      height, acceleration, velocity, and flapping frequency readout.
+      Custom Python GUI driving the simulation live.
     </div>
   </div>
 
@@ -184,118 +215,23 @@
 pitching_controller_plugin     <span class="cm">// Tail pitch → pitching moment</span>
 rolling_controller_plugin      <span class="cm">// Asymmetric flapping → roll moment</span>
 lift_drag_plugin               <span class="cm">// Aerodynamic forces per flap phase</span></pre>
-
-  <p>
-    The core insight exploited: <strong>membrane-wing aeroelasticity produces net positive average lift
-    per flap cycle</strong>, unlike a rigid wing which can produce zero net lift at certain frequencies.
-    This was confirmed on the physical test bench — the flexible wing outperformed the rigid variant.
-  </p>
-
-  <p>
-    <strong>Update, Dec 2026:</strong> the simulator has been rebuilt as v2, with blade-element aerodynamics,
-    motor-driven wings, real tail control and a ROS 2 + Gazebo Harmonic port.
-    <a href="ornithopter-sim-v2.html">→ Flapping-Wing Robot Simulation v2</a>
-  </p>
-
-  <!-- ============================== PROTOTYPE ============================== -->
-  <h2 class="section-h2">The prototype</h2>
-  <p>
-    Fabricated in stages: skeleton and gearbox first, then refined brackets and a replacement for the
-    original ball joints after the first version failed under cyclic flapping loads. A servo-actuated
-    tail manages yaw and pitch through asymmetric rotations.
-  </p>
-
-  <div class="media-full">
-    <div class="media-box">
-      <img src="assets/images/flapping-wing/prototype.jpg" alt="Assembled flapping-wing prototype"
-           onerror="this.style.display='none'; this.parentNode.textContent='Prototype — assets/images/flapping-wing/prototype.jpg';">
-    </div>
-    <div class="media-caption">Final assembly — BLDC motor, ESC, 7.4 V battery, receiver, and tail servo.</div>
   </div>
+  </details>
 
-  <!-- ============================== TEST BENCH ============================== -->
-  <h2 class="section-h2">Test bench</h2>
-  <p>
-    Three load cells (10 kg range) with Arduino-based data acquisition measured vertical and horizontal
-    force at takeoff. The bench was the ground truth — where numerical prediction and physical
-    measurement disagreed, physical measurement won.
-  </p>
-
-  <div class="media-grid">
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/flapping-wing/test-bench.jpg" alt="Load-cell test bench"
-             onerror="this.style.display='none'; this.parentNode.textContent='Test bench — assets/images/flapping-wing/test-bench.jpg';">
-      </div>
-      <div class="media-caption">
-        <strong>Force test bench</strong>
-        Three load cells measure lift and drag at takeoff. Data logged through an Arduino to a live Python GUI.
-      </div>
-    </div>
-
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/flapping-wing/transmitter.jpg" alt="Custom ESP32 transmitter and receiver"
-             onerror="this.style.display='none'; this.parentNode.textContent='Transmitter/receiver — assets/images/flapping-wing/transmitter.jpg';">
-      </div>
-      <div class="media-caption">
-        <strong>Custom radio link</strong>
-        ESP32 + nRF24L01 transmitter/receiver — designed for future IMU-based semi-autonomous modes.
-      </div>
+  <details class="more">
+  <summary><span class="t">Specifications</span><span class="s"></span></summary>
+  <div class="more-body">
+  <div class="project-specs">
+      <span class="spec"><span class="k">wingspan:</span><span class="v">110 cm</span></span>
+      <span class="spec"><span class="k">weight:</span><span class="v">4.3 N</span></span>
+      <span class="spec"><span class="k">gearbox:</span><span class="v">1:14 (3-stage)</span></span>
+      <span class="spec"><span class="k">motor:</span><span class="v">1000 kV @ 7.4 V</span></span>
+      <span class="spec"><span class="k">flap freq:</span><span class="v">6 Hz</span></span>
+      <span class="spec"><span class="k">sim:</span><span class="v">ROS + Gazebo</span></span>
     </div>
   </div>
+  </details>
 
-  <!-- ============================== POST-MORTEM ============================== -->
-  <h2 class="section-h2">The hard part</h2>
-  <p>
-    Every failure here was a mismatch between the assumptions of a tool and the physics of the real
-    system. The fix was never to force the tool to work — it was to recognize the mismatch and switch
-    approaches.
-  </p>
-
-  <div class="failure-block">
-    <h4>FAILURE · VLM CONVERGENCE AT HIGH FLAP FREQUENCIES</h4>
-    <p>
-      The Vortex Lattice Method worked cleanly at 2 Hz, degraded at 4 Hz, and produced divergent results
-      at <strong>6 Hz</strong> — the exact frequency the design needed to hit. Root cause: strongly
-      unsteady wake dynamics that the steady-state VLM formulation assumes away.
-    </p>
-    <p>
-      <strong>Fix:</strong> Hybrid approach — retained VLM for the low-frequency envelope, switched to
-      ANSYS 2D CFD at representative cross-sections for the high-frequency regime. Where the two
-      overlapped, they agreed.
-    </p>
-  </div>
-
-  <div class="failure-block">
-    <h4>FAILURE · 3D-PRINTED STRUCTURAL FATIGUE</h4>
-    <p>
-      FDM-printed PLA has anisotropic strength: strong in the print plane, weak at layer boundaries.
-      Early brackets and coupler links failed under cyclic flapping loads — not from peak stress, but
-      from fatigue along layer lines.
-    </p>
-    <p>
-      <strong>Fix:</strong> Three-pronged — increased wall thickness at high-stress corners, changed
-      print orientation so layer lines ran perpendicular to load direction, and redesigned the ball
-      joints into a through-bolt geometry that eliminated the failure location.
-    </p>
-  </div>
-
-  <div class="failure-block">
-    <h4>FAILURE · AUTO-FLIGHT CONTROL DESCOPED</h4>
-    <p>
-      The original plan included IMU-based semi-autonomous flight with switchable manual/auto modes over
-      the ESP32 + nRF24L01 link. Integrating attitude estimation into a reliable radio link within the
-      project timeline proved infeasible.
-    </p>
-    <p>
-      <strong>Decision:</strong> Descoped autonomy to keep the prototype flying under manual control.
-      A working manual prototype is worth more than a broken autonomous one — but it left a clear
-      direction for future work.
-    </p>
-  </div>
-
-  <!-- ============================== CTA ============================== -->
   <div class="project-cta">
     <a href="https://github.com/CK20000/Gazebo-simulation-of-a-flapping-wing-robot" target="_blank">→ Full source on GitHub</a>
     <a href="h743-flight-controller.html">next project · Flight Controller →</a>
@@ -304,7 +240,7 @@ lift_drag_plugin               <span class="cm">// Aerodynamic forces per flap p
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

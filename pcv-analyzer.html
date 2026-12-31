@@ -24,7 +24,6 @@
 
 <main class="project-page pcv-analyzer-page">
 
-  <!-- ============================== HERO VIDEO ============================== -->
   <div class="hero-image">
     <video autoplay muted loop playsinline width="1280" height="960"
            poster="assets/images/pcv-analyzer/demo-poster.jpg?v=2"
@@ -32,103 +31,100 @@
       <source src="assets/videos/pcv-analyzer/demo.mp4" type="video/mp4">
     </video>
   </div>
-  <div class="hero-caption">Final-year research instrument — lidless passively-retaining centrifuge, on-board camera, and automated HCT readout in one system.</div>
+  <div class="hero-caption">Lidless centrifuge, on-board camera and automated HCT readout in one instrument.</div>
 
-  <!-- ============================== TITLE ============================== -->
   <div class="project-title-block">
     <h1>Vision-Based PCV Analyzer</h1>
     <div class="meta">Jan 2024 – Jul 2025 · University of Moratuwa · Final Year Research · <strong>Best Paper MERCon 2026</strong></div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">role:</span><span class="v">Project Lead · Design &amp; Manufacturing</span></span>
-      <span class="spec"><span class="k">MAE:</span><span class="v">1.535 pp</span></span>
-      <span class="spec"><span class="k">CLIA:</span><span class="v">78% within</span></span>
-      <span class="spec"><span class="k">speedup:</span><span class="v">45–47%</span></span>
-      <span class="spec"><span class="k">rotor:</span><span class="v">5000 RPM lidless</span></span>
-      <span class="spec"><span class="k">patent:</span><span class="v">NIPO 23851</span></span>
-    </div>
+    <p class="lead">A clinical instrument that replaces manual hematocrit reading with a lidless centrifuge and a camera. I led the team of three.</p>
   </div>
 
-  <!-- ============================== MY ROLE ============================== -->
-  <h2 class="section-h2">My role</h2>
-  <p>
-    Led the three-person team. Owned mechanical design end-to-end — every rotor iteration, motor mount,
-    vibration isolation stage, and the finished enclosure. Handled the <strong>hardware side of the
-    vision pipeline</strong>: camera mounting, lighting geometry, and rotor redesigns to eliminate
-    shadow and glare. Machine-learning training was handled by the teammate who owned the model.
-  </p>
+  <div class="stats">
+    <div class="stat"><span class="n">1.535 pp</span><span class="l">mean error on 50 samples, against 2.202 pp for manual reading</span></div>
+    <div class="stat"><span class="n">78%</span><span class="l">within CLIA tolerance, against 46% for manual reading</span></div>
+    <div class="stat"><span class="n">45–47%</span><span class="l">faster overall processing</span></div>
+    <div class="stat"><span class="n">3.2×</span><span class="l">lower RMS vibration at the rotor–motor interface</span></div>
+  </div>
 
-  <!-- ============================== WHAT IT DOES ============================== -->
-  <h2 class="section-h2">What it does</h2>
-  <p>
-    A clinical instrument that replaces manual microhematocrit reading with an automated imaging
-    pipeline. A lidless, passively-retaining rotor enables simultaneous multi-tube imaging; HCT is
-    computed from RBC-column detection before and after centrifugation.
-  </p>
+  <h2 class="section-h2">My role</h2>
+  <p>Led the three-person team. Owned the mechanical design end-to-end and the <strong>hardware side of the vision pipeline</strong>. A teammate handled the machine-learning training.</p>
+
+  <h2 class="section-h2">How it works</h2>
+  <div class="steps">
+    <div class="step"><span class="k">Spin</span>Centrifugal force holds each tube in a lidless rotor.</div>
+    <div class="step"><span class="k">See</span>A top-down camera images every tube.</div>
+    <div class="step"><span class="k">Segment</span>A U-Net finds the red cells and plasma.</div>
+    <div class="step"><span class="k">Report</span>The instrument gives the hematocrit of each tube.</div>
+  </div>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/pcv-analyzer/instrument.jpg" alt="Assembled PCV analyzer instrument"
+           onerror="this.style.display='none'; this.parentNode.textContent='Assembled instrument — assets/images/pcv-analyzer/instrument.jpg';">
+    </div>
+    <div class="media-caption">Final manufactured prototype.</div>
+  </div>
+
+  <h2 class="section-h2">Results</h2>
+  <p>Replaces manual microhematocrit reading with automated imaging. A lidless, passively-retaining rotor lets the camera see every tube; HCT is computed from RBC-column detection.</p>
   <p>
     Validated against a clinical hematocrit analyzer on 50 samples: <strong>1.535 pp</strong> MAE
     (vs 2.202 pp manual reading), <strong>78%</strong> within CLIA tolerance (vs 46% manual),
     <strong>45–47%</strong> faster overall processing.
   </p>
 
-  <!-- ============================== THE INSTRUMENT ============================== -->
-  <h2 class="section-h2">The instrument</h2>
-
-  <div class="media-full">
-    <div class="media-box">
-      <img src="assets/images/pcv-analyzer/instrument.jpg" alt="Assembled PCV analyzer instrument"
-           onerror="this.style.display='none'; this.parentNode.textContent='Assembled instrument — assets/images/pcv-analyzer/instrument.jpg';">
-    </div>
-    <div class="media-caption">Final manufactured prototype — lidless rotor, vibration-isolated drive stage, camera on the underside of the lid, touchscreen HMI.</div>
-  </div>
-
-  <!-- ============================== THE ROTOR ============================== -->
   <h2 class="section-h2">The rotor</h2>
-  <p>
-    My core design contribution. The lidless architecture removes the manual-lid obstruction that
-    blocks top-down imaging in conventional hematocrit centrifuges. Centrifugal force wedges each
-    capillary tube into a profiled retention ledge — no active clamping, no lid, and a clear optical
-    window above every tube. Iterated through multiple full CAD revisions.
-  </p>
+  <p>My core design contribution. Centrifugal force wedges each capillary tube into a retention ledge: no clamping, no lid, and a clear view of every tube.</p>
 
   <div class="media-full">
     <div class="media-box">
       <img src="assets/images/pcv-analyzer/rotor-cad.png" alt="Lidless passively-retaining centrifuge rotor"
            onerror="this.style.display='none'; this.parentNode.textContent='Rotor CAD — assets/images/pcv-analyzer/rotor-cad.png';">
     </div>
-    <div class="media-caption">24-tube lidless rotor — passive retention ledges, transition ramps, and clear optical windows sized for a top-down CMOS sensor at &gt; 50 mm working distance.</div>
+    <div class="media-caption">24-tube lidless rotor, for a top-down camera at &gt; 50 mm working distance.</div>
   </div>
 
+  <h2 class="section-h2">What failed</h2>
+  <div class="failure-block">
+    <h4>FAILURE · SHADOWS AND GLARE KILLED CLASSICAL SEGMENTATION</h4>
+    <p>Blue background scored highest on color-theory metrics but <em>worst</em> on real segmentation: plasma is too transparent against blue.</p>
+    <p><strong>Fix:</strong> Supported the tube only above the clay plug, and switched to a white background with top-only light.</p>
+  </div>
 
-  <!-- ============================== VIBRATION ISOLATION ============================== -->
-  <h2 class="section-h2">Vibration isolation</h2>
-  <p>
-    Four rubber/foam isolation stacks, sized against a Monte Carlo worst-case unbalance force.
-    Delivered <strong>3.2× RMS reduction</strong> and <strong>10× cumulative-energy reduction</strong>
-    at the rotor–motor interface. Design basis force peaks at partial loading (~12 tubes) — a
-    non-obvious result of mass self-averaging.
-  </p>
+  <div class="failure-block">
+    <h4>FAILURE · COUPLING-INDUCED MISALIGNMENT</h4>
+    <p>Base reaction force grew exponentially above 12,000 RPM, caused by a misaligned motor–rotor coupling.</p>
+    <p><strong>Fix:</strong> A chuck-based mount press-fitted on the motor shaft, iterated three times into a single piece.</p>
+  </div>
+
+  <div class="failure-block">
+    <h4>FAILURE · COLD-START VIBRATION EXCEEDED DESIGN SPEC</h4>
+    <p>The first prototype vibrated heavily, and its nut-based mounting loosened within minutes.</p>
+    <p><strong>Fix:</strong> Cast-iron mass damper, chuck-based mounting, and a four-stack isolator sized by genetic algorithm. Final displacement reduction: 17.6% peak, 23.75% average, 44.87% vibration energy.</p>
+  </div>
+
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">Vibration isolation</span><span class="s">four-stack isolator</span></summary>
+  <div class="more-body">
+  <p>Four rubber/foam isolation stacks, sized against a Monte Carlo worst-case unbalance force. <strong>3.2× RMS reduction</strong> and <strong>10× cumulative-energy reduction</strong> at the rotor–motor interface. Design force peaks at partial loading (~12 tubes).</p>
 
   <div class="media-full">
     <div class="media-box">
       <img src="assets/images/pcv-analyzer/vibration-isolation.png" alt="Vibration isolation assembly"
            onerror="this.style.display='none'; this.parentNode.textContent='Isolation assembly — assets/images/pcv-analyzer/vibration-isolation.png';">
     </div>
-    <div class="media-caption">Four-stack isolator under the motor mount, with the aluminium heat sink on the motor housing.</div>
+    <div class="media-caption">Four-stack isolator under the motor mount.</div>
   </div>
+  </div>
+  </details>
 
-  <!-- ============================== VISION HARDWARE ============================== -->
-  <h2 class="section-h2">Vision hardware integration</h2>
-  <p>
-    My contribution to the vision pipeline was the <strong>optical and mechanical side</strong> —
-    background colour selection, lighting geometry, camera mounting, and iterative rotor redesigns
-    to eliminate glare and shadow. The model itself (U-Net with ResNet-18 encoder, 0.878 mIoU) was
-    trained by a teammate.
-  </p>
-  <p>
-    Final illumination choice came from a full factorial test: bottom diffusion light removed,
-    top background light retained. This combination produced the least shadowing in the
-    region of interest around each tube.
-  </p>
+  <details class="more">
+  <summary><span class="t">Vision hardware</span><span class="s">lighting, camera and segmentation</span></summary>
+  <div class="more-body">
+  <p>I did the <strong>optical and mechanical side</strong>: background, lighting, camera mounting and rotor redesigns against glare. The model (U-Net with ResNet-18 encoder, 0.878 mIoU) was trained by a teammate.</p>
+  <p>A full factorial test chose top background light only, which gave the least shadowing.</p>
 
   <div class="media-grid">
 
@@ -139,7 +135,6 @@
       </div>
       <div class="media-caption">
         <strong>Captured frame</strong>
-        Raw top-down image of the rotor after centrifugation.
       </div>
     </div>
 
@@ -149,8 +144,7 @@
              onerror="this.style.display='none'; this.parentNode.textContent='Ground truth — assets/images/pcv-analyzer/seg-ground-truth.png';">
       </div>
       <div class="media-caption">
-        <strong>Ground truth</strong>
-        Hand-annotated RBC and plasma regions across all tubes.
+        <strong>Ground truth</strong> Hand-annotated RBC and plasma regions.
       </div>
     </div>
 
@@ -160,8 +154,7 @@
              onerror="this.style.display='none'; this.parentNode.textContent='Predicted — assets/images/pcv-analyzer/seg-predicted.png';">
       </div>
       <div class="media-caption">
-        <strong>Prediction</strong>
-        U-Net output at mIoU 0.878 — boundary alignment is what drives the final HCT accuracy.
+        <strong>Prediction</strong> U-Net output at mIoU 0.878.
       </div>
     </div>
 
@@ -172,55 +165,25 @@
       <img src="assets/images/pcv-analyzer/hct-output.png" alt="HCT values computed per tube"
            onerror="this.style.display='none'; this.parentNode.textContent='HCT output — assets/images/pcv-analyzer/hct-output.png';">
     </div>
-    <div class="media-caption">Per-tube HCT after component pairing and OCR-based tube ID matching.</div>
+    <div class="media-caption">Per-tube HCT with OCR-based tube ID.</div>
   </div>
-
-  <!-- ============================== POST-MORTEM ============================== -->
-  <h2 class="section-h2">The hard part</h2>
-
-  <div class="failure-block">
-    <h4>FAILURE · SHADOWS AND GLARE KILLED CLASSICAL SEGMENTATION</h4>
-    <p>
-      Blue background scored highest on color-theory metrics but <em>worst</em> on real segmentation —
-      plasma is too transparent against blue, and once tubes were inserted into the rotor, glare from
-      the reflective walls degraded everything further.
-    </p>
-    <p>
-      <strong>Fix:</strong> Redesigned the rotor so the tube is supported only above the clay plug,
-      removing the shadow source from the region of interest. Switched to a white background with
-      top-only illumination after a full lighting combination test.
-    </p>
   </div>
+  </details>
 
-  <div class="failure-block">
-    <h4>FAILURE · COUPLING-INDUCED MISALIGNMENT</h4>
-    <p>
-      Rigid-dynamic analysis showed base reaction force growing exponentially above 12,000 RPM.
-      Root cause: a coupling between motor and rotor shaft that introduced RPM-dependent misalignment.
-    </p>
-    <p>
-      <strong>Fix:</strong> Removed the coupling. Redesigned into a chuck-based mount press-fitted
-      directly on the motor shaft — iterated three times until a single-piece geometry eliminated
-      tool-free disassembly risk and thermal build-up. An outrunner alternative was evaluated and
-      rejected on thermal grounds.
-    </p>
+  <details class="more">
+  <summary><span class="t">Specifications and patent</span><span class="s"></span></summary>
+  <div class="more-body">
+  <div class="project-specs">
+      <span class="spec"><span class="k">role:</span><span class="v">Project Lead · Design &amp; Manufacturing</span></span>
+      <span class="spec"><span class="k">MAE:</span><span class="v">1.535 pp</span></span>
+      <span class="spec"><span class="k">CLIA:</span><span class="v">78% within</span></span>
+      <span class="spec"><span class="k">speedup:</span><span class="v">45–47%</span></span>
+      <span class="spec"><span class="k">rotor:</span><span class="v">5000 RPM lidless</span></span>
+      <span class="spec"><span class="k">patent:</span><span class="v">NIPO 23851</span></span>
+    </div>
   </div>
+  </details>
 
-  <div class="failure-block">
-    <h4>FAILURE · COLD-START VIBRATION EXCEEDED DESIGN SPEC</h4>
-    <p>
-      The first prototype vibrated heavily — motor and rotor both contributed. The nut-based mounting
-      loosened under cyclic load within minutes of operation.
-    </p>
-    <p>
-      <strong>Fix:</strong> Replaced the mounting strategy entirely. Cast-iron mass damper under the
-      motor, chuck-based rotor mounting, and a four-stack rubber/foam isolator sized through genetic
-      algorithm optimisation of stiffness and damping. Final displacement reduction: 17.6% peak,
-      23.75% average, 44.87% vibration energy.
-    </p>
-  </div>
-
-  <!-- ============================== CTA ============================== -->
   <div class="project-cta">
     <a href="cv.pdf" target="_blank">→ Full paper on request</a>
     <a href="index.html">← all projects</a>
@@ -229,7 +192,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

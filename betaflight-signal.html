@@ -34,46 +34,35 @@
   <div class="project-title-block">
     <h1>Digital Signal Processing Platform</h1>
     <div class="meta">STM32G431 · 1 kHz DSP · Filter pipeline evaluation testbed</div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">mcu:</span><span class="v">STM32G431</span></span>
-      <span class="spec"><span class="k">rate:</span><span class="v">1 kHz</span></span>
-      <span class="spec"><span class="k">payload:</span><span class="v">44-byte binary</span></span>
-      <span class="spec"><span class="k">cordic:</span><span class="v">hardware</span></span>
-      <span class="spec"><span class="k">gui:</span><span class="v">PySide6</span></span>
-    </div>
+    <p class="lead">Runs the full Betaflight filter chain (PT1, cascaded PT2, biquad Butterworth low-pass and dynamic biquad notch) on an MPU6050 IMU mounted on a single-axis motor arm.</p>
   </div>
 
-  <h2 class="section-h2">What it is</h2>
-  <p>
-    A hardware testbed for evaluating digital signal processing pipelines on real
-    flight-controller silicon. Runs the full Betaflight filter chain — PT1, PT2 cascaded, biquad
-    Butterworth low-pass, and dynamic biquad notch — on an MPU6050 IMU mounted on a single-axis
-    motor arm.
-  </p>
+  <div class="stats">
+    <div class="stat"><span class="n">1 kHz</span><span class="l">signal processing on an STM32G431</span></div>
+    <div class="stat"><span class="n">91/114 Hz</span><span class="l">resonance peaks found by the live FFT</span></div>
+    <div class="stat"><span class="n">1.27 ms</span><span class="l">group delay, read out live</span></div>
+    <div class="stat"><span class="n">44 bytes</span><span class="l">per telemetry packet, to a PySide6 window</span></div>
+  </div>
 
   <h2 class="section-h2">Key features</h2>
   <ul>
-    <li><strong>Hardware CORDIC acceleration</strong> — hardware trigonometry for biquad coefficient synthesis</li>
-    <li><strong>Live FFT resonance analysis</strong> — dominant vibration frequencies detected and displayed per axis</li>
-    <li><strong>Configurable filter chain</strong> — gyro low-pass stages, dynamic notch parameters, and manual override, all adjustable at runtime</li>
-    <li><strong>Real-time group delay readout</strong> — filter-induced phase lag visible in the interface</li>
-    <li><strong>44-byte packed binary telemetry</strong> — magic-word locked at 1 kHz over USB CDC</li>
-    <li><strong>Attitude estimation</strong> — complementary filter fusion of gyro + accelerometer</li>
+    <li><strong>Hardware CORDIC acceleration</strong> for biquad coefficients</li>
+    <li><strong>Live FFT resonance analysis</strong> per axis</li>
+    <li><strong>Configurable filter chain</strong>, adjustable at runtime</li>
+    <li><strong>Real-time group delay readout</strong></li>
+    <li><strong>44-byte packed binary telemetry</strong> at 1 kHz over USB CDC</li>
+    <li><strong>Attitude estimation</strong> by complementary filter</li>
   </ul>
 
   <h2 class="section-h2">Live interface</h2>
-  <p>
-    The PySide6 dashboard drives the entire testbed from a single window — filter configuration on
-    the left, live gyro and FFT traces on the right, and real-time readouts of resonance peaks and
-    group delay. Every parameter updates at 4 Hz while the board streams telemetry at 1 kHz.
-  </p>
+  <p>One PySide6 window. Parameters update at 4 Hz while the board streams telemetry at 1 kHz.</p>
 
     <div class="media-full media-wide">
     <div class="media-box">
       <img src="assets/images/hardware/dsp-platform-ui.jpg" alt="DSP platform live control interface"
            onerror="this.style.display='none'; this.parentNode.textContent='DSP UI — assets/images/hardware/dsp-platform-ui.jpg';">
     </div>
-    <div class="media-caption">Live control interface — filter configuration, real-time gyro, FFT resonance peaks at 91/114 Hz, and 1.27 ms group delay readout.</div>
+    <div class="media-caption">FFT resonance peaks at 91/114 Hz and a 1.27 ms group delay readout.</div>
   </div>
 
   <div class="project-cta">
@@ -84,7 +73,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

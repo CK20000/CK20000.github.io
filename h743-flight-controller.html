@@ -25,65 +25,27 @@
 
 <main class="project-page">
 
-  <!-- ============================== HERO — FLIGHT CONTROLLER ============================== -->
   <div class="hero-image">
     <img src="assets/images/h743-fc/fc.jpg" alt="Assembled H743 flight controller carrier board"
          onerror="this.style.display='none'; this.parentNode.textContent='Flight controller — assets/images/h743-fc/fc.jpg';">
   </div>
-  <div class="hero-caption">Custom 4-layer carrier board with the DevEBox H743VIT6 mounted — pin-labeled for a full Betaflight target.</div>
+  <div class="hero-caption">4-layer carrier board with the DevEBox H743VIT6 mounted.</div>
 
-  <!-- ============================== TITLE ============================== -->
   <div class="project-title-block">
     <h1>Betaflight Flight Controller — Bare-Metal Port</h1>
     <div class="meta">Jan – Sep 2026 · Industrial H743 Devboard · Independent Research · <a href="https://github.com/CK20000/STM32h743-devboard-betaflight" target="_blank">GitHub ↗</a></div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">mcu:</span><span class="v">STM32H743VIT6</span></span>
-      <span class="spec"><span class="k">clock:</span><span class="v">480 MHz Cortex-M7</span></span>
-      <span class="spec"><span class="k">pcb:</span><span class="v">4-layer carrier</span></span>
-      <span class="spec"><span class="k">imu:</span><span class="v">Dual BMI160</span></span>
-      <span class="spec"><span class="k">motors:</span><span class="v">8 outputs</span></span>
-      <span class="spec"><span class="k">servos:</span><span class="v">4 outputs</span></span>
-      <span class="spec"><span class="k">flights:</span><span class="v">500+</span></span>
-    </div>
+    <p class="lead">Standard Betaflight running on a generic industrial STM32H743 board, on my own 4-layer carrier.</p>
   </div>
 
-  <!-- ============================== WHAT IT DOES ============================== -->
-  <h2 class="section-h2">What it does</h2>
-  <p>
-    Custom Betaflight target files and a 4-layer carrier board that run standard Betaflight firmware
-    on a generic industrial STM32H743VIT6 devboard. Unlike commercial flight controllers with fixed layouts,
-    a bare industrial devboard gives access to every peripheral of the MCU, at lower cost.
-  </p>
-  <p>
-    The repository is written as a porting guide: porting rules, timer remapping for
-    multi-rotor and actuator configurations, and fixes for <strong>three board-specific bugs</strong>
-    that block boot or peripheral start-up on this H743 variant. Each bug documented with the exact register, symptom,
-    and fix.
-  </p>
-
-  <!-- ============================== TEST PLATFORM — DRONE ============================== -->
-  <h2 class="section-h2">The test platform</h2>
-  <p>
-    Validated on a full quadcopter frame with 8 motor + 4 servo actuator matrix, dual IMU for redundant
-    attitude estimation, SDIO blackbox logging, and QSPI external flash. The carrier board breaks out
-    every peripheral the H743 has to offer — dual SPI IMUs with dedicated EXTI interrupt lines, I2C
-    barometer, and timer-remapped outputs for the pins that can't live on their Betaflight defaults.
-  </p>
-
-  <div class="media-full">
-    <div class="media-box">
-      <img src="assets/images/h743-fc/drone.jpg" alt="Test drone with H743 flight controller"
-           onerror="this.style.display='none'; this.parentNode.textContent='Test drone — assets/images/h743-fc/drone.jpg';">
-    </div>
-    <div class="media-caption">Test platform — the carrier board installed and flying in the frame.</div>
+  <div class="stats">
+    <div class="stat"><span class="n">500+</span><span class="l">flights to date</span></div>
+    <div class="stat"><span class="n">3</span><span class="l">board-specific bugs found, fixed and documented</span></div>
+    <div class="stat"><span class="n">480 MHz</span><span class="l">system clock from an unsupported 25 MHz crystal</span></div>
+    <div class="stat"><span class="n">8 + 4</span><span class="l">motor and servo outputs</span></div>
   </div>
 
-  <!-- ============================== FLIGHT TEST VIDEO ============================== -->
   <h2 class="section-h2">The proof</h2>
-  <p>
-    It flies: more than 500 flights to date. Betaflight running on a generic industrial H743 devboard — no commercial flight
-    controller silicon anywhere in the loop.
-  </p>
+  <p>It flies: more than 500 flights to date.</p>
 
   <div class="media-full">
     <div class="media-box">
@@ -93,16 +55,47 @@
         <source src="assets/videos/h743-fc/drone-flight.mp4" type="video/mp4">
       </video>
     </div>
-    <div class="media-caption">Flight test — first stable hover on the H743 bare-metal port.</div>
+    <div class="media-caption">First stable hover on the H743 port.</div>
   </div>
 
-  <!-- ============================== HARDWARE ============================== -->
+  <h2 class="section-h2">The test platform</h2>
+  <p>8 motor + 4 servo outputs, dual SPI IMUs, I2C barometer, SDIO blackbox logging and QSPI external flash.</p>
+
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/h743-fc/drone.jpg" alt="Test drone with H743 flight controller"
+           onerror="this.style.display='none'; this.parentNode.textContent='Test drone — assets/images/h743-fc/drone.jpg';">
+    </div>
+    <div class="media-caption">The carrier board in the frame.</div>
+  </div>
+
+  <h2 class="section-h2">What failed</h2>
+  <p>Betaflight's H7 code expects 8 MHz or 24 MHz crystals; the DevEBox uses a 25 MHz HSE. All three bugs must be fixed for the target to be usable.</p>
+
+  <div class="failure-block">
+    <h4>BUG 1 · 25 MHz HSE / PLL1 VCO OVERFLOW</h4>
+    <p>The default PLL multipliers pushed the internal VCO to <strong>3000 MHz</strong>, over the 960 MHz limit, causing an infinite reset loop inside <code>HandleStuckSysTick()</code>.</p>
+    <p><strong>Fix:</strong> Rewrote <code>pll1ConfigRevY</code> / <code>pll1ConfigRevV</code> to give a stable <strong>480 MHz SYSCLK</strong> from the 25 MHz crystal (M=5, N=192, P=2).</p>
+  </div>
+
+  <div class="failure-block">
+    <h4>BUG 2 · DEAD HSI48 BLOCKS USB ENUMERATION</h4>
+    <p>USB needs a 48 MHz clock from the HSI48 oscillator, but on this revision <code>RCC_CR_HSI48ON</code> writes are <strong>silently ignored</strong>.</p>
+    <p><strong>Fix:</strong> A 48 MHz USB clock from the HSE via PLL3 (M=5, N=48, Q=5), behind a <code>USE_USB_CLOCK_PLL3</code> macro.</p>
+  </div>
+
+  <div class="failure-block">
+    <h4>BUG 3 · DUAL BMI160 DMA COLLISION</h4>
+    <p>With two BMI160 gyroscopes on SPI1 and SPI2, the second regularly failed to lock its DMA channel:</p>
+    <ul>
+      <li><code>DMA1 Stream 0</code> was already claimed for <code>DSHOT_BITBANG_1</code>, starving <code>SPI1_TX</code>.</li>
+      <li>A global <code>BMI160InitDone</code> flag in <code>pios_bmi160.c</code> made Gyro 2 skip its configuration.</li>
+    </ul>
+    <p><strong>Fix:</strong> Hardcoded DMA streams in <code>config.h</code> and removed the shared state.</p>
+  </div>
+
   <h2 class="section-h2">The hardware</h2>
-  <p>
-    Two views of the 4-layer carrier board: the top layer breaks out every pin of the DevEBox
-    H743VIT6, the bottom layer carries the ground plane, decoupling routing, and the through-hole
-    alignment pattern for the devboard.
-  </p>
+  <p>The 4-layer carrier board for the DevEBox H743VIT6.</p>
 
   <div class="media-grid">
 
@@ -113,7 +106,6 @@
       </div>
       <div class="media-caption">
         <strong>Top layer</strong>
-        Pin-labeled breakout for the DevEBox devboard, sensor headers, motor/servo outputs.
       </div>
     </div>
 
@@ -124,79 +116,18 @@
       </div>
       <div class="media-caption">
         <strong>Bottom layer</strong>
-        Ground plane, decoupling routing, through-hole alignment pattern.
       </div>
     </div>
 
   </div>
 
-  <!-- ============================== POST-MORTEM ============================== -->
-  <h2 class="section-h2">The hard part</h2>
-  <p>
-    Betaflight's H7 codebase is optimized for 8 MHz or 24 MHz crystals on commercial FC hardware.
-    The DevEBox board uses a 25 MHz HSE, and its silicon behaves differently in three separate ways
-    that all block boot or peripheral initialization. Each failure looks unrelated; all three must
-    be fixed for the target to be usable.
-  </p>
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
 
-  <div class="failure-block">
-    <h4>BUG 1 · 25 MHz HSE / PLL1 VCO OVERFLOW</h4>
-    <p>
-      Applying the default STM32H7 PLL multipliers to a 25 MHz HSE pushed the internal VCO to
-      <strong>3000 MHz</strong> — exceeding the 960 MHz hardware limit. The PLL engine fails, which
-      triggers an infinite safety reset loop inside <code>HandleStuckSysTick()</code>. The board never
-      reaches the main loop.
-    </p>
-    <p>
-      <strong>Fix:</strong> Rewrote <code>pll1ConfigRevY</code> / <code>pll1ConfigRevV</code> to scale
-      the 25 MHz crystal safely to a stable <strong>480 MHz SYSCLK</strong> (M=5, N=192, P=2).
-    </p>
-  </div>
-
-  <div class="failure-block">
-    <h4>BUG 2 · DEAD HSI48 BLOCKS USB ENUMERATION</h4>
-    <p>
-      STM32 USB peripherals need a 48 MHz clock. Betaflight tries to enable the internal HSI48 oscillator
-      to generate it. On this specific H743 revision, <code>RCC_CR_HSI48ON</code> register writes are
-      <strong>silently ignored</strong> — the oscillator never starts, USB fails to enumerate, and the
-      virtual COM port is dead.
-    </p>
-    <p>
-      <strong>Fix:</strong> Bypassed the dead HSI48 entirely. Synthesized a 48 MHz USB clock from the
-      working 25 MHz HSE via the PLL3 engine (M=5, N=48, Q=5), gated behind a custom
-      <code>USE_USB_CLOCK_PLL3</code> macro.
-    </p>
-  </div>
-
-  <div class="failure-block">
-    <h4>BUG 3 · DUAL BMI160 DMA COLLISION</h4>
-    <p>
-      With two BMI160 gyroscopes on SPI1 and SPI2, the secondary gyro regularly failed to lock its DMA
-      channel. Two separate issues compounded:
-    </p>
-    <ul>
-      <li>
-        The H7 DMAMUX auto-allocator was already claiming <code>DMA1 Stream 0</code> for
-        <code>DSHOT_BITBANG_1</code>, starving <code>SPI1_TX</code> of a continuous stream — silent
-        fallback to CPU-polling mode.
-      </li>
-      <li>
-        The driver code (<code>pios_bmi160.c</code>) used a global <code>BMI160InitDone</code> boolean.
-        When Gyro 1 initialized, it set the flag; Gyro 2 skipped its configuration entirely on cold boot.
-      </li>
-    </ul>
-    <p>
-      <strong>Fix:</strong> Hardcoded explicit DMA stream offsets in <code>config.h</code> (bypassing
-      DMAMUX auto-allocation) and refactored the driver to remove shared global state, so each BMI160
-      instance configures independently.
-    </p>
-  </div>
-
-  <!-- ============================== FIRMWARE ============================== -->
-  <h2 class="section-h2">Firmware</h2>
-  <p>
-    The key fixes. Full source, build instructions, and flashing procedure are on GitHub.
-  </p>
+  <details class="more">
+  <summary><span class="t">Firmware</span><span class="s">the key fixes in code</span></summary>
+  <div class="more-body">
+  <p>Full source and build instructions are on GitHub.</p>
 
 <pre class="code">// pll1ConfigRevV — scale 25 MHz HSE to 480 MHz SYSCLK
 pllConfig_t pll1ConfigRevV = {
@@ -222,8 +153,26 @@ PLL3Q = 5    // 240 MHz / 5 = 48 MHz USB clock</pre>
 #define SPI1_RX_DMA_OPT  2  // → DMA1 Stream 1
 #define SPI2_TX_DMA_OPT  3  // → DMA1 Stream 2
 #define SPI2_RX_DMA_OPT  4  // → DMA1 Stream 3</pre>
+  </div>
+  </details>
 
-  <!-- ============================== CTA ============================== -->
+  <details class="more">
+  <summary><span class="t">What it does and specifications</span><span class="s"></span></summary>
+  <div class="more-body">
+  <p>Custom target files and a 4-layer carrier board that run standard Betaflight on a generic industrial STM32H743VIT6 devboard.</p>
+  <p>The repository is a porting guide, with fixes for <strong>three board-specific bugs</strong>, each documented with register, symptom and fix.</p>
+  <div class="project-specs">
+      <span class="spec"><span class="k">mcu:</span><span class="v">STM32H743VIT6</span></span>
+      <span class="spec"><span class="k">clock:</span><span class="v">480 MHz Cortex-M7</span></span>
+      <span class="spec"><span class="k">pcb:</span><span class="v">4-layer carrier</span></span>
+      <span class="spec"><span class="k">imu:</span><span class="v">Dual BMI160</span></span>
+      <span class="spec"><span class="k">motors:</span><span class="v">8 outputs</span></span>
+      <span class="spec"><span class="k">servos:</span><span class="v">4 outputs</span></span>
+      <span class="spec"><span class="k">flights:</span><span class="v">500+</span></span>
+    </div>
+  </div>
+  </details>
+
   <div class="project-cta">
     <a href="https://github.com/CK20000/STM32h743-devboard-betaflight" target="_blank">→ Full source on GitHub</a>
     <a href="foc-esc.html">next project · FOC ESC →</a>
@@ -232,7 +181,7 @@ PLL3Q = 5    // 240 MHz / 5 = 48 MHz USB clock</pre>
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

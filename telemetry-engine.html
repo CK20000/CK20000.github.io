@@ -28,38 +28,16 @@
   <div class="project-title-block">
     <h1>GX Telemetry Engine</h1>
     <div class="meta">2026 · Blackbox log analysis toolchain</div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">input:</span><span class="v">CSV blackbox logs</span></span>
-      <span class="spec"><span class="k">scale:</span><span class="v">500k+ samples</span></span>
-      <span class="spec"><span class="k">views:</span><span class="v">9 analysis modes</span></span>
-      <span class="spec"><span class="k">stack:</span><span class="v">Python · NumPy · Matplotlib</span></span>
-    </div>
+    <p class="lead">Loads FPV blackbox logs and shows nine analysis views in one interface.</p>
   </div>
 
-  <h2 class="section-h2">What it does</h2>
-  <p>
-    Post-flight analysis toolchain for FPV flight controller blackbox logs. Loads multi-hundred-thousand-
-    sample CSV logs, then renders any of nine different analysis views — from raw PID tracking to a
-    Kalman-fused 3D flight trajectory — in a single interface.
-  </p>
-
-  <h2 class="section-h2">Analysis modules</h2>
-  <ul>
-    <li><strong>PID setpoint vs gyro tracking</strong> — roll, pitch, yaw channels with configurable render limit</li>
-    <li><strong>FFT spectral analysis</strong> — pre-notch vs post-notch filter effectiveness across all axes</li>
-    <li><strong>Kalman-fused 3D trajectory</strong> — magnetometer + barometer + accelerometer fused path</li>
-    <li><strong>2D GPS coordinate path</strong> — UBlox M8 waypoint rendering</li>
-    <li><strong>Barometric altitude profile</strong> — absolute altitude over flight time</li>
-    <li><strong>3-axis velocity & displacement</strong> — earth-frame kinematics</li>
-    <li><strong>Battery kinetics</strong> — filtered voltage/current over the flight envelope</li>
-    <li><strong>RF link health</strong> — CRSF/ELRS packet integrity and signal strength</li>
-  </ul>
+  <div class="stats">
+    <div class="stat"><span class="n">500k+</span><span class="l">samples handled</span></div>
+    <div class="stat"><span class="n">9</span><span class="l">analysis views</span></div>
+    <div class="stat"><span class="n">Python</span><span class="l">NumPy and Matplotlib; reads CSV blackbox logs</span></div>
+  </div>
 
   <h2 class="section-h2">Sample output</h2>
-  <p>
-    Each module renders independently, so the same log can be inspected from multiple angles
-    without reprocessing.
-  </p>
 
   <div class="media-grid">
 
@@ -69,8 +47,7 @@
              onerror="this.style.display='none'; this.parentNode.textContent='Engine GUI — assets/images/gx/telemetry-engine.jpg';">
       </div>
       <div class="media-caption">
-        <strong>Interface</strong>
-        One window, nine toggleable analysis modules, single CSV load.
+        <strong>Interface</strong> Nine modules, single CSV load.
       </div>
     </div>
 
@@ -81,7 +58,6 @@
       </div>
       <div class="media-caption">
         <strong>PID tracking</strong>
-        Commanded setpoint vs filtered gyro across roll/pitch/yaw.
       </div>
     </div>
 
@@ -92,7 +68,6 @@
       </div>
       <div class="media-caption">
         <strong>Spectral density</strong>
-        Pre-notch vs post-notch — filter effectiveness across the band.
       </div>
     </div>
 
@@ -103,7 +78,6 @@
       </div>
       <div class="media-caption">
         <strong>3D trajectory</strong>
-        Sensor-fused path — magnetometer + barometer + accelerometer.
       </div>
     </div>
 
@@ -114,7 +88,6 @@
       </div>
       <div class="media-caption">
         <strong>GPS path</strong>
-        UBlox M8 2D trajectory — every waypoint logged and rendered.
       </div>
     </div>
 
@@ -125,7 +98,6 @@
       </div>
       <div class="media-caption">
         <strong>Altitude profile</strong>
-        Absolute barometric altitude over the full flight duration.
       </div>
     </div>
 
@@ -136,11 +108,29 @@
       </div>
       <div class="media-caption">
         <strong>Battery kinetics</strong>
-        Filtered voltage and current over the flight envelope.
       </div>
     </div>
 
   </div>
+
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">Analysis modules</span><span class="s">what each view shows</span></summary>
+  <div class="more-body">
+  <ul>
+    <li><strong>PID setpoint vs gyro tracking</strong>: roll, pitch, yaw</li>
+    <li><strong>FFT spectral analysis</strong>: before and after the notch filter</li>
+    <li><strong>Kalman-fused 3D trajectory</strong>: magnetometer, barometer, accelerometer</li>
+    <li><strong>2D GPS path</strong>: UBlox M8</li>
+    <li><strong>Barometric altitude profile</strong></li>
+    <li><strong>3-axis velocity &amp; displacement</strong>: earth frame</li>
+    <li><strong>Battery</strong>: filtered voltage and current</li>
+    <li><strong>RF link health</strong>: CRSF/ELRS packet integrity and signal strength</li>
+  </ul>
+  </div>
+  </details>
 
   <div class="project-cta">
     <a href="fpv-platforms.html">→ FPV Platforms</a>
@@ -150,7 +140,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

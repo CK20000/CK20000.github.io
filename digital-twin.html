@@ -25,49 +25,31 @@
 
 <main class="project-page">
 
-  <!-- ============================== HERO ============================== -->
   <div class="hero-image">
     <img src="assets/images/digital-twin/dashboard.png" alt="Unified PyQt6 dashboard — 7 viewers and control panel"
          onerror="this.style.display='none'; this.parentNode.textContent='Hero — unified dashboard screenshot';">
   </div>
-  <div class="hero-caption">All seven viewers, the live control panel and the pipeline console in one window, running in real time.</div>
+  <div class="hero-caption">All seven viewers, the control panel and the console, running in real time.</div>
 
-  <!-- ============================== TITLE ============================== -->
   <div class="project-title-block">
     <h1>KiCad PCB Digital Twin (Simulation Model)</h1>
     <div class="meta">Sep – Dec 2026 · Independent Research · <a href="https://github.com/CK20000/STM32-Digital-Twin-Project-Status-Architecture" target="_blank">GitHub ↗</a></div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">boards tested:</span><span class="v">13, any KiCad board</span></span>
-      <span class="spec"><span class="k">sim:</span><span class="v">ngspice + Renode</span></span>
-      <span class="spec"><span class="k">bus:</span><span class="v">ZeroMQ</span></span>
-      <span class="spec"><span class="k">ui:</span><span class="v">PyQt6 · 7 viewers</span></span>
-      <span class="spec"><span class="k">milestones:</span><span class="v">14</span></span>
-    </div>
+    <p class="lead">Turns a KiCad board file into a live simulation: real STM32 firmware drives a circuit solver, and currents, voltages and heat appear on the board.</p>
   </div>
 
-  <!-- ============================== WHAT IT DOES ============================== -->
-  <h2 class="section-h2">What it does</h2>
-  <p>
-    A real-time visualization framework that renders a KiCad PCB as a working system. On-screen quantities (per-net currents, voltages, thermal fields, LED states) trace from a real KiCad component through compiled STM32 firmware and ngspice, not from hardcoded demo values.
-  </p>
-  <p>
-    A Python control panel writes into Renode's memory bus like an external field signal: a slider change propagates through firmware → SPICE solver → heat diffusion, and every viewer on the dashboard updates live.
-  </p>
+  <div class="stats">
+    <div class="stat"><span class="n">13</span><span class="l">boards run with no code edits</span></div>
+    <div class="stat"><span class="n">143/143</span><span class="l">components classified on the first full run</span></div>
+    <div class="stat"><span class="n">113,032</span><span class="l">values from 284 firmware states identical to the baseline after the rewrite</span></div>
+    <div class="stat"><span class="n">7</span><span class="l">live viewers on one screen</span></div>
+  </div>
 
-  <!-- ============================== LIVE VIEWERS ============================== -->
-  <h2 class="section-h2">What it is, and what it is not</h2>
-  <p>
-    A simulation model built from a board's design files, datasheet-based part models and stated assumptions. It is not calibrated against measurements of a real board, so it is not a full digital twin and its numbers are predictions. The reports list every part it could not model and every value it had to assume.
-  </p>
+  <h2 class="section-h2">What it is</h2>
+  <p>A simulation model built from design files, datasheet-based part models and stated assumptions. It is not calibrated against a real board, so it is not a full digital twin and its numbers are predictions.</p>
 
-  <h2 class="section-h2">Live viewers</h2>
-  <p>
-    Each viewer renders one physical quantity on the real PCB geometry, and all of them subscribe to the same ZeroMQ stream and update in lockstep.
-  </p>
-
+  <h2 class="section-h2">See it running</h2>
   <div class="media-grid">
 
-    <!-- LED overlay — VIDEO -->
     <div class="media-item">
       <div class="media-box">
         <video autoplay muted loop playsinline
@@ -76,12 +58,10 @@
           <source src="assets/videos/digital-twin/led-overlay.mp4" type="video/mp4">
         </video>
       </div>
-      <div class="media-caption"><strong>01 · LED overlay</strong>
-        Animated LED states at the real PCB positions (D3–D9), driven directly by firmware GPIO bits.
+      <div class="media-caption"><strong>01 · LED overlay</strong> LEDs D3–D9, driven by firmware GPIO bits.
       </div>
     </div>
 
-    <!-- Current flow — VIDEO -->
     <div class="media-item">
       <div class="media-box">
         <video autoplay muted loop playsinline
@@ -90,45 +70,37 @@
           <source src="assets/videos/digital-twin/current-flow.mp4" type="video/mp4">
         </video>
       </div>
-      <div class="media-caption"><strong>02 · Current flow</strong>
-        Per-net currents (colorized traces, top layer), updating live as inputs are injected from the control panel.
+      <div class="media-caption"><strong>02 · Current flow</strong> Per-net currents, updating live.
       </div>
     </div>
 
-    <!-- Voltage map — IMAGE -->
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/digital-twin/voltage-map.png" alt="Per-net DC voltage viewer"
              onerror="this.style.display='none'; this.parentNode.textContent='Voltage map — assets/images/digital-twin/voltage-map.png';">
       </div>
-      <div class="media-caption"><strong>03 · Voltage map</strong>
-        Per-net DC node voltages (viridis, 0–12 V): every rail and node, resolved by the solver.
+      <div class="media-caption"><strong>03 · Voltage map</strong> Per-net DC voltages, 0–12 V.
       </div>
     </div>
 
-    <!-- Power dissipation — IMAGE -->
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/digital-twin/power-dissipation.png" alt="Per-component power dissipation heatmap"
              onerror="this.style.display='none'; this.parentNode.textContent='Power dissipation — assets/images/digital-twin/power-dissipation.png';">
       </div>
-      <div class="media-caption"><strong>04 · Power dissipation</strong>
-        Per-component wattage from ngspice element tables, with log and linear colormaps for wide dynamic range.
+      <div class="media-caption"><strong>04 · Power dissipation</strong> Per-component wattage from ngspice.
       </div>
     </div>
 
-    <!-- Trace resistance — IMAGE -->
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/digital-twin/trace-resistance.png" alt="Trace resistance viewer with hover inspection"
              onerror="this.style.display='none'; this.parentNode.textContent='Trace resistance — assets/images/digital-twin/trace-resistance.png';">
       </div>
-      <div class="media-caption"><strong>05 · Trace resistance</strong>
-        Per-trace copper resistance with hover inspection, computed from real geometry: R = ρ·L/(W·t), 1 oz copper.
+      <div class="media-caption"><strong>05 · Trace resistance</strong> From real geometry: R = ρ·L/(W·t), 1 oz copper.
       </div>
     </div>
 
-    <!-- Thermal field v2 — VIDEO -->
     <div class="media-item">
       <div class="media-box">
         <video autoplay muted loop playsinline
@@ -137,48 +109,89 @@
           <source src="assets/videos/digital-twin/thermal-field.mp4" type="video/mp4">
         </video>
       </div>
-      <div class="media-caption"><strong>06 · Thermal field v2</strong>
-        2D heat diffusion with two-layer copper, vias as vertical thermal bridges and FR4 substrate; sparse LU solver, 7 ms per packet.
+      <div class="media-caption"><strong>06 · Thermal field v2</strong> 2D heat diffusion with two-layer copper and vias, 7 ms per packet.
       </div>
     </div>
 
   </div>
 
-  <!-- ============================== POST-MORTEM ============================== -->
-  <h2 class="section-h2">Update: it now runs on any KiCad board</h2>
-  <p>
-    The first version worked only on the one board I had built. The latest takes any <code>.kicad_pcb</code>: <code>python twin.py board.kicad_pcb</code>, with an optional firmware <code>.elf</code>. Its own reader handles KiCad 8 and 9 board and schematic files (2, 4, 6 and 8 layers, zones, arcs, multi-sheet schematics), so neither pcbnew nor kicad-cli is needed. My original board is now just one profile.
-  </p>
+  <h2 class="section-h2">How it works</h2>
+  <div class="steps">
+    <div class="step"><span class="k">Read</span>Reads any KiCad board file, without KiCad itself.</div>
+    <div class="step"><span class="k">Model</span>Classifies every part and builds an ngspice netlist.</div>
+    <div class="step"><span class="k">Run</span>Runs the real firmware on a virtual MCU in Renode.</div>
+    <div class="step"><span class="k">Show</span>Draws currents, voltages and heat on the board, live.</div>
+  </div>
+
+  <h2 class="section-h2">My role</h2>
   <ul>
-    <li><strong>Part knowledge as data, not code:</strong> 42 part classes, 47 part-number entries, 21 SPICE models and 15 MCU families, all in YAML files. A reference prefix such as <code>R</code> or <code>U</code> is only a last hint: randomly renaming every reference on my original board gives the same classes.</li>
-    <li><strong>Discovery instead of hard-coded names:</strong> the twin finds ground, supplies, regulators, buck stages, MCUs, LEDs, dividers, USB lines and crystals from the netlist. My original board's ADC divider ratio is now computed from the resistors and matches the value I used to type in.</li>
-    <li><strong>Regression proof:</strong> against a pre-rewrite baseline, all 6,368 solver values over 16 input scenarios and 113,032 values from 284 recorded firmware states are identical, and all 19 viewer images match pixel for pixel.</li>
-    <li><strong>13 boards, no code edits:</strong> my original board, KiCad demo boards, public boards and synthetic boards. Every run exited with code 0 and wrote its profile, operating point, health report, viewer pictures and a list of the parts it could not model.</li>
-    <li><strong>It says what it does not know:</strong> a part with no model is listed with what the twin did instead, and a supply voltage the files do not state is reported as missing, not guessed.</li>
+    <li><strong>Me:</strong> the goals, the decisions and what counts as correct.</li>
+    <li><strong>AI agents</strong> did most of the coding from written task prompts.</li>
+    <li><strong>Acceptance limits</strong> were frozen first and results checked against them.</li>
   </ul>
 
-  <h3 class="section-h3">Results on 13 boards</h3>
-  <div class="table-wrap"><table class="data-table"><tr><th>board</th><th>run</th><th>parts: sim / simplified / not modelled / unknown</th><th>health: pass / warn / fail</th><th>verdict</th><th>rails solved</th></tr>
-<tr><td>automation</td><td>26 s</td><td>95 / 27 / 7 / 0</td><td>42 / 8 / 1</td><td class='note'>unhealthy</td><td>12v 12.00 V, 5v 4.97 V, 3v3-LDO1 3.28 V</td></tr>
-<tr><td>complex_hierarchy</td><td>6 s</td><td>56 / 5 / 0 / 1</td><td>14 / 1 / 0</td><td class='note'>degraded</td><td>/12Vext 12.00 V, VCC 5.00 V</td></tr>
-<tr><td>ecc83_tube_amp_k8</td><td>5 s</td><td>6 / 0 / 0 / 1</td><td>6 / 0 / 0</td><td class='note'>healthy</td><td>none found</td></tr>
-<tr><td>multichannel_mixer</td><td>8 s</td><td>87 / 5 / 16 / 0</td><td>11 / 0 / 0</td><td class='note'>healthy</td><td>+12V 12.00 V</td></tr>
-<tr><td>pic_programmer_k8</td><td>7 s</td><td>45 / 2 / 1 / 2</td><td>13 / 2 / 0</td><td class='note'>degraded</td><td>Net-(D1-A) 0.00 V, VCC 0.00 V</td></tr>
-<tr><td>royalblue54l_feather</td><td>10 s</td><td>34 / 2 / 7 / 1</td><td>19 / 2 / 0</td><td class='note'>degraded</td><td>VDD 0.00 V, VSYS 0.00 V, +BATT 0.00 V</td></tr>
-<tr><td>stickhub</td><td>8 s</td><td>51 / 0 / 19 / 9</td><td>11 / 2 / 0</td><td class='note'>degraded</td><td>VIN 0.00 V, +1V8 1.80 V, +5V 5.00 V</td></tr>
-<tr><td>synth_g4_6layer</td><td>20 s</td><td>13 / 2 / 0 / 0</td><td>17 / 1 / 0</td><td class='note'>degraded</td><td>+5V 5.00 V, +3V3 3.29 V</td></tr>
-<tr><td>synth_led_2layer</td><td>5 s</td><td>5 / 0 / 0 / 0</td><td>11 / 0 / 0</td><td class='note'>healthy</td><td>+9V 9.00 V</td></tr>
-<tr><td>synth_led_6layer</td><td>5 s</td><td>5 / 0 / 0 / 0</td><td>11 / 0 / 0</td><td class='note'>healthy</td><td>+9V 9.00 V</td></tr>
-<tr><td>synth_unknown_parts</td><td>4 s</td><td>0 / 0 / 0 / 4</td><td>2 / 1 / 0</td><td class='note'>degraded</td><td>none found</td></tr>
-<tr><td>tinytapeout_rp2040</td><td>30 s</td><td>99 / 12 / 8 / 1</td><td>22 / 0 / 0</td><td class='note'>healthy</td><td>VBUS 5.00 V, +3V3 3.29 V, +1V8 1.80 V</td></tr>
-<tr><td>video_4layer</td><td>41 s</td><td>142 / 2 / 10 / 21</td><td>14 / 2 / 0</td><td class='note'>degraded</td><td>+5V 5.00 V, +3.3V 3.30 V</td></tr>
-</table></div>
-  <p class="table-note">Part counts: fully simulated / simplified / not modelled / unknown. A board with no firmware and no supply found shows an empty rail list. Verdicts are the twin's own health summary.</p>
+  <h2 class="section-h2">Results</h2>
+  <ul>
+    <li><strong>13 boards, no code edits:</strong> every run exited with code 0.</li>
+    <li><strong>Regression proof:</strong> all 6,368 solver values over 16 input scenarios and 113,032 values from 284 firmware states match the pre-rewrite baseline, and all 19 viewer images match pixel for pixel.</li>
+    <li><strong>It says what it does not know:</strong> parts with no model and unstated supply voltages are listed, not guessed.</li>
+  </ul>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/digital-twin/esc-thermal.jpg" alt="Thermal field of the ESC board"
+           onerror="this.style.display='none'; this.parentNode.textContent='Thermal field of the ESC board — assets/images/digital-twin/esc-thermal.jpg';">
+    </div>
+    <div class="media-caption"><strong>Thermal field, ESC board</strong> 6 layers, 403.9 mW total. The hottest area, 38.6 °C, is at the left end of the board.
+    </div>
+  </div>
 
-  <h2 class="section-h2">The ESC board in the twin</h2>
-  <p>
-    My STM32G431 ESC board in the twin:
-  </p>
+  <h2 class="section-h2">What failed</h2>
+  <p><strong>Generalization</strong>, not simulation: making it work on any KiCad board.</p>
+  <div class="failure-block">
+    <h4>FAILURE · HARDCODED NET NAMES EVERYWHERE</h4>
+    <p>Rail names (<code>12v</code>, <code>3v3-LDO1</code>, <code>A_IN1</code>) were baked into the solver, so renaming one label broke the pipeline.</p>
+    <p><strong>Fix:</strong> a JSON <em>source metadata layer</em> mapping every SPICE branch to its KiCad net.</p>
+  </div>
+  <div class="failure-block">
+    <h4>FAILURE · 143 COMPONENTS, NO CLASSIFICATION</h4>
+    <p>SPICE needs a model for every component, and a lookup table broke on other boards.</p>
+    <p><strong>Fix:</strong> a heuristic classifier on library ID (<code>lib_id</code>) and value patterns. <strong>143/143 components resolved on the first full run.</strong></p>
+  </div>
+  <div class="failure-block">
+    <h4>FAILURE · COPPER WAS IDEAL</h4>
+    <p>Every trace had zero resistance, so the rails came out perfect.</p>
+    <p><strong>Fix:</strong> trace resistance computed from the copper geometry. The 5 V rail now drops 25.5 mV under load, plausible but not yet measured.</p>
+  </div>
+
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">All 13 boards</span><span class="s">parts, health and solved rails</span></summary>
+  <div class="more-body">
+  <div class="table-wrap"><table class="data-table stack"><tr><th>board</th><th>run</th><th>parts: sim / simplified / not modelled / unknown</th><th>health: pass / warn / fail</th><th>verdict</th><th>rails solved</th></tr>
+<tr><td>automation</td><td data-label="run">26&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">95 / 27 / 7 / 0</td><td data-label="health: pass / warn / fail">42&nbsp;/&nbsp;8&nbsp;/&nbsp;1</td><td data-label="verdict" class='note'>unhealthy</td><td data-label="rails solved">12v 12.00&nbsp;V, 5v 4.97&nbsp;V, 3v3-LDO1 3.28&nbsp;V</td></tr>
+<tr><td>complex_hierarchy</td><td data-label="run">6&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">56 / 5 / 0 / 1</td><td data-label="health: pass / warn / fail">14&nbsp;/&nbsp;1&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>degraded</td><td data-label="rails solved">/12Vext 12.00&nbsp;V, VCC 5.00&nbsp;V</td></tr>
+<tr><td>ecc83_tube_amp_k8</td><td data-label="run">5&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">6 / 0 / 0 / 1</td><td data-label="health: pass / warn / fail">6&nbsp;/&nbsp;0&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>healthy</td><td data-label="rails solved">none&nbsp;found</td></tr>
+<tr><td>multichannel_mixer</td><td data-label="run">8&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">87 / 5 / 16 / 0</td><td data-label="health: pass / warn / fail">11&nbsp;/&nbsp;0&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>healthy</td><td data-label="rails solved">+12V 12.00&nbsp;V</td></tr>
+<tr><td>pic_programmer_k8</td><td data-label="run">7&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">45 / 2 / 1 / 2</td><td data-label="health: pass / warn / fail">13&nbsp;/&nbsp;2&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>degraded</td><td data-label="rails solved">Net-(D1-A) 0.00&nbsp;V, VCC 0.00&nbsp;V</td></tr>
+<tr><td>royalblue54l_feather</td><td data-label="run">10&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">34 / 2 / 7 / 1</td><td data-label="health: pass / warn / fail">19&nbsp;/&nbsp;2&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>degraded</td><td data-label="rails solved">VDD 0.00&nbsp;V, VSYS 0.00&nbsp;V, +BATT 0.00&nbsp;V</td></tr>
+<tr><td>stickhub</td><td data-label="run">8&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">51 / 0 / 19 / 9</td><td data-label="health: pass / warn / fail">11&nbsp;/&nbsp;2&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>degraded</td><td data-label="rails solved">VIN 0.00&nbsp;V, +1V8 1.80&nbsp;V, +5V 5.00&nbsp;V</td></tr>
+<tr><td>synth_g4_6layer</td><td data-label="run">20&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">13 / 2 / 0 / 0</td><td data-label="health: pass / warn / fail">17&nbsp;/&nbsp;1&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>degraded</td><td data-label="rails solved">+5V 5.00&nbsp;V, +3V3 3.29&nbsp;V</td></tr>
+<tr><td>synth_led_2layer</td><td data-label="run">5&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">5 / 0 / 0 / 0</td><td data-label="health: pass / warn / fail">11&nbsp;/&nbsp;0&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>healthy</td><td data-label="rails solved">+9V&nbsp;9.00&nbsp;V</td></tr>
+<tr><td>synth_led_6layer</td><td data-label="run">5&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">5 / 0 / 0 / 0</td><td data-label="health: pass / warn / fail">11&nbsp;/&nbsp;0&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>healthy</td><td data-label="rails solved">+9V&nbsp;9.00&nbsp;V</td></tr>
+<tr><td>synth_unknown_parts</td><td data-label="run">4&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">0 / 0 / 0 / 4</td><td data-label="health: pass / warn / fail">2&nbsp;/&nbsp;1&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>degraded</td><td data-label="rails solved">none&nbsp;found</td></tr>
+<tr><td>tinytapeout_rp2040</td><td data-label="run">30&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">99 / 12 / 8 / 1</td><td data-label="health: pass / warn / fail">22&nbsp;/&nbsp;0&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>healthy</td><td data-label="rails solved">VBUS 5.00&nbsp;V, +3V3 3.29&nbsp;V, +1V8 1.80&nbsp;V</td></tr>
+<tr><td>video_4layer</td><td data-label="run">41&nbsp;s</td><td data-label="parts: sim / simplified / not modelled / unknown">142 / 2 / 10 / 21</td><td data-label="health: pass / warn / fail">14&nbsp;/&nbsp;2&nbsp;/&nbsp;0</td><td data-label="verdict" class='note'>degraded</td><td data-label="rails solved">+5V 5.00&nbsp;V, +3.3V 3.30&nbsp;V</td></tr>
+</table></div>
+  <p class="table-note">Verdicts are the twin's own health summary.</p>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">My ESC board in the twin</span><span class="s">currents, voltages and solder</span></summary>
+  <div class="more-body">
+  <p>My STM32G431 ESC board:</p>
   <div class="media-full">
     <div class="media-box">
       <img src="assets/images/digital-twin/esc-current.jpg" alt="Per-net currents on the ESC board"
@@ -186,7 +199,6 @@
     </div>
     <div class="media-caption">
       <strong>Current flow, ESC board</strong>
-      Per-net currents from ngspice, drawn on the real copper.
     </div>
   </div>
   <div class="media-full">
@@ -195,73 +207,39 @@
            onerror="this.style.display='none'; this.parentNode.textContent='Per-net voltages on the ESC board — assets/images/digital-twin/esc-voltage.jpg';">
     </div>
     <div class="media-caption">
-      <strong>Voltage map, ESC board</strong>
-      Per-net DC voltage from 0 to 16.8 V across 84 active nets.
+      <strong>Voltage map, ESC board</strong> 0 to 16.8 V across 84 active nets.
     </div>
   </div>
-  <div class="media-full">
-    <div class="media-box">
-      <img src="assets/images/digital-twin/esc-thermal.jpg" alt="Thermal field of the ESC board"
-           onerror="this.style.display='none'; this.parentNode.textContent='Thermal field of the ESC board — assets/images/digital-twin/esc-thermal.jpg';">
-    </div>
-    <div class="media-caption"><strong>Thermal field, ESC board</strong>
-      6-layer heat diffusion at 403.9 mW total. The hottest area, 38.6 °C, is at the left end of the board; the power stage is cooler.
-    </div>
-  </div>
+  
   <ul>
-    <li><strong>Solder on tracks:</strong> modelled as copper and solder in parallel. On the ESC this lowers the mean pad-to-drain resistance of the six high-side FETs by 5.8 % at 0.1 mm and 15.1 % at 0.3 mm of solder.</li>
-    <li><strong>Firmware in the loop:</strong> the real firmware image runs in a virtual STM32G4 under Renode; a register-level checker with 26 rules runs it from reset to the first control loop and catches this firmware's three historic bugs.</li>
-    <li><strong>What I am changing:</strong> Renode is too slow for a 48 kHz loop, so I am weighing a return to my own host-compiled virtual STM32 for the ESC firmware.</li>
+    <li><strong>Solder on tracks</strong> lowers the mean pad-to-drain resistance of the six high-side FETs by 5.8 % at 0.1 mm and 15.1 % at 0.3 mm of solder.</li>
+    <li><strong>Firmware in the loop:</strong> the real image runs in a virtual STM32G4 under Renode; a 26-rule checker catches this firmware's three historic bugs.</li>
+    <li><strong>Next:</strong> Renode is too slow for a 48 kHz loop, so I may return to my own host-compiled virtual STM32.</li>
   </ul>
+  </div>
+  </details>
 
-  <h2 class="section-h2">How AI was used</h2>
+  <details class="more">
+  <summary><span class="t">Parts and file support</span><span class="s">what it reads and knows</span></summary>
+  <div class="more-body">
+  <p>It takes any <code>.kicad_pcb</code>: <code>python twin.py board.kicad_pcb</code>, with an optional firmware <code>.elf</code>. It reads KiCad 8 and 9 files (2, 4, 6 and 8 layers) without KiCad itself.</p>
   <ul>
-    <li><strong>Builder:</strong> AI agents did most of the coding from written task prompts, each asking for a specific change and naming its pass limits before any code changed.</li>
-    <li><strong>Referee and proof:</strong> acceptance limits were frozen first and results checked against them. A step that failed first time, such as the first solder model, was redone once without changing the limit.</li>
-    <li><strong>Me:</strong> the goals, the decisions and what counts as correct.</li>
-    <li><strong>Where it led:</strong> the twin's part classifier is also used inside <a href="pcbx.html">pcbx</a>, my offline placer and router for KiCad.</li>
+    <li><strong>Part knowledge as data:</strong> 42 part classes, 47 part-number entries, 21 SPICE models and 15 MCU families, in YAML files.</li>
+    <li><strong>Discovery:</strong> it finds supplies, regulators, MCUs, LEDs, USB lines and crystals from the netlist.</li>
+    
+    
+    
   </ul>
-
-  <h2 class="section-h2">The hard part</h2>
-  <p>
-    The hard part was <strong>generalization</strong>, not simulation: netlist parsing, component classification and automated model generation for any KiCad board, without hardcoded knowledge.
-  </p>
-
-  <div class="failure-block">
-    <h4>FAILURE · HARDCODED NET NAMES EVERYWHERE</h4>
-    <p>
-    Every rail name (<code>12v</code>, <code>3v3-LDO1</code>, <code>A_IN1</code>) was baked into the solver, so changing one label in KiCad silently broke the pipeline.
-  </p>
-    <p>
-    <strong>Fix:</strong> a <em>source metadata layer</em>, a JSON file mapping every SPICE branch back to its originating KiCad net. The solver reads it at runtime; no net name is written into the Python code.
-  </p>
+  <ul>
+    <li><strong>Reuse:</strong> the part classifier also runs inside <a href="pcbx.html">pcbx</a>.</li>
+  </ul>
   </div>
+  </details>
 
-  <div class="failure-block">
-    <h4>FAILURE · 143 COMPONENTS, NO CLASSIFICATION</h4>
-    <p>
-    SPICE needs a model for every component, and hand-writing 143 models per board defeats the purpose. A first lookup table broke on any board that was not mine.
-  </p>
-    <p>
-    <strong>Fix:</strong> a heuristic classifier on library ID (<code>lib_id</code>) and value patterns. Unknown components degrade to a black-box resistor instead of failing the pipeline. <strong>143/143 components resolved on the first full run.</strong>
-  </p>
-  </div>
-
-  <div class="failure-block">
-    <h4>FAILURE · COPPER WAS IDEAL</h4>
-    <p>
-    The first physics model treated every trace as zero-resistance, so the rails came out perfect, which a real board never is.
-  </p>
-    <p>
-    <strong>Fix:</strong> per-segment trace resistance computed from the KiCad copper geometry (length, width, layer) and injected into the SPICE netlist between regulator outputs and load nodes. The 5 V rail now drops 25.5 mV under load, plausible for that copper but not yet checked against a measurement.
-  </p>
-  </div>
-
-  <!-- ============================== ARCHITECTURE ============================== -->
-  <h2 class="section-h2">Architecture</h2>
-  <p>
-    Two pipelines meet at one solver: the KiCad side auto-generates the SPICE netlist, and the firmware side runs the real <code>.elf</code> on a virtual MCU in Renode. ZeroMQ connects every component.
-  </p>
+  <details class="more">
+  <summary><span class="t">Architecture</span><span class="s">from board file to viewers</span></summary>
+  <div class="more-body">
+  <p>KiCad files generate the SPICE netlist, the real <code>.elf</code> runs in Renode, and ZeroMQ connects them.</p>
 
 <pre class="code">KiCad (.kicad_pcb) ───► netlist + geometry ───► auto-generated SPICE netlist
 
@@ -274,11 +252,24 @@ STM32 Firmware (.elf) ───► Renode (virtual MCU)
               ▼               ▼               ▼
         ngspice solver   control panel   7 viewers</pre>
 
-  <p>
-    The full pipeline diagram, ZMQ topic list and every repository file are documented on GitHub.
-  </p>
+  <p>The full pipeline diagram is on GitHub.</p>
+  </div>
+  </details>
 
-  <!-- ============================== CTA ============================== -->
+  <details class="more">
+  <summary><span class="t">What it does and specifications</span><span class="s"></span></summary>
+  <div class="more-body">
+  <p>Renders a KiCad PCB as a working system in real time. Currents, voltages, heat and LED states come from compiled STM32 firmware and ngspice, not from hardcoded demo values.</p>
+  <div class="project-specs">
+      <span class="spec"><span class="k">boards tested:</span><span class="v">13, any KiCad board</span></span>
+      <span class="spec"><span class="k">sim:</span><span class="v">ngspice + Renode</span></span>
+      <span class="spec"><span class="k">bus:</span><span class="v">ZeroMQ</span></span>
+      <span class="spec"><span class="k">ui:</span><span class="v">PyQt6 · 7 viewers</span></span>
+      <span class="spec"><span class="k">milestones:</span><span class="v">14</span></span>
+    </div>
+  </div>
+  </details>
+
   <div class="project-cta">
     <a href="https://github.com/CK20000/STM32-Digital-Twin-Project-Status-Architecture" target="_blank">→ Full source on GitHub</a>
     <a href="flapping-wing.html">next project · Flapping-Wing Robot →</a>
@@ -287,7 +278,7 @@ STM32 Firmware (.elf) ───► Renode (virtual MCU)
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

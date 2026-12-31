@@ -29,35 +29,28 @@
     <img src="assets/images/hardware/half-bridge.jpg" alt="Isolated half-bridge motor driver"
          onerror="this.style.display='none'; this.parentNode.textContent='Half-bridge — assets/images/hardware/half-bridge.jpg';">
   </div>
-  <div class="hero-caption">Galvanically isolated half-bridge — logic and power domains separated by 6N137 optocouplers.</div>
+  <div class="hero-caption">Isolated half-bridge.</div>
 
   <div class="project-title-block">
     <h1>Isolated Half-Bridge Motor Driver</h1>
     <div class="meta">2025 · KiCad · Galvanic PWM isolation + bidirectional current sensing</div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">gate driver:</span><span class="v">IR2101</span></span>
-      <span class="spec"><span class="k">mosfets:</span><span class="v">2× IRFZ44N</span></span>
-      <span class="spec"><span class="k">isolation:</span><span class="v">2× 6N137</span></span>
-      <span class="spec"><span class="k">sensing:</span><span class="v">AD8418 + R002</span></span>
-      <span class="spec"><span class="k">ref:</span><span class="v">1.65 V buffered</span></span>
-    </div>
+    <p class="lead">A motor driver whose logic side is fully isolated from the motor rail, protecting the MCU from high <em>di/dt</em> switching.</p>
   </div>
 
-  <h2 class="section-h2">What it is</h2>
-  <p>
-    A single half-bridge motor driver designed to safely interface a microcontroller with high-voltage
-    motor rails. The logic side (MCU signals) and power side (motor rail) are fully isolated through
-    high-speed optocouplers, eliminating ground bounce and protecting the MCU from high <em>di/dt</em>
-    switching events.
-  </p>
+  <div class="stats">
+    <div class="stat"><span class="n">2× 6N137</span><span class="l">optocouplers between logic and power</span></div>
+    <div class="stat"><span class="n">2 mΩ</span><span class="l">shunt (R002) with an AD8418 current-sense amplifier</span></div>
+    <div class="stat"><span class="n">1.65 V</span><span class="l">buffered reference</span></div>
+    <div class="stat"><span class="n">IR2101</span><span class="l">gate driver with 2× IRFZ44N MOSFETs</span></div>
+  </div>
 
   <h2 class="section-h2">Key features</h2>
   <ul>
-    <li><strong>Bootstrap high-side drive</strong> — 1N5819 diode + 1 µF cap, requires periodic low-side pulses (no 100% duty cycle)</li>
-    <li><strong>Galvanic isolation</strong> — 2× 6N137 high-speed optocouplers between logic and power</li>
-    <li><strong>Precision current sensing</strong> — AD8418 bidirectional amplifier across a 2 mΩ shunt, heavily filtered (10 Ω / 10 nF / 1 nF)</li>
-    <li><strong>Center-biased reference</strong> — buffered 1.65 V rail via MCP6002 for symmetric bidirectional measurement</li>
-    <li><strong>1000 µF bulk smoothing</strong> — handles switching transients on the power rail</li>
+    <li><strong>Bootstrap high-side drive</strong>: 1N5819 diode + 1 µF cap (no 100% duty cycle)</li>
+    <li><strong>Galvanic isolation</strong>: 2× 6N137 high-speed optocouplers</li>
+    <li><strong>Current sensing</strong>: AD8418 bidirectional amplifier across a 2 mΩ shunt, filtered (10 Ω / 10 nF / 1 nF)</li>
+    <li><strong>Center-biased reference</strong>: buffered 1.65 V rail via MCP6002</li>
+    <li><strong>1000 µF bulk smoothing</strong> on the power rail</li>
   </ul>
 
   <div class="project-cta">
@@ -68,7 +61,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

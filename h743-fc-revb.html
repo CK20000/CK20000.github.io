@@ -29,60 +29,101 @@
     <img src="assets/images/h743-fc-revb/title.jpg" alt="H743 flight controller Rev B, top and bottom side"
          onerror="this.style.display='none'; this.parentNode.textContent='Title — assets/images/h743-fc-revb/title.jpg';">
   </div>
-  <div class="hero-caption">Rev B top (left) and bottom (right), rendered from the board file: 36 × 36 mm, 46 edge pads.</div>
+  <div class="hero-caption">Rev B top (left) and bottom (right): 36 × 36 mm, 46 edge pads.</div>
 
   <div class="project-title-block">
     <h1>H743 Flight Controller PCB, Rev B</h1>
     <div class="meta">Nov 2026 · 36 × 36 mm FPV Flight Controller · STM32H743 · KiCad 9</div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">board:</span><span class="v">36 × 36 mm, 8 layers</span></span>
-      <span class="spec"><span class="k">parts:</span><span class="v">216 footprints, 67 BOM lines</span></span>
-      <span class="spec"><span class="k">checks:</span><span class="v">DRC 0 · ERC 0 · parity 0</span></span>
-      <span class="spec"><span class="k">analysis:</span><span class="v">43 findings, 5 of 6 high fixed, DC-2 changed by hand</span></span>
-      <span class="spec"><span class="k">status:</span><span class="v">designed, not built</span></span>
-    </div>
+    <p class="lead">A 36 × 36 mm, 8-layer flight controller for drones, designed with AI to see how far AI can go on a real board. Designed, not built.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="n">326 to 0</span><span class="l">open connections, fully routed</span></div>
+    <div class="stat"><span class="n">0</span><span class="l">DRC, ERC and schematic-parity errors</span></div>
+    <div class="stat"><span class="n">5 of 6</span><span class="l">high findings from the Rev A analysis fixed in Rev B</span></div>
+    <div class="stat"><span class="n">5.05 V</span><span class="l">simulated USB hot-plug peak, down from 9.04 V; the limit is 6.0 V</span></div>
   </div>
 
   <h2 class="section-h2">What it is</h2>
-  <p>
-    An STM32H743 flight controller for Betaflight, iNAV and ArduPilot: redundant IMUs (ICM-42688-P and BMI270), two barometers, two buck converters (5 V, and 10 V with an on/off switch for a video transmitter), USB-C, an AT7456E OSD and a W25Q128 flash, built for JLCPCB assembly.
-  </p>
-  <p>
-    I designed it with AI to test how far AI can go on a real board. <strong>The board was not ordered; every figure here is calculated, not measured.</strong>
-  </p>
+  <p>An STM32H743 flight controller for Betaflight, iNAV and ArduPilot: redundant IMUs (ICM-42688-P and BMI270), two barometers, 5 V and switchable 10 V converters, USB-C, AT7456E OSD and W25Q128 flash.</p>
+  <p>Designed with AI to test how far AI can go on a real board. <strong>The board was not ordered; every figure here is calculated, not measured.</strong></p>
 
-  <h2 class="section-h2">How AI was used</h2>
-  <ul>
-    <li><strong>Layout agent:</strong> an AI agent edited the KiCad files directly (schematic, placement, routing and the Rev B changes), on GPT Astra 6.2 for the first half of the project and Claude Fable 5.2 for the rest.</li>
-    <li><strong>Prompts and reviews:</strong> a second AI assistant (Claude) wrote the agent's task prompts and reviewed its reports.</li>
-    <li><strong>Referee:</strong> it also wrote <code>fc_check.py</code>, a standalone 126-item acceptance checker, so the agent never judged its own work alone.</li>
-    <li><strong>Me:</strong> requirements, review, every design decision and the verification; I also routed the last nets by hand. Rev B credit line: review, decisions and verification by me, implementation by AI.</li>
-    <li><strong>What it taught me:</strong> the agent finished the board only with constant steering, and placement and routing stayed the slow part. My notes on its failures became the start of <a href="pcbx.html">pcbx</a>.</li>
-  </ul>
-
-  <h2 class="section-h2">Key results</h2>
-  <ul>
-    <li><strong>Fully routed, clean checks:</strong> Rev A and Rev B both have 0 DRC errors, 0 unconnected items, 0 ERC errors and 0 schematic-parity errors. My acceptance checker passes 99 of 126 items; the other 27 are accepted and recorded one by one.</li>
-    <li><strong>Analysis:</strong> a 63-page analysis of Rev A (DC, thermal, transient, power delivery, signal integrity, derating, firmware readiness) gave 43 findings: 0 critical, 6 high, 14 medium, 23 low.</li>
-    <li><strong>Five of six high findings fixed in Rev B:</strong> four vias in the battery pad, datasheet inductor values for both converters (1.5 µH and 3.3 µH), and stocked replacements for the out-of-stock converters, barometer and small parts (the MCU must be bought or consigned).</li>
-    <li><strong>USB hot-plug:</strong> the simulated peak at the USB mux input falls from 9.04 V to 5.05 V against a 6.0 V limit, checked over 1,260 circuit-simulation corners.</li>
-    <li><strong>Signal integrity:</strong> ground pours on two more signal layers cut the length of the 23 fast nets with no ground copper directly above or below from 93.2 mm to 48.4 mm.</li>
-    <li><strong>Thermal model:</strong> at the typical FPV load of 3.14 W, the 5 V converter runs 1.6 to 2.4 K cooler in Rev B and the 10 V inductor 2 K warmer (10 K at the design maximum). No thermal verdict changes.</li>
-    <li><strong>Documented:</strong> a 115-page Rev A design report, a 63-page analysis addendum and a 19-page Rev B change report with before and after pictures.</li>
-  </ul>
-
-  <h2 class="section-h2">The systems on the board</h2>
-  <p>The labelled images I used to explain the board; arrows and boxes point from each name to its part.</p>
+  <h2 class="section-h2">How it went</h2>
+  <div class="steps three">
+    <div class="step"><span class="k">1 · Route</span>Every connection closed in about two and a half days.</div>
+    <div class="step"><span class="k">2 · Analyse</span>A 63-page analysis found 43 issues in Rev A.</div>
+    <div class="step"><span class="k">3 · Fix</span>Rev B fixes five of the six high findings without moving a part.</div>
+  </div>
   <div class="media-full">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/top-annotated.jpg" alt="Top side, main parts labelled"
            onerror="this.style.display='none'; this.parentNode.textContent='Top side, main parts labelled — assets/images/h743-fc-revb/top-annotated.jpg';">
     </div>
     <div class="media-caption">
-      <strong>Top side: main parts</strong>
-      MCU, both IMUs, both barometers, OSD, flash, the two 5 V muxes, crystals and LEDs; parts not fitted are marked DNP.
+      <strong>Top side: main parts</strong> Parts not fitted are marked DNP.
     </div>
   </div>
+
+  <h2 class="section-h2">My role</h2>
+  <ul>
+    <li><strong>Me:</strong> requirements, every design decision and the verification; I also routed the last nets by hand.</li>
+    <li><strong>Layout agent:</strong> an AI agent edited the KiCad files, on GPT Astra 6.2 for the first half and Claude Fable 5.2 for the rest.</li>
+    <li><strong>Reviewer:</strong> Claude wrote the task prompts, reviewed the reports and wrote <code>fc_check.py</code>, a 126-item acceptance checker.</li>
+    <li><strong>Lesson:</strong> the agent finished only with constant steering. My notes on its failures became <a href="pcbx.html">pcbx</a>.</li>
+  </ul>
+
+  <h2 class="section-h2">Results</h2>
+  <ul>
+    <li><strong>Clean checks:</strong> 0 DRC errors, 0 unconnected items, 0 ERC errors and 0 parity errors. The acceptance checker passes 99 of 126 items; the other 27 are accepted and recorded.</li>
+    <li><strong>Five of six high findings fixed:</strong> battery-pad vias, inductor values (1.5 µH and 3.3 µH) and stocked replacement parts (the MCU must be bought or consigned).</li>
+    <li><strong>Signal integrity:</strong> track without ground copper on the 23 fast nets falls from 93.2 mm to 48.4 mm.</li>
+    <li><strong>Thermal model:</strong> at 3.14 W, the 5 V converter runs 1.6 to 2.4 K cooler and the 10 V inductor 2 K warmer (10 K at the design maximum).</li>
+  </ul>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/h743-fc-revb/before-after-top.jpg" alt="Top side, Rev A and Rev B"
+           onerror="this.style.display='none'; this.parentNode.textContent='Top side, Rev A and Rev B — assets/images/h743-fc-revb/before-after-top.jpg';">
+    </div>
+    <div class="media-caption">
+      <strong>Top side, Rev A (left) and Rev B (right)</strong> 1 battery pad vias, 2 a decoupling capacitor, 3 the USB VBUS damper.
+    </div>
+  </div>
+
+  <h2 class="section-h2">What failed</h2>
+  <div class="failure-block">
+    <h4>FAILURE · ROUTING STALLED AT 61 OPEN CONNECTIONS</h4>
+    <p>The first attempt could not finish the board.</p>
+    <p><strong>Fix:</strong> 8 layers and an open-source router reached 23; path-first and hand routing took it to 8, then 0, in about two and a half days and 179 saved DRC reports.</p>
+  </div>
+  <p>Red crosses mark states with DRC errors, later fixed or dropped.</p>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/h743-fc-revb/open-connections.jpg" alt="Open connections over time"
+           onerror="this.style.display='none'; this.parentNode.textContent='Open connections over time — assets/images/h743-fc-revb/open-connections.jpg';">
+    </div>
+    <div class="media-caption">
+      <strong>Open connections over time</strong> 179 saved DRC reports, 26 to 28 November 2026.
+    </div>
+  </div>
+  <div class="failure-block">
+    <h4>FAILURE · USB HOT-PLUG ABOVE THE LIMIT</h4>
+    <p>In simulation, Rev A peaked at 9.04 V against a 6.0 V limit.</p>
+    <p><strong>Fix:</strong> Rev B peaks at 5.05 V, over 1,260 corners.</p>
+  </div>
+
+  <h2 class="section-h2">What is still open</h2>
+  <ul>
+    <li><strong>Not built:</strong> nothing has been ordered or measured.</li>
+    <li><strong>DC-2:</strong> I added one via by hand on the 10 V transmitter path after the reports, which still list it as open. It has not been re-checked.</li>
+    <li><strong>Accepted compromises:</strong> 6.43 mm of SPI2_MISO stays on In4; the longer SPI routes and 30 removed pour islands are open decisions.</li>
+  </ul>
+
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">More of the board</span><span class="s">bottom side, signals and power tree</span></summary>
+  <div class="more-body">
   <div class="media-full">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/bottom-annotated.jpg" alt="Bottom side, main parts labelled"
@@ -90,7 +131,6 @@
     </div>
     <div class="media-caption">
       <strong>Bottom side: main parts</strong>
-      The converters, USB-C, connectors and the power parts.
     </div>
   </div>
   <div class="media-full">
@@ -100,7 +140,6 @@
     </div>
     <div class="media-caption">
       <strong>Signal connections around the MCU</strong>
-      Every bus and port reaching the STM32H743, with its sensor or connector; arrows show signal direction.
     </div>
   </div>
   <div class="media-full">
@@ -110,67 +149,30 @@
     </div>
     <div class="media-caption">
       <strong>Power tree</strong>
-      How the battery and USB feed each rail on the board.
     </div>
   </div>
+  </div>
+  </details>
 
-  <h2 class="section-h2">Improvements over the revisions</h2>
-  <h3 class="section-h3">Rev A routing: from 326 open connections to 0</h3>
-  <p>
-    The routing took about two and a half days and 179 saved DRC reports. The first attempt stalled at 61 open connections. Restarting block by block, moving to 8 layers and an open-source router reached 23; power regions, path-first routing and hand routing took it to 8, then 0. Red crosses mark states with DRC errors that were later fixed or dropped.
-  </p>
-  <div class="media-full">
-    <div class="media-box">
-      <img src="assets/images/h743-fc-revb/open-connections.jpg" alt="Open connections over time"
-           onerror="this.style.display='none'; this.parentNode.textContent='Open connections over time — assets/images/h743-fc-revb/open-connections.jpg';">
-    </div>
-    <div class="media-caption">
-      <strong>Open connections over time</strong>
-      From 179 saved DRC reports, 26 to 28 November 2026.
-    </div>
-  </div>
-
-  <h3 class="section-h3">Route optimiser pass on Rev A</h3>
-  <p>A final optimiser pass on 105 signal nets cut the weighted layout cost by 41 %: plane-gap crossings −36 %, bends −42 %, vias −7 %, coupling on victim nets −78 %.</p>
-  <div class="media-full">
-    <div class="media-box">
-      <img src="assets/images/h743-fc-revb/route-optimiser.jpg" alt="Route optimiser, before and after"
-           onerror="this.style.display='none'; this.parentNode.textContent='Route optimiser, before and after — assets/images/h743-fc-revb/route-optimiser.jpg';">
-    </div>
-    <div class="media-caption">
-      <strong>Route optimiser: before and after</strong>
-      Each bar is relative to the state before the pass (100 %).
-    </div>
-  </div>
-
-  <h3 class="section-h3">Rev A to Rev B</h3>
-  <p>
-    Rev B works in the analysis findings as far as possible without moving a part, keeping the outline, placement and 8-layer build. Changed: part values, four new small parts, one inductor land pattern, 20 more vias, a few short tracks, ground pours on two signal layers and the route of two SPI nets. Five decisions (inductor, VBUS protection, transmitter switch and others) were each backed by a pre-check.
-  </p>
-  <div class="media-full">
-    <div class="media-box">
-      <img src="assets/images/h743-fc-revb/before-after-top.jpg" alt="Top side, Rev A and Rev B"
-           onerror="this.style.display='none'; this.parentNode.textContent='Top side, Rev A and Rev B — assets/images/h743-fc-revb/before-after-top.jpg';">
-    </div>
-    <div class="media-caption">
-      <strong>Top side, Rev A (left) and Rev B (right)</strong>
-      Windows: 1 battery pad vias, 2 a decoupling capacitor, 3 the USB VBUS damper.
-    </div>
-  </div>
+  <details class="more">
+  <summary><span class="t">Rev A to Rev B</span><span class="s">every change, copper layers and heat</span></summary>
+  <div class="more-body">
+  <p>Fixes made without moving a part: part values, four new small parts, one inductor land pattern, 20 more vias, ground pours on two signal layers and two rerouted SPI nets.</p>
+  
 
   <div class="table-wrap"><table class="data-table">
     <tr><th>what</th><th>Rev A</th><th>Rev B</th></tr>
-    <tr><td>Battery input pad (DC-1)</td><td>one via</td><td class="good">four vias in the pad</td></tr>
-    <tr><td>5 V converter inductor (L301)</td><td>1.0 µH</td><td class="good">1.5 µH</td></tr>
-    <tr><td>10 V converter inductor (L302)</td><td>1.5 µH</td><td class="good">3.3 µH, own land pattern</td></tr>
-    <tr><td>USB hot-plug peak at the mux input (simulated)</td><td>9.04 V</td><td class="good">5.05 V (limit 6.0 V)</td></tr>
-    <tr><td>Fast-net track with no ground copper above or below</td><td>93.2 mm</td><td class="good">48.4 mm</td></tr>
-    <tr><td>5 V converter temperature, typical FPV, still air</td><td>93.1 °C</td><td class="good">91.5 °C</td></tr>
+    <tr><td>Battery input pad (DC-1)</td><td>one&nbsp;via</td><td class="good">four vias in the pad</td></tr>
+    <tr><td>5&nbsp;V converter inductor (L301)</td><td>1.0&nbsp;µH</td><td class="good">1.5&nbsp;µH</td></tr>
+    <tr><td>10&nbsp;V converter inductor (L302)</td><td>1.5&nbsp;µH</td><td class="good">3.3 µH, own land pattern</td></tr>
+    <tr><td>USB hot-plug peak at the mux input (simulated)</td><td>9.04&nbsp;V</td><td class="good">5.05&nbsp;V (limit 6.0&nbsp;V)</td></tr>
+    <tr><td>Fast-net track with no ground copper above or below</td><td>93.2&nbsp;mm</td><td class="good">48.4&nbsp;mm</td></tr>
+    <tr><td>5&nbsp;V converter temperature, typical FPV, still air</td><td>93.1&nbsp;°C</td><td class="good">91.5&nbsp;°C</td></tr>
     <tr><td>Parts out of stock (converters, barometer, small parts)</td><td>yes</td><td class="good">replaced by stocked parts</td></tr>
     <tr><td>Footprints / vias / fitted parts</td><td>212 / 449 / 147</td><td>216 / 470 / 151 (reports: 469)</td></tr>
-    <tr><td>10 V transmitter path (DC-2), single vias</td><td>open</td><td>open in the reports; one via added by hand afterwards, not re-verified</td></tr>
+    <tr><td>10&nbsp;V transmitter path (DC-2), single vias</td><td>open</td><td>open in the reports; one via added by hand afterwards, not re-verified</td></tr>
   </table></div>
-  <p class="table-note">Temperatures are calculated at 25 °C ambient. Nothing has been measured.</p>
+  <p class="table-note">Calculated at 25 °C ambient. Nothing has been measured.</p>
 
   <div class="media-grid top">
     <div class="media-item">
@@ -179,8 +181,7 @@
            onerror="this.style.display='none'; this.parentNode.textContent='Ground pours on In4 and In5 — assets/images/h743-fc-revb/pours-in4-in5.jpg';">
     </div>
     <div class="media-caption">
-      <strong>Ground pours on In4 and In5</strong>
-      New in Rev B: a ground reference for the fast nets.
+      <strong>Ground pours on In4 and In5</strong> New in Rev B.
     </div>
   </div>
     <div class="media-stack">
@@ -190,8 +191,7 @@
            onerror="this.style.display='none'; this.parentNode.textContent='In3 power regions — assets/images/h743-fc-revb/power-regions.jpg';">
     </div>
     <div class="media-caption">
-      <strong>Power layer (In3)</strong>
-      Separate copper regions for the battery, 5 V, 3.3 V and 10 V rails.
+      <strong>Power layer (In3)</strong> Battery, 5 V, 3.3 V and 10 V regions.
     </div>
   </div>
       <div class="media-item">
@@ -200,8 +200,7 @@
            onerror="this.style.display='none'; this.parentNode.textContent='SPI routes before and after — assets/images/h743-fc-revb/spi-routes.jpg';">
     </div>
     <div class="media-caption">
-      <strong>SPI routes, before and after</strong>
-      SPI3_SCK left In4 completely and SPI2_MISO kept 6.43 mm there.
+      <strong>SPI routes, before and after</strong> SPI3_SCK left In4; SPI2_MISO kept 6.43 mm there.
     </div>
   </div>
     </div>
@@ -212,20 +211,45 @@
            onerror="this.style.display='none'; this.parentNode.textContent='Thermal model, Rev A against Rev B — assets/images/h743-fc-revb/thermal.jpg';">
     </div>
     <div class="media-caption">
-      <strong>Thermal model, Rev A vs Rev B</strong>
-      Calculated temperatures at 25 °C ambient for two load cases; red lines mark each part's limit.
+      <strong>Thermal model, Rev A vs Rev B</strong> Calculated at 25 °C ambient; red lines mark each part's limit.
     </div>
   </div>
-  <p>
-    Rev B: 216 footprints, 470 vias (469 in the reports), 151 fitted parts on 67 BOM lines, each with an LCSC number. JLCPCB's default 8-layer 1.6 mm stack-up, with no impedance-controlled nets.
-  </p>
+  <p>Rev B: 216 footprints, 470 vias (469 in the reports), 151 fitted parts on 67 BOM lines; 8-layer 1.6 mm stack-up, no impedance-controlled nets.</p>
+  </div>
+  </details>
 
-  <h2 class="section-h2">What is still open</h2>
+  <details class="more">
+  <summary><span class="t">Route optimiser</span><span class="s">41 % lower layout cost</span></summary>
+  <div class="more-body">
+  <p>On 105 signal nets, weighted layout cost fell by 41 %: plane-gap crossings −36 %, bends −42 %, vias −7 %, coupling on victim nets −78 %.</p>
+  <div class="media-full">
+    <div class="media-box">
+      <img src="assets/images/h743-fc-revb/route-optimiser.jpg" alt="Route optimiser, before and after"
+           onerror="this.style.display='none'; this.parentNode.textContent='Route optimiser, before and after — assets/images/h743-fc-revb/route-optimiser.jpg';">
+    </div>
+    <div class="media-caption">
+      <strong>Route optimiser: before and after</strong> Relative to the state before the pass (100 %).
+    </div>
+  </div>
+  </div>
+  </details>
+
+  <details class="more">
+  <summary><span class="t">Documents and specifications</span><span class="s"></span></summary>
+  <div class="more-body">
   <ul>
-    <li><strong>Not built:</strong> nothing has been ordered or measured. The change report includes a bring-up plan with the ratings to use until the board is measured.</li>
-    <li><strong>DC-2, changed after the reports:</strong> the reports list the 10 V transmitter path as open, with single vias carrying the full load. I later added one via on that path by hand, so the board file has 470 vias, not the reported 469. It has not been re-checked (no DRC, current check or checker run), and the PDF reports still list it as open; I will inspect it on the real board.</li>
-    <li><strong>Accepted compromises:</strong> 6.43 mm of SPI2_MISO stays on In4; the longer SPI routes and 30 removed pour islands are open decisions in the report.</li>
+    <li><strong>Analysis:</strong> 63 pages on Rev A, 43 findings: 0 critical, 6 high, 14 medium, 23 low.</li>
+    <li><strong>Documented:</strong> a 115-page design report, a 63-page analysis and a 19-page change report.</li>
   </ul>
+  <div class="project-specs">
+      <span class="spec"><span class="k">board:</span><span class="v">36 × 36 mm, 8 layers</span></span>
+      <span class="spec"><span class="k">parts:</span><span class="v">216 footprints, 67 BOM lines</span></span>
+      <span class="spec"><span class="k">checks:</span><span class="v">DRC 0 · ERC 0 · parity 0</span></span>
+      <span class="spec"><span class="k">analysis:</span><span class="v">43 findings, 5 of 6 high fixed, DC-2 changed by hand</span></span>
+      <span class="spec"><span class="k">status:</span><span class="v">designed, not built</span></span>
+    </div>
+  </div>
+  </details>
 
   <div class="project-cta">
     <a href="https://github.com/CK20000/h743-flight-controller" target="_blank">→ Source on GitHub</a>
@@ -237,7 +261,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

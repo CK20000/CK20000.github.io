@@ -28,23 +28,22 @@
   <div class="project-title-block">
     <h1>FOC Driver Iterations</h1>
     <div class="meta">Three revisions of the three-phase FOC driver hardware</div>
+    <p class="lead">Three generations of my three-phase motor driver, each driven by a limitation of the previous one.</p>
   </div>
 
-  <h2 class="section-h2">Overview</h2>
-  <p>
-    Three generations of FOC driver hardware — a v1 prototype, a v2 integrated board, and a v3
-    six-layer revision, including two ground layers, designed but not yet built. Each version was driven by a specific limitation
-    from the previous one.
-  </p>
+  <div class="stats">
+    <div class="stat"><span class="n">v1</span><span class="l">hand-wired gate drive beside a power board</span></div>
+    <div class="stat"><span class="n">v2</span><span class="l">everything on one board, running at 24 kHz</span></div>
+    <div class="stat"><span class="n">v3</span><span class="l">six copper layers; designed, not built yet</span></div>
+  </div>
 
-  <!-- ============================== V1 ============================== -->
   <h2 class="section-h2">v1 · First FOC board</h2>
-  <p>
-    First purpose-designed FOC driver PCB — a three-phase power stage on a black board, paired with
-    a hand-wired gate driver and control stage on perfboard beside it. The layout shows the power
-    routing for the three half-bridge phases (+12V rails running around the board perimeter, phase
-    outputs U/V/W on the left edge).
-  </p>
+  <p>Three-phase power stage with +12V rails around the perimeter, and a hand-wired gate driver and control stage on perfboard.</p>
+  <div class="failure-block">
+    <h4>V1 PROBLEM · HEAT AND GATE-LOOP LAYOUT</h4>
+    <p>Thermal density and the gate-loop layout limited the first board.</p>
+    <p><strong>Fix:</strong> v2 has lower gate-loop inductance and a better thermal path from the MOSFETs to the copper.</p>
+  </div>
 
   <div class="media-grid" style="grid-template-columns: repeat(2, 1fr);">
 
@@ -55,7 +54,6 @@
       </div>
       <div class="media-caption">
         <strong>Board layout</strong>
-        Power routing for the three-phase stage.
       </div>
     </div>
 
@@ -65,21 +63,14 @@
              onerror="this.style.display='none'; this.parentNode.textContent='v1 build — assets/images/hardware/foc-v1-build.jpg';">
       </div>
       <div class="media-caption">
-        <strong>Physical build</strong>
-        Three-phase PCB (left) with hand-wired gate-drive stage on perfboard (right).
+        <strong>Physical build</strong> PCB (left), hand-wired gate drive (right).
       </div>
     </div>
 
   </div>
 
-  <!-- ============================== V2 ============================== -->
   <h2 class="section-h2">v2 · Integrated board</h2>
-  <p>
-    First fully integrated FOC driver — everything on one green PCB, including the gate drivers,
-    power stage, and control front end. This is the board running the current bare-metal
-    sensorless FOC firmware at 24 kHz. Full firmware details on the
-    <a href="foc-esc.html">FOC ESC page</a>.
-  </p>
+  <p>Everything on one PCB. Runs the current sensorless FOC firmware at 24 kHz; see the <a href="foc-esc.html">FOC ESC page</a>.</p>
 
   <div class="media-grid" style="grid-template-columns: repeat(2, 1fr);">
 
@@ -89,26 +80,42 @@
              onerror="this.style.display='none'; this.parentNode.textContent='v2 build — assets/images/hardware/foc-v2-build.jpg';">
       </div>
       <div class="media-caption">
-        <strong>Integrated board</strong>
-        Front (left) and back (right) — everything on one PCB.
+        <strong>Integrated board</strong> Front (left) and back (right).
       </div>
     </div>
 
   </div>
 
-  <!-- ============================== V3 ============================== -->
   <h2 class="section-h2">v3 · Six-layer revision (designed, not yet built)</h2>
-  <p>
-    The design of this revision is finished, but the board is not built yet. The design goal here is specific: build a board whose
-    thermal behavior can be predicted accurately by the KiCad Digital Twin before fabrication.
-    The six-layer stack — top copper, four inner layers including two ground layers, bottom copper — is modeled for thermal
-    simulation, so the twin's per-component θ<sub>ja</sub> and 2D thermal diffusion fields can be
-    checked against a real board once it's fabricated. The layer images below show four of the six
-    copper layers; the two ground layers (layers 2 and 5) are not shown.
-  </p>
-
+  <p>Designed, but not built yet. The goal is a board whose thermal behavior the KiCad Digital Twin can predict before fabrication. The images show four of the six copper layers, without the two ground layers (layers 2 and 5).</p>
   <div class="media-grid">
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/hardware/foc-v3-revb-render-front.jpg" alt="FOC ESC Rev B board render — front view"
+             onerror="this.style.display='none'; this.parentNode.textContent='Rev B render front — assets/images/hardware/foc-v3-revb-render-front.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Rev B, current six-layer version · front</strong> Bulk capacitors not included in this model.
+      </div>
+    </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/hardware/foc-v3-revb-render-back.jpg" alt="FOC ESC Rev B board render — back view"
+             onerror="this.style.display='none'; this.parentNode.textContent='Rev B render back — assets/images/hardware/foc-v3-revb-render-back.jpg';">
+      </div>
+      <div class="media-caption">
+        <strong>Rev B, current six-layer version · back</strong> Bulk capacitors not included in this model.
+      </div>
+    </div>
+  </div>
 
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">Copper layers</span><span class="s">four of the six layers, and overlaid</span></summary>
+  <div class="more-body">
+  <div class="media-grid">
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/hardware/foc-v3-revb-layer-1.png" alt="FOC v3 top copper layer"
@@ -116,10 +123,8 @@
       </div>
       <div class="media-caption">
         <strong>Layer 1 · Top copper</strong>
-        Power routing and signal traces for the three-phase stage.
       </div>
     </div>
-
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/hardware/foc-v3-revb-layer-3.png" alt="FOC v3 layer 3, inner signal layer"
@@ -127,10 +132,8 @@
       </div>
       <div class="media-caption">
         <strong>Layer 3 · Inner</strong>
-        Signal routing, including gate-drive signals, with ground fill.
       </div>
     </div>
-
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/hardware/foc-v3-revb-layer-4.png" alt="FOC v3 layer 4, inner signal layer"
@@ -138,10 +141,8 @@
       </div>
       <div class="media-caption">
         <strong>Layer 4 · Inner</strong>
-        Further signal routing and phase connections, with ground fill.
       </div>
     </div>
-
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/hardware/foc-v3-revb-layer-6.png" alt="FOC v3 bottom copper layer"
@@ -149,10 +150,25 @@
       </div>
       <div class="media-caption">
         <strong>Layer 6 · Bottom copper</strong>
-        Signal routing and thermal vias.
       </div>
     </div>
+    <div class="media-item">
+      <div class="media-box">
+        <img src="assets/images/hardware/foc-v3-revb-combined.png" alt="FOC v3 combined layers view"
+             onerror="this.style.display='none'; this.parentNode.textContent='Layers view — assets/images/hardware/foc-v3-revb-combined.png';">
+      </div>
+      <div class="media-caption">
+        <strong>Combined view</strong> The four layers above, overlaid.
+      </div>
+    </div>
+  </div>
+  </div>
+  </details>
 
+  <details class="more">
+  <summary><span class="t">Earlier four-layer version</span><span class="s">front and back</span></summary>
+  <div class="more-body">
+  <div class="media-grid">
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/hardware/foc-v3-render-2.jpg" alt="FOC v3 board render — front view"
@@ -160,21 +176,8 @@
       </div>
       <div class="media-caption">
         <strong>Earlier four-layer version · front</strong>
-        Full board layout — capacitor bank on the left, three-phase stage center-right.
       </div>
     </div>
-
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-revb-render-front.jpg" alt="FOC ESC Rev B board render — front view"
-             onerror="this.style.display='none'; this.parentNode.textContent='Rev B render front — assets/images/hardware/foc-v3-revb-render-front.jpg';">
-      </div>
-      <div class="media-caption">
-        <strong>Rev B, current six-layer version · front</strong>
-        The same view of the current design. The two bulk capacitors are not included in this model.
-      </div>
-    </div>
-
     <div class="media-item">
       <div class="media-box">
         <img src="assets/images/hardware/foc-v3-render-1.jpg" alt="FOC v3 board render — back view"
@@ -182,33 +185,11 @@
       </div>
       <div class="media-caption">
         <strong>Earlier four-layer version · back</strong>
-        Opposite view showing the gate driver and current-sense front end.
       </div>
     </div>
-
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-revb-render-back.jpg" alt="FOC ESC Rev B board render — back view"
-             onerror="this.style.display='none'; this.parentNode.textContent='Rev B render back — assets/images/hardware/foc-v3-revb-render-back.jpg';">
-      </div>
-      <div class="media-caption">
-        <strong>Rev B, current six-layer version · back</strong>
-        The same view of the current design. The two bulk capacitors are not included in this model.
-      </div>
-    </div>
-
-    <div class="media-item">
-      <div class="media-box">
-        <img src="assets/images/hardware/foc-v3-revb-combined.png" alt="FOC v3 combined layers view"
-             onerror="this.style.display='none'; this.parentNode.textContent='Layers view — assets/images/hardware/foc-v3-revb-combined.png';">
-      </div>
-      <div class="media-caption">
-        <strong>Combined view</strong>
-        The four copper layers shown above, overlaid; the two ground layers are not shown. The digital twin models all six layers.
-      </div>
-    </div>
-
   </div>
+  </div>
+  </details>
 
   <div class="project-cta">
     <a href="foc-esc.html">→ FOC ESC firmware</a>
@@ -219,7 +200,7 @@
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 

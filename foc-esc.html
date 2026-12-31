@@ -25,7 +25,6 @@
 
 <main class="project-page">
 
-  <!-- ============================== HERO VIDEO ============================== -->
   <div class="hero-image">
     <video autoplay muted loop playsinline
            poster="assets/images/foc-esc/motor-poster.png"
@@ -33,54 +32,32 @@
       <source src="assets/videos/foc-esc/motor-spin.mp4" type="video/mp4">
     </video>
   </div>
-  <div class="hero-caption">A 2300 KV motor spinning up under closed-loop sensorless FOC at 24 kHz — no hall sensors, no encoder.</div>
+  <div class="hero-caption">A 2300 KV motor under closed-loop sensorless FOC at 24 kHz: no hall sensors, no encoder.</div>
 
-  <!-- ============================== TITLE ============================== -->
   <div class="project-title-block">
     <h1>Bare-Metal Sensorless FOC ESC</h1>
     <div class="meta">May – Sep 2026 · STM32G431 · Independent Research · <a href="https://github.com/CK20000/STM32G431-FOC-ESC" target="_blank">GitHub ↗</a></div>
-    <div class="project-specs">
-      <span class="spec"><span class="k">loop:</span><span class="v">24 kHz</span></span>
-      <span class="spec"><span class="k">cycle:</span><span class="v">2,728 clocks</span></span>
-      <span class="spec"><span class="k">time:</span><span class="v">16.05 µs</span></span>
-      <span class="spec"><span class="k">rpm:</span><span class="v">30,000+</span></span>
-      <span class="spec"><span class="k">inductance:</span><span class="v">31 µH</span></span>
-      <span class="spec"><span class="k">resistance:</span><span class="v">90 mΩ</span></span>
-    </div>
+    <p class="lead">A sensorless motor drive for low-inductance UAV motors, with firmware and hardware built from the ground up.</p>
   </div>
 
-  <!-- ============================== WHAT IT DOES ============================== -->
-  <h2 class="section-h2">What it does</h2>
-  <p>
-    A high-frequency sensorless field-oriented control drive engine for low-inductance UAV motors.
-    Runs a fixed-rate <strong>24 kHz</strong> control loop on an STM32G431 with a State-Space Flux Observer,
-    hardware CORDIC acceleration, predictive phase advance and D-axis feedforward, all inside the
-    41.7 µs period of the 24 kHz loop.
-  </p>
-  <p>
-    The repository is also an engineering post-mortem: what works, and <em>why</em> standard
-    industrial algorithms fail with microhenry-inductance, low-inertia motors. The failure modes are
-    shared publicly so others can avoid them.
-  </p>
+  <div class="stats">
+    <div class="stat"><span class="n">30,000+</span><span class="l">RPM without a position sensor</span></div>
+    <div class="stat"><span class="n">24 kHz</span><span class="l">fixed control loop on an STM32G431</span></div>
+    <div class="stat"><span class="n">16.05 µs</span><span class="l">loop time, of the 41.7 µs available</span></div>
+    <div class="stat"><span class="n">31 µH</span><span class="l">motor inductance, where standard algorithms fail</span></div>
+  </div>
 
-  <!-- ============================== THE BUILD ============================== -->
   <h2 class="section-h2">The build</h2>
-  <p>
-    Custom 2-layer PCB with discrete gate drivers, optocoupler isolation between logic and power,
-    low-side shunt current sensing through dedicated amplifiers, and a buck converter stepping the
-    12 V bus down to 5 V for logic and gate drive.
-  </p>
+  <p>Custom 2-layer PCB: discrete gate drivers, optocoupler isolation, low-side shunts, and a 12 V to 5 V buck converter.</p>
 
-  <!-- Full-width prototype photo -->
   <div class="media-full">
     <div class="media-box">
       <img src="assets/images/foc-esc/prototype.jpg" alt="Assembled FOC ESC prototype"
            onerror="this.style.display='none'; this.parentNode.textContent='Prototype — assets/images/foc-esc/prototype.jpg';">
     </div>
-    <div class="media-caption">Assembled prototype — gate drivers, MOSFETs, and low-side shunts visible on the power stage.</div>
+    <div class="media-caption">Assembled prototype.</div>
   </div>
 
-  <!-- PCB renders — 2 columns -->
   <div class="media-grid">
 
     <div class="media-item">
@@ -90,7 +67,6 @@
       </div>
       <div class="media-caption">
         <strong>Top layer</strong>
-        Power routing, gate drive traces, optocoupler signal paths.
       </div>
     </div>
 
@@ -101,94 +77,72 @@
       </div>
       <div class="media-caption">
         <strong>Bottom layer</strong>
-        Ground plane, current-sense return paths, deadtime-critical gate routing.
       </div>
     </div>
 
   </div>
 
-  <!-- ============================== POST-MORTEM ============================== -->
-  <h2 class="section-h2">The hard part</h2>
-  <p>
-    At 40–50% throttle, a 40 µs computational latency combined with reactive back-EMF cross-coupling
-    (V = −ω · L · I<sub>q</sub>) causes large D-axis current spikes that destabilize the flux observer.
-    The motor then hits <strong>a non-linear instability boundary</strong> ("the jerk") specific
-    to microhenry-inductance, low-inertia motors.
-  </p>
+  <h2 class="section-h2">What failed</h2>
+  <p>At 40–50% throttle, 40 µs of latency combined with back-EMF cross-coupling (V = −ω · L · I<sub>q</sub>) causes D-axis current spikes that destabilize the observer: <strong>a non-linear instability boundary</strong> ("the jerk").</p>
 
   <div class="failure-block">
     <h4>FAILURE · ADC SLEW LIMITING</h4>
-    <p>
-      Clamping di/dt starved the observer. A 31 µH coil at 12 V naturally generates a
-      <strong>~387,000 A/s</strong> current rise rate — typical hardware anti-aliasing filters
-      physically cannot pass this, so the observer reads a clipped waveform.
-    </p>
-    <p>
-      <strong>Fix:</strong> Injected ADC sampling aligned to the PWM center-count event (the "quiet
-      zone"), reading clean phase currents without hardware filtering that would distort them.
-    </p>
+    <p>Clamping di/dt starved the observer. A 31 µH coil at 12 V gives a <strong>~387,000 A/s</strong> current rise, which typical anti-aliasing filters cannot pass.</p>
+    <p><strong>Fix:</strong> Injected ADC sampling at the PWM center-count event, the "quiet zone".</p>
   </div>
 
   <div class="failure-block">
     <h4>FAILURE · DIGITAL FLYWHEEL PLL LAG</h4>
-    <p>
-      Inertial filters on the observer angle introduced excessive mathematical phase lag, failing to
-      track the sharp mechanical acceleration of light drone props. The estimator converged to a
-      "smooth" wrong answer.
-    </p>
-    <p>
-      <strong>Fix:</strong> Alpha-beta tracking filter as a digital flywheel — predictive momentum
-      instead of lag-inducing low-pass. Combined with a 40 µs predictive phase advance that aims
-      voltage where the rotor <em>will</em> be.
-    </p>
+    <p>Inertial filters on the observer angle added too much phase lag for light drone props.</p>
+    <p><strong>Fix:</strong> An alpha-beta tracking filter with a 40 µs predictive phase advance.</p>
   </div>
 
   <div class="failure-block">
     <h4>FAILURE · 48 kHz PWM / 24 kHz FOC DEADTIME</h4>
-    <p>
-      Asymmetrical multirate execution (48 kHz PWM, 24 kHz FOC) meant a 10% throttle command required
-      2.08 µs pulses, and the gate driver's 0.5 µs deadtime removed a large
-      fraction of them, starving the stator of the voltage the observer expected.
-    </p>
-    <p>
-      <strong>Fix:</strong> Reverted to strictly synchronous 1:1 execution — 24 kHz PWM / 24 kHz FOC —
-      preserving physical pulse widths across the full throttle range.
-    </p>
+    <p>With 48 kHz PWM and 24 kHz FOC, a 10% throttle command required 2.08 µs pulses, and the 0.5 µs deadtime removed a large fraction of them.</p>
+    <p><strong>Fix:</strong> Synchronous 1:1 execution, 24 kHz PWM / 24 kHz FOC.</p>
   </div>
 
-  <!-- ============================== FIRMWARE ============================== -->
-  <h2 class="section-h2">Firmware</h2>
-  <p>
-    5-stage spooling sequence from cold start to closed-loop lock. Each transition happens under
-    firmware control, no external synchronization.
-  </p>
+  <h2 class="section-h2">More detail</h2>
+  <p>Click a line to open it.</p>
+
+  <details class="more">
+  <summary><span class="t">Firmware</span><span class="s">start sequence, phase advance and feedforward</span></summary>
+  <div class="more-body">
+  <p>5-stage spooling sequence from cold start to closed-loop lock.</p>
 
 <pre class="code">// OFF → CALIBRATE → ALIGN → RAMP → BLEND → CLOSED_LOOP_FOC
 enum State { OFF, CALIBRATE, ALIGN, OPEN_LOOP_RAMP,
              FOC_BLEND, CLOSED_LOOP_FOC };</pre>
 
-  <p>
-    <strong>Predictive phase advance</strong> — compensates the ~40 µs CPU + PWM hardware delay
-    by aiming voltage where the rotor <em>will</em> be:
-  </p>
+  <p><strong>Predictive phase advance</strong> compensates the ~40 µs CPU + PWM delay:</p>
 
 <pre class="code">theta_cmd = theta_est + omega_est * 40e-6f;</pre>
 
-  <p>
-    <strong>D-axis feedforward</strong> — cancels reactive cross-coupling directly in the Inverse
-    Park Transform, so the observer sees a linear system even at 30,000+ RPM:
-  </p>
+  <p><strong>D-axis feedforward</strong> cancels cross-coupling, even at 30,000+ RPM:</p>
 
 <pre class="code">Vd_ff = -omega_est * Ls * Iq;</pre>
 
-  <p>
-    The core control loop takes <strong>2,728 clock cycles</strong> (<strong>16.05 µs</strong>),
-    well within the 41.7 µs period of the 24 kHz loop. Telemetry streams a 49-byte binary struct at
-    1 kHz over a 2 Mbaud UART, visualized in a custom PyQtGraph GUI (I<sub>d</sub>, I<sub>q</sub>,
-    V<sub>d</sub>, V<sub>q</sub>, phase lag angle).
-  </p>
+  <p>The control loop takes <strong>2,728 clock cycles</strong> (<strong>16.05 µs</strong>) of the 41.7 µs period. Telemetry streams a 49-byte struct at 1 kHz over a 2 Mbaud UART.</p>
+  </div>
+  </details>
 
-  <!-- ============================== CTA ============================== -->
+  <details class="more">
+  <summary><span class="t">What it does and specifications</span><span class="s"></span></summary>
+  <div class="more-body">
+  <p>A sensorless field-oriented control drive for low-inductance UAV motors: a fixed <strong>24 kHz</strong> loop on an STM32G431 with a State-Space Flux Observer, hardware CORDIC, predictive phase advance and D-axis feedforward.</p>
+  <p>The repository also explains <em>why</em> standard algorithms fail with microhenry-inductance motors.</p>
+  <div class="project-specs">
+      <span class="spec"><span class="k">loop:</span><span class="v">24 kHz</span></span>
+      <span class="spec"><span class="k">cycle:</span><span class="v">2,728 clocks</span></span>
+      <span class="spec"><span class="k">time:</span><span class="v">16.05 µs</span></span>
+      <span class="spec"><span class="k">rpm:</span><span class="v">30,000+</span></span>
+      <span class="spec"><span class="k">inductance:</span><span class="v">31 µH</span></span>
+      <span class="spec"><span class="k">resistance:</span><span class="v">90 mΩ</span></span>
+    </div>
+  </div>
+  </details>
+
   <div class="project-cta">
     <a href="https://github.com/CK20000/STM32G431-FOC-ESC" target="_blank">→ Full source on GitHub</a>
     <a href="pcv-analyzer.html">next project · PCV Analyzer →</a>
@@ -197,7 +151,7 @@ enum State { OFF, CALIBRATE, ALIGN, OPEN_LOOP_RAMP,
 </main>
 
 <footer>
-  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML — no frameworks, no trackers, no dependencies.</div>
+  <div>Built with <span class="accent">&lt;/&gt;</span> in plain HTML</div>
   <div style="margin-top:10px">© 2026 Chanu Kalubowila · <a href="mailto:chanuk@uom.ac.lk">chanuk@uom.ac.lk</a></div>
 </footer>
 
