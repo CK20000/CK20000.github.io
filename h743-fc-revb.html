@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
@@ -54,7 +54,7 @@
     <div class="step"><span class="k">2 · Analyse</span>A 63-page analysis found 43 issues in Rev A.</div>
     <div class="step"><span class="k">3 · Fix</span>Rev B fixes five of the six high findings without moving a part.</div>
   </div>
-  <div class="media-full" style="max-width:793px">
+  <div class="media-full" style="max-width:740px">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/top-annotated.jpg" alt="Top side, main parts labelled"
            onerror="this.style.display='none'; this.parentNode.textContent='Top side, main parts labelled — assets/images/h743-fc-revb/top-annotated.jpg';">
@@ -79,7 +79,7 @@
     <li><strong>Signal integrity:</strong> track without ground copper on the 23 fast nets falls from 93.2 mm to 48.4 mm.</li>
     <li><strong>Thermal model:</strong> at 3.14 W, the 5 V converter runs 1.6 to 2.4 K cooler and the 10 V inductor 2 K warmer (10 K at the design maximum).</li>
   </ul>
-  <div class="media-full" style="max-width:1036px">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/before-after-top.jpg" alt="Top side, Rev A and Rev B"
            onerror="this.style.display='none'; this.parentNode.textContent='Top side, Rev A and Rev B — assets/images/h743-fc-revb/before-after-top.jpg';">
@@ -96,7 +96,7 @@
     <p><strong>Fix:</strong> 8 layers and an open-source router reached 23; path-first and hand routing took it to 8, then 0, in about two and a half days and 179 saved DRC reports.</p>
   </div>
   <p>Red crosses mark states with DRC errors, later fixed or dropped.</p>
-  <div class="media-full" style="max-width:1036px">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/open-connections.jpg" alt="Open connections over time"
            onerror="this.style.display='none'; this.parentNode.textContent='Open connections over time — assets/images/h743-fc-revb/open-connections.jpg';">
@@ -124,7 +124,7 @@
   <details class="more">
   <summary><span class="t">More of the board</span><span class="s">bottom side, signals and power tree</span></summary>
   <div class="more-body">
-  <div class="media-full" style="max-width:785px">
+  <div class="media-full" style="max-width:733px">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/bottom-annotated.jpg" alt="Bottom side, main parts labelled"
            onerror="this.style.display='none'; this.parentNode.textContent='Bottom side, main parts labelled — assets/images/h743-fc-revb/bottom-annotated.jpg';">
@@ -133,7 +133,7 @@
       <strong>Bottom side: main parts</strong>
     </div>
   </div>
-  <div class="media-full" style="max-width:1012px">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/signals.jpg" alt="Signal connections around the MCU"
            onerror="this.style.display='none'; this.parentNode.textContent='Signal connections around the MCU — assets/images/h743-fc-revb/signals.jpg';">
@@ -142,7 +142,7 @@
       <strong>Signal connections around the MCU</strong>
     </div>
   </div>
-  <div class="media-full" style="max-width:1036px">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/power-tree.jpg" alt="Power tree"
            onerror="this.style.display='none'; this.parentNode.textContent='Power tree — assets/images/h743-fc-revb/power-tree.jpg';">
@@ -205,7 +205,7 @@
   </div>
     </div>
   </div>
-  <div class="media-full" style="max-width:1036px">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/thermal.jpg" alt="Thermal model, Rev A against Rev B"
            onerror="this.style.display='none'; this.parentNode.textContent='Thermal model, Rev A against Rev B — assets/images/h743-fc-revb/thermal.jpg';">
@@ -222,7 +222,7 @@
   <summary><span class="t">Route optimiser</span><span class="s">41 % lower layout cost</span></summary>
   <div class="more-body">
   <p>On 105 signal nets, weighted layout cost fell by 41 %: plane-gap crossings −36 %, bends −42 %, vias −7 %, coupling on victim nets −78 %.</p>
-  <div class="media-full" style="max-width:1000px">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/h743-fc-revb/route-optimiser.jpg" alt="Route optimiser, before and after"
            onerror="this.style.display='none'; this.parentNode.textContent='Route optimiser, before and after — assets/images/h743-fc-revb/route-optimiser.jpg';">
