@@ -50,6 +50,7 @@ nav .brand::before { content: "$ "; color: var(--text-dim); }
 nav .brand a { color: inherit; text-decoration: none; }
 nav .links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
 nav .links a { color: var(--text-dim); }
+nav .links a[href="index.html"] { color: var(--accent-2); }  /* back to all projects */
 nav .links a:hover { color: var(--accent); text-decoration: none; }
 nav .status {
   color: var(--text-dim);
