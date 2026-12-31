@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
@@ -58,7 +58,7 @@
     <div class="step"><span class="k">Route</span>Routes the critical nets first, then the rest.</div>
     <div class="step"><span class="k">Check</span>Judges the board with KiCad's DRC, engineering checks and the hard rules.</div>
   </div>
-  <div class="hero-image">
+  <div class="hero-image" style="max-width:952px">
     <img src="assets/images/pcbx/ui-window-board.jpg" alt="pcbx window, Board tab"
          onerror="this.style.display='none'; this.parentNode.textContent='Window — assets/images/pcbx/ui-window-board.jpg';">
   </div>
@@ -180,7 +180,7 @@
       </div>
     </div>
   </div>
-  <div class="hero-image">
+  <div class="hero-image" style="max-width:974px">
     <img src="assets/images/pcbx/placement-automation.jpg" alt="automation benchmark board, front and back copper"
          onerror="this.style.display='none'; this.parentNode.textContent='Board — assets/images/pcbx/placement-automation.jpg';">
   </div>
@@ -214,12 +214,12 @@
 </table></div>
   <p class="table-note">The 31 rows not compared were not run on both versions, or not re-measured after five switches were turned off before the release.</p>
   <p><strong>Version 2 is an incremental improvement.</strong> Most rows moved by less than one point. On dense real boards it routes about 80 % of the connections, like v1, against about 95 % for the designers' own layouts.</p>
-  <div class="hero-image">
+  <div class="hero-image" style="max-width:747px">
     <img src="assets/images/pcbx/v2-final-gain-foc.png" alt="foc_g431 route row: v1 on top, v2 below"
          onerror="this.style.display='none'; this.parentNode.textContent='Result — assets/images/pcbx/v2-final-gain-foc.png';">
   </div>
   <div class="hero-caption">The biggest gain, not a typical row: my FOC ESC board (foc_g431, 71.4 × 30.5 mm, 112 parts). v1 (top): 47.3 % routed, 11 DRC errors. v2 (below): 62.24 % routed, 1 DRC error.</div>
-  <div class="hero-image">
+  <div class="hero-image" style="max-width:664px">
     <img src="assets/images/pcbx/v2-final-routed.png" alt="Routed percentage row by row, v1 and v2"
          onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/v2-final-routed.png';">
   </div>
@@ -348,7 +348,7 @@
     <span class="spec"><span class="k">pcbx scores higher:</span><span class="v">10 rows, 6 on small synthetic boards</span></span>
   </div>
   <p>Route rows alone give 75.1 against 86.0 and place rows 76.4 against 85.8.</p>
-  <div class="hero-image">
+  <div class="hero-image" style="max-width:886px">
     <img src="assets/images/pcbx/plot-score-per-row.png" alt="Score per row against the human design, route and place rows"
          onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/plot-score-per-row.png';">
   </div>
