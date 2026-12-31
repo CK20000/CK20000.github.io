@@ -132,6 +132,7 @@ nav .status {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
+  overflow: hidden;               /* clip the picture to the rounded corners */
   padding: 24px;
   text-decoration: none;
   color: var(--text);
