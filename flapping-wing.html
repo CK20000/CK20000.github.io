@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
@@ -54,7 +54,7 @@
     <div class="step"><span class="k">Build</span>Printed frame, motor, and an ESP32 radio link.</div>
     <div class="step"><span class="k">Test</span>Three load cells measured the real forces.</div>
   </div>
-  <div class="media-full">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/flapping-wing/prototype.jpg" alt="Assembled flapping-wing prototype"
            onerror="this.style.display='none'; this.parentNode.textContent='Prototype — assets/images/flapping-wing/prototype.jpg';">
@@ -67,7 +67,7 @@
   <p>Three load cells (10 kg range) measured vertical and horizontal force at takeoff. Where prediction and measurement disagreed, measurement won.</p>
 
   <div class="media-grid">
-    <div class="media-item">
+    <div class="media-item" style="--w:0.7483;--n:2">
       <div class="media-box">
         <img src="assets/images/flapping-wing/test-bench.jpg" alt="Load-cell test bench"
              onerror="this.style.display='none'; this.parentNode.textContent='Test bench — assets/images/flapping-wing/test-bench.jpg';">
@@ -77,7 +77,7 @@
       </div>
     </div>
 
-    <div class="media-item">
+    <div class="media-item" style="--w:0.2517;--n:2">
       <div class="media-box">
         <img src="assets/images/flapping-wing/transmitter.jpg" alt="Custom ESP32 transmitter and receiver"
              onerror="this.style.display='none'; this.parentNode.textContent='Transmitter/receiver — assets/images/flapping-wing/transmitter.jpg';">
@@ -119,7 +119,7 @@
   <p>Avian scaling laws, with an elliptical planform chosen from five biological wing types. A <strong>single-wing mechanism</strong> replaced a folding 4-bar linkage to save parts and weight.</p>
 
   <div class="media-grid">
-    <div class="media-item">
+    <div class="media-item" style="--w:0.6435;--n:2">
       <div class="media-box">
         <img src="assets/images/flapping-wing/wing-classification.jpg" alt="Biological wing classification"
              onerror="this.style.display='none'; this.parentNode.textContent='Wing classification — assets/images/flapping-wing/wing-classification.jpg';">
@@ -129,7 +129,7 @@
       </div>
     </div>
 
-    <div class="media-item">
+    <div class="media-item" style="--w:0.3565;--n:2">
       <div class="media-box">
         <img src="assets/images/flapping-wing/cad-render.jpg" alt="Ornithopter CAD render"
              onerror="this.style.display='none'; this.parentNode.textContent='CAD render — assets/images/flapping-wing/cad-render.jpg';">
@@ -147,7 +147,7 @@
   <div class="more-body">
   <p>Three-stage reduction (pinion → intermediate → output) that keeps the motor in its efficient RPM band.</p>
 
-  <div class="media-full">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/flapping-wing/gearbox.jpg" alt="Final gear arrangement — 1:14 reduction"
            onerror="this.style.display='none'; this.parentNode.textContent='Gearbox — assets/images/flapping-wing/gearbox.jpg';">
@@ -156,7 +156,7 @@
   </div>
   <p>MSC Adams predicted the load on every joint before a part was printed; peak ball-joint forces reached ±0.15 N. Topology optimization removed ~30% of the output gear's mass within the derated PLA yield.</p>
 
-  <div class="media-full">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/flapping-wing/adams.jpg" alt="ADAMS multibody simulation"
            onerror="this.style.display='none'; this.parentNode.textContent='ADAMS model — assets/images/flapping-wing/adams.jpg';">
@@ -172,7 +172,7 @@
   <p>The Vortex Lattice Method for a first estimate, and ANSYS 2D CFD for lift and drag coefficients. Where VLM converged, the two agreed.</p>
 
   <div class="media-grid">
-    <div class="media-item">
+    <div class="media-item" style="--w:0.3963;--n:2">
       <div class="media-box">
         <img src="assets/images/flapping-wing/ansys-cfd.jpg" alt="ANSYS 2D CFD simulation"
              onerror="this.style.display='none'; this.parentNode.textContent='ANSYS CFD — assets/images/flapping-wing/ansys-cfd.jpg';">
@@ -182,7 +182,7 @@
       </div>
     </div>
 
-    <div class="media-item">
+    <div class="media-item" style="--w:0.6037;--n:2">
       <div class="media-box">
         <img src="assets/images/flapping-wing/vlm-plot.jpg" alt="Vortex Lattice Method lift/drag/thrust curves"
              onerror="this.style.display='none'; this.parentNode.textContent='VLM results — assets/images/flapping-wing/vlm-plot.jpg';">
@@ -200,7 +200,7 @@
   <div class="more-body">
   <p>Built directly in <strong>ROS + Gazebo</strong>: four custom plugins apply forces at each step, using ANSYS and VLM coefficients.</p>
 
-  <div class="media-full">
+  <div class="media-full" style="max-width:836px">
     <div class="media-box">
       <img src="assets/images/flapping-wing/gazebo.jpg" alt="Gazebo simulation with flight simulator GUI"
            onerror="this.style.display='none'; this.parentNode.textContent='Gazebo simulation — assets/images/flapping-wing/gazebo.jpg';">

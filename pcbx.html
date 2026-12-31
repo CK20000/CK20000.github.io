@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
@@ -82,11 +82,11 @@
   <p>The two runs exposed the weak points, and version 2.2 fixed several of them. On five boards, routed connections rose from <strong>287 to 334 of 345</strong>.</p>
   <h3 class="section-h3">A board it had never seen</h3>
   <div class="media-grid">
-    <div class="media-item">
+    <div class="media-item" style="--w:0.5000;--n:2">
       <div class="media-box"><img src="assets/images/pcbx/holdout-sensor-route-before.jpg" alt="sensor_board input, tracks stripped"></div>
       <div class="media-caption"><strong>sensor_board, input</strong></div>
     </div>
-    <div class="media-item">
+    <div class="media-item" style="--w:0.5000;--n:2">
       <div class="media-box"><img src="assets/images/pcbx/holdout-sensor-route-after.jpg" alt="sensor_board routed by pcbx"></div>
       <div class="media-caption"><strong>sensor_board, routed by pcbx</strong> All connections routed, 204 vias (the designer's board has 104).</div>
     </div>
@@ -145,12 +145,12 @@
   <div class="more-body">
   <p>The verdict is never green while a connection is open, a part is missing or KiCad's design check has errors, and it states what pcbx did not check. 20 simulated users (an AI playing students, designers and fab engineers) tried it on 8 boards.</p>
   <div class="media-grid">
-    <div class="media-item">
+    <div class="media-item" style="--w:0.5000;--n:2">
       <div class="media-box"><img src="assets/images/pcbx/ui-window-result.jpg" alt="pcbx window, Result tab"
            onerror="this.style.display='none'; this.parentNode.textContent='Window — assets/images/pcbx/ui-window-result.jpg';"></div>
       <div class="media-caption"><strong>Result tab</strong> The verdict first, then the reasons. This board was already routed; the picture shows the checks, not routing.</div>
     </div>
-    <div class="media-item">
+    <div class="media-item" style="--w:0.5000;--n:2">
       <div class="media-box"><img src="assets/images/pcbx/ui-window-fab.jpg" alt="pcbx window, Fab tab"
            onerror="this.style.display='none'; this.parentNode.textContent='Window — assets/images/pcbx/ui-window-fab.jpg';"></div>
       <div class="media-caption"><strong>Fab tab</strong> What was proven, what was not checked, and the order files.</div>
@@ -163,7 +163,7 @@
   <summary><span class="t">Placement pictures</span><span class="s">three boards placed by blocks</span></summary>
   <div class="more-body">
   <div class="media-grid">
-    <div class="media-item">
+    <div class="media-item" style="--w:0.5237;--n:2">
       <div class="media-box">
         <img src="assets/images/pcbx/placement-devobordo.png" alt="pcbx block placement of the devobordo board"
              onerror="this.style.display='none'; this.parentNode.textContent='Placement — assets/images/pcbx/placement-devobordo.png';">
@@ -171,7 +171,7 @@
       <div class="media-caption"><strong>public_devobordo (open-source board)</strong>
       </div>
     </div>
-    <div class="media-item">
+    <div class="media-item" style="--w:0.4763;--n:2">
       <div class="media-box">
         <img src="assets/images/pcbx/placement-stickhub.png" alt="pcbx block placement of the stickhub board"
              onerror="this.style.display='none'; this.parentNode.textContent='Placement — assets/images/pcbx/placement-stickhub.png';">
@@ -225,12 +225,12 @@
   </div>
   <div class="hero-caption">Routed % row by row: v1's mark and v2's.</div>
   <div class="media-grid">
-    <div class="media-item">
+    <div class="media-item" style="--w:0.5293;--n:2">
       <div class="media-box"><img src="assets/images/pcbx/v2-features.png" alt="Feature scenes that came out as expected, by feature"
            onerror="this.style.display='none'; this.parentNode.textContent='Plot — assets/images/pcbx/v2-features.png';"></div>
       <div class="media-caption"><strong>Feature tests</strong> The 37 feature scenes. Some must fail, and do.</div>
     </div>
-    <div class="media-item">
+    <div class="media-item" style="--w:0.4707;--n:2">
       <div class="media-box"><img src="assets/images/pcbx/v2-nudge.png" alt="A part nudge opens a path"
            onerror="this.style.display='none'; this.parentNode.textContent='Scene — assets/images/pcbx/v2-nudge.png';"></div>
       <div class="media-caption"><strong>A nudge opens a path</strong> pcbx moves C7 by 0.1 mm and routes the blocked connection. A scene made for F5, not a benchmark row.</div>
@@ -381,11 +381,11 @@
   <h3 class="section-h3">The flight controller, routed by pcbx</h3>
   <p>Still far behind on this dense board: 77.1 on the route row against 95.6 for my own layout, with 77 % of the connections routed and 114 open.</p>
   <div class="media-grid">
-    <div class="media-item">
+    <div class="media-item" style="--w:0.5000;--n:2">
       <div class="media-box"><img src="assets/images/pcbx/h743-route-before.jpg" alt="H743 flight controller input, tracks stripped"></div>
       <div class="media-caption"><strong>Input</strong> The eight copper layers with tracks removed.</div>
     </div>
-    <div class="media-item">
+    <div class="media-item" style="--w:0.5000;--n:2">
       <div class="media-box"><img src="assets/images/pcbx/h743-route-after.jpg" alt="H743 flight controller routed by pcbx"></div>
       <div class="media-caption"><strong>Routed by pcbx</strong> 4 Dec run: 114 connections open.</div>
     </div>

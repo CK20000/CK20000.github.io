@@ -780,3 +780,9 @@ footer .accent { color: var(--accent); }
 .more .s { font-size: 13px; color: var(--text-dim); }
 .more-body { padding: 6px 18px 18px; border-top: 1px solid var(--border); background: var(--bg); border-radius: 0 0 8px 8px; }
 .more-body > .project-specs { margin: 14px 0; }
+
+/* ---------- IMAGE ROWS: widths follow each picture's shape, so a row has one height and no empty space ---------- */
+.media-grid:not(.top) { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 24px; }
+.media-grid:not(.top) > .media-item { flex: 0 0 auto; width: calc((100% - (var(--n) - 1) * 24px - 0.5px) * var(--w)); }
+.pcv-analyzer-page .media-grid { max-width: 100%; }
+@media (max-width: 640px) { .media-grid:not(.top) > .media-item { width: 100%; } }
