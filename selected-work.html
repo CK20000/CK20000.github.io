@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<script src="assets/js/page-scale.js"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20270101">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 .sel-hero { padding-bottom: 0; }
@@ -41,9 +42,8 @@
 .sel-built .sel-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .sel-built .sel-facts span { line-height: 1.45; }
 
-@media (max-width: 800px) {
-  .sel-three { grid-template-columns: minmax(0, 1fr); }
-}
+/* up to 800 px */
+:where(html.max-800) .sel-three { grid-template-columns: minmax(0, 1fr); }
 </style>
 </head>
 <body>

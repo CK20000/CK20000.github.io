@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<script src="assets/js/page-scale.js"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20270101">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 .map-hero { padding-bottom: 0; }
@@ -27,25 +28,24 @@
 .map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .map path.edge { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; }
 .map path.tip { fill: var(--c); }
-@media (min-width: 1061px) {
-.map-six { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 32px; }
-#foc-drivers { grid-area: 1 / 2; }
-#motor-drivers { grid-area: 1 / 1; }
-#foc-esc { grid-area: 1 / 3; }
-#foc-esc-revb { grid-area: 1 / 4; }
-#foc-digital-twin { grid-area: 1 / 5; }
-#foc-sitl-3d { grid-area: 1 / 6; }
-#battery-packs { grid-area: 3 / 2; }
-#flapping-wing { grid-area: 1 / 4; }
-#fpv-platforms { grid-area: 2 / 1; }
-#h743-flight-controller { grid-area: 2 / 2; }
-#h743-fc-revb { grid-area: 2 / 3; }
-#ornithopter-sim-v2 { grid-area: 2 / 4; }
-#bird3-design { grid-area: 2 / 5; }
-#telemetry-engine { grid-area: 1 / 2; }
-#digital-twin { grid-area: 3 / 3; }
-#pcbx { grid-area: 3 / 4; }
-}
+/* from 1061 px */
+:where(html:not(.max-1060)) .map-six { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 32px; }
+:where(html:not(.max-1060)) #foc-drivers { grid-area: 1 / 2; }
+:where(html:not(.max-1060)) #motor-drivers { grid-area: 1 / 1; }
+:where(html:not(.max-1060)) #foc-esc { grid-area: 1 / 3; }
+:where(html:not(.max-1060)) #foc-esc-revb { grid-area: 1 / 4; }
+:where(html:not(.max-1060)) #foc-digital-twin { grid-area: 1 / 5; }
+:where(html:not(.max-1060)) #foc-sitl-3d { grid-area: 1 / 6; }
+:where(html:not(.max-1060)) #battery-packs { grid-area: 3 / 2; }
+:where(html:not(.max-1060)) #flapping-wing { grid-area: 1 / 4; }
+:where(html:not(.max-1060)) #fpv-platforms { grid-area: 2 / 1; }
+:where(html:not(.max-1060)) #h743-flight-controller { grid-area: 2 / 2; }
+:where(html:not(.max-1060)) #h743-fc-revb { grid-area: 2 / 3; }
+:where(html:not(.max-1060)) #ornithopter-sim-v2 { grid-area: 2 / 4; }
+:where(html:not(.max-1060)) #bird3-design { grid-area: 2 / 5; }
+:where(html:not(.max-1060)) #telemetry-engine { grid-area: 1 / 2; }
+:where(html:not(.max-1060)) #digital-twin { grid-area: 3 / 3; }
+:where(html:not(.max-1060)) #pcbx { grid-area: 3 / 4; }
 
 .node {
   display: flex; flex-direction: column; overflow: hidden;
@@ -66,12 +66,11 @@
 .map:last-of-type { margin-bottom: 60px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-@media (max-width: 1060px) {
-  .map { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 600px; padding-left: 48px; }
-  .map .node { flex-direction: row; }
-  .node img { width: 104px; height: auto; min-height: 96px; flex: none; border-bottom: 0; border-right: 1px solid var(--border); }
-  .node-text { min-width: 0; }
-}
+/* up to 1060 px */
+:where(html.max-1060) .map { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 600px; padding-left: 48px; }
+:where(html.max-1060) .map .node { flex-direction: row; }
+:where(html.max-1060) .node img { width: 104px; height: auto; min-height: 96px; flex: none; border-bottom: 0; border-right: 1px solid var(--border); }
+:where(html.max-1060) .node-text { min-width: 0; }
 </style>
 </head>
 <body>
@@ -272,7 +271,7 @@
     p.setAttribute('class', cls); p.setAttribute('d', d); svg.append(p);
   }
   function draw() {
-    const phone = matchMedia('(max-width: 1060px)').matches;
+    const phone = document.documentElement.classList.contains('max-1060');
     maps.forEach(({ svg, edges }) => {
       svg.replaceChildren();
       edges.forEach(({ a, b, kind }) => {

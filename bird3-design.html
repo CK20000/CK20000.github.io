@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<script src="assets/js/page-scale.js"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20270101">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script type="module" src="assets/js/model-viewer.min.js"></script>
 </head>
@@ -61,7 +62,7 @@
                     loading="lazy" camera-controls touch-action="pan-y" interaction-prompt="none"
                     camera-orbit="35deg 62deg 68%" min-camera-orbit="auto auto 0.12m" min-field-of-view="8deg"
                     exposure="0.75" shadow-intensity="0.4"
-                    style="display:block;width:100%;height:min(70vh,560px);background:#2a313c;">
+                    style="display:block;width:100%;height:min(calc(70 * var(--vh, 1vh)),560px);background:#2a313c;">
       </model-viewer>
     </div>
     <div class="media-caption">
